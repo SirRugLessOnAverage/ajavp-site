@@ -58,7 +58,10 @@ function isPushEndpointValido(endpointStr: string): boolean {
     if (hostname.endsWith('.push.apple.com')) return true;
     if (hostname.endsWith('.notify.windows.com')) return true;
     if (hostname.endsWith('.push.services.mozilla.com')) return true;
+    if (hostname.endsWith('.push.samsungosp.com')) return true;
+    if (hostname.endsWith('.push.samsung.com')) return true;
 
+    console.warn('Host de push rejeitado pela whitelist:', hostname);
     return false;
   } catch {
     return false;

@@ -378,13 +378,26 @@
   }
 
   async function subscribeUserToPush() {
+    const ua = navigator.userAgent || '';
+    const isInAppBrowser = /\b(WhatsApp|Instagram|FBAN|FBAV)\b/i.test(ua);
+    const isMiBrowser = /MiuiBrowser|XiaoMi/i.test(ua) && !/Chrome\/\d+/i.test(ua.replace(/MiuiBrowser\/[\d.]+/i, ''));
+
     if (isIOS && !isStandalone) {
       showIOSInstructions();
       return false;
     }
 
+    if (isInAppBrowser) {
+      showPushToast('⚠️ Estás a abrir dentro de uma app. Abre ajavp.pt no Google Chrome (ou Safari no iPhone) para ativar os avisos.');
+      return false;
+    }
+
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
-      showPushToast('⚠️ O teu navegador não suporta notificações Web Push. Instala a app no Chrome (Android) ou Safari (iOS).');
+      showPushToast(
+        isMiBrowser
+          ? '⚠️ O Navegador Mi da Xiaomi não suporta estes avisos. Abre ajavp.pt no Google Chrome.'
+          : '⚠️ O teu navegador não suporta notificações Web Push. Abre ajavp.pt no Google Chrome (Android) ou Safari (iOS).'
+      );
       return false;
     }
 
@@ -480,7 +493,20 @@
       console.error('[PWA Push] Erro ao subscrever:', err);
       setButtonsLoadingState(false);
       updatePushUI(false);
-      showPushToast('⚠️ Erro ao ativar: ' + (err.message || 'Tenta novamente.'));
+
+      const errMsg = String((err && err.message) || '');
+      const errName = String((err && err.name) || '');
+      let friendlyMsg = errMsg || 'Tenta novamente.';
+
+      if (/MiuiBrowser/i.test(ua)) {
+        friendlyMsg = 'O Navegador Mi da Xiaomi bloqueia estes avisos. Abre ajavp.pt no Google Chrome.';
+      } else if (errName === 'AbortError' || /push service error|Registration failed/i.test(errMsg)) {
+        friendlyMsg = 'O serviço de notificações do telemóvel falhou. Abre no Google Chrome e verifica se as notificações e a bateria estão sem restrições.';
+      } else if (errName === 'NotAllowedError') {
+        friendlyMsg = 'Permissão de notificações bloqueada nas definições do navegador ou do telemóvel.';
+      }
+
+      showPushToast('⚠️ Erro ao ativar: ' + friendlyMsg);
       return false;
     }
   }
