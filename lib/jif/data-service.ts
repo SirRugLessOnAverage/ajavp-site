@@ -264,7 +264,7 @@ export function calcularClassificacoesDinamicas(
 
     // 2. Percorrer jornadas de campeonato e agregar resultados realizados
     for (const j of jornadas) {
-      if (tacaNumeros.has(j.numero)) continue;
+      if (tacaNumeros.has(j.numero) && !(j.numero === 6 && escNome === 'Sub-16')) continue;
       const jornadaConcluida = j.estado.toLowerCase().includes('concl');
 
       for (const p of j.pavilhoes || []) {

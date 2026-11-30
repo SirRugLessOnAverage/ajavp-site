@@ -22,7 +22,7 @@ test('Comunicado 11 ADCCVC & Regulamento do Duatlo (05/12)', async (t) => {
 
   await t.test('Calendário JIF atualizado (Duatlo 09h30, Natal Sub-11 e Atletismo em Arcos)', () => {
     const content = fs.readFileSync(path.resolve('data/jif/calendario.ts'), 'utf-8');
-    assert.ok(content.includes('09h30 (início pelos Livres)'), 'Duatlo deve iniciar às 09h30');
+    assert.ok(content.includes('Início 09h30 (pelos Livres)'), 'Duatlo deve iniciar às 09h30');
     assert.ok(content.includes('Torneio de Natal Sub-11'), 'Torneio de Natal deve indicar Sub-11');
     assert.ok(content.includes('Freguesia de Arcos, Vila do Conde'), 'Atletismo de 09/01/2027 deve indicar Freguesia de Arcos');
   });

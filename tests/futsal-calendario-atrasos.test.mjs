@@ -16,8 +16,8 @@ test('Atualização do Calendário de Futsal & Jogos em Atraso', async (t) => {
       'Jogo da AJAVP Sub-11 a 28/11 deve estar às 08:45'
     );
     assert.ok(
-      jogosContent.includes("{ time: '11:45', category: 'Sub-11', homeTeam: 'Árvore', awayTeam: 'Fornelo', isCompleted: false, isAjavp: false, notes: 'Jogo adiado 5ª Jornada' }"),
-      'Jogo adiado Árvore x Fornelo deve estar exclusivamente em 28/11 às 11:45 em Fajozes'
+      jogosContent.includes("{ time: '11:45', category: 'Sub-11', homeTeam: 'Árvore', awayTeam: 'Fornelo', score: '1-5', isCompleted: true, isAjavp: false, notes: 'Jogo adiado 5ª Jornada' }"),
+      'Jogo adiado Árvore x Fornelo deve estar registado em 28/11 às 11:45 com resultado 1-5'
     );
   });
 

@@ -110,7 +110,7 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     sport: 'duatlo',
     title: 'Duatlo • 1ª Prova Individual dos XL JIF (135 Atletas • Sub-11, 13, Sub-15 Fem, 16, Seniores e Veteranos)',
     location: 'Cividade de Bagunte (Parque de Estacionamento)',
-    time: '09h30 (início pelos Livres)'
+    time: 'Inscrições até 09h00 | Início 09h30 (pelos Livres)'
   },
   {
     id: 37,
@@ -148,7 +148,7 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '02',
     month: 'JAN',
     sport: 'badminton futsal',
-    title: 'Futsal • Jogos em Atraso 5ª Jorn. em Mindelo (Sub-11 Gião x AJAVP 08h45, Sub-9 Junqueira x AJAVP 09h45, Sub-13 Árvore x Junqueira 10h45) & Badminton (Macieira)',
+    title: 'Futsal • Jogos em Atraso 5ª Jorn. em Mindelo (Sub-11 Gião x AJAVP 08h45, Sub-9 Junqueira x AJAVP 09h45, Sub-13 Árvore x Fornelo 10h45) & Badminton (Macieira)',
     location: 'Pavilhão de Mindelo (Futsal) & Pavilhão de Macieira (Badminton)',
     time: '08h45 (Sub-11) | 09h45 (Sub-9) | 10h45 (Sub-13) • Badminton 09h00-17h30'
   },

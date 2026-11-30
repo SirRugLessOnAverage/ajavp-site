@@ -1063,7 +1063,7 @@
     {
       "numero": 6,
       "data": "28 de Novembro de 2026",
-      "estado": "Agendada",
+      "estado": "Concluída",
       "pavilhoes": [
         {
           "nome": "Pavilhão de Canidelo (Jogos AJAVP)",
@@ -1074,8 +1074,8 @@
               "hora": "08:45",
               "casa": "Vilar do Pinheiro",
               "fora": "Tougues",
-              "golosCasa": 0,
-              "golosFora": 0,
+              "golosCasa": 3,
+              "golosFora": 2,
               "isAjavp": true
             },
             {
@@ -1083,8 +1083,8 @@
               "hora": "09:45",
               "casa": "Tougues",
               "fora": "Junqueira",
-              "golosCasa": 0,
-              "golosFora": 0,
+              "golosCasa": 9,
+              "golosFora": 1,
               "isAjavp": false
             },
             {
@@ -1093,7 +1093,7 @@
               "casa": "Fornelo",
               "fora": "Gião",
               "golosCasa": 0,
-              "golosFora": 0,
+              "golosFora": 5,
               "isAjavp": false
             },
             {
@@ -1101,8 +1101,8 @@
               "hora": "11:45",
               "casa": "Árvore",
               "fora": "Fornelo",
-              "golosCasa": 0,
-              "golosFora": 0,
+              "golosCasa": 1,
+              "golosFora": 5,
               "isAjavp": false
             }
           ]
@@ -1116,8 +1116,8 @@
               "hora": "09:00",
               "casa": "Gião",
               "fora": "Mosteiró",
-              "golosCasa": 0,
-              "golosFora": 0,
+              "golosCasa": 7,
+              "golosFora": 6,
               "isAjavp": false
             },
             {
@@ -1125,8 +1125,8 @@
               "hora": "10:00",
               "casa": "Arcos",
               "fora": "Árvore",
-              "golosCasa": 0,
-              "golosFora": 0,
+              "golosCasa": 1,
+              "golosFora": 5,
               "isAjavp": false
             },
             {
@@ -1134,8 +1134,8 @@
               "hora": "11:00",
               "casa": "Modivas",
               "fora": "Árvore",
-              "golosCasa": 0,
-              "golosFora": 0,
+              "golosCasa": 2,
+              "golosFora": 6,
               "isAjavp": false
             },
             {
@@ -1143,8 +1143,8 @@
               "hora": "14:30",
               "casa": "Arcos",
               "fora": "Árvore",
-              "golosCasa": 0,
-              "golosFora": 0,
+              "golosCasa": 7,
+              "golosFora": 2,
               "isAjavp": false
             },
             {
@@ -1152,8 +1152,8 @@
               "hora": "15:30",
               "casa": "Bagunte",
               "fora": "Gião",
-              "golosCasa": 0,
-              "golosFora": 0,
+              "golosCasa": 1,
+              "golosFora": 1,
               "isAjavp": false
             }
           ]
@@ -1407,10 +1407,9 @@
               "hora": "10:45",
               "casa": "Árvore",
               "fora": "Fornelo",
-              "golosCasa": 0,
-              "golosFora": 0,
-              "isAjavp": false,
-              "adiado": true
+              "golosCasa": 1,
+              "golosFora": 5,
+              "isAjavp": false
             },
             {
               "escalao": "Sub-9",

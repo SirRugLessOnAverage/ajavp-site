@@ -10,6 +10,35 @@ interface NoticiasSectionProps {
 
 export const FALLBACK_NOTICIAS: SiteNoticia[] = [
   {
+    id: "fallback-n-taca-sub11-comunicado12",
+    slug: "sub11-vencem-taca-e-comunicado-12-duatlo-bagunte",
+    titulo: "Sub-11 Vencem Tougues (3-2) na Taça e Comunicado 12 Confirma Duatlo a 05/Dez",
+    resumo:
+      "A AJAVP garantiu o apuramento nos Sub-11 frente a Tougues (3-2) na 1.ª Eliminatória da Taça Concelhia. O Comunicado 12 confirma ainda o Duatlo em Bagunte no próximo sábado (inscrições até às 09h00, início às 09h30).",
+    conteudo_html: `
+      <p>A equipa de <strong>Sub-11 da AJAVP</strong> venceu este sábado o Tougues por <strong>3-2</strong>, garantindo a passagem à fase seguinte da <strong>Taça Concelhia de Futsal dos XL JIF</strong>.</p>
+      <h3>🏆 Resumo da 1.ª Eliminatória da Taça & 6.ª Jornada Sub-16 (28/Nov)</h3>
+      <ul>
+        <li><strong>Sub-11 (Taça):</strong> Vilar do Pinheiro (AJAVP) 3-2 Tougues</li>
+        <li><strong>Sub-11 (Jogo em atraso 5.ª Jorn.):</strong> Árvore 1-5 Fornelo</li>
+        <li><strong>Sub-9 (Taça):</strong> Modivas 2-6 Árvore • Tougues 9-1 Junqueira • Fornelo 0-5 Gião</li>
+        <li><strong>Sub-13 (Taça):</strong> Gião 7-6 Mosteiró • Arcos 1-5 Árvore</li>
+        <li><strong>Sub-16 (6.ª Jorn.):</strong> Arcos 7-2 Árvore • Bagunte 1-1 Gião</li>
+      </ul>
+      <h3>🚴‍♂️ Comunicado 12: Duatlo no Próximo Sábado (05/Dez)</h3>
+      <p>A 1.ª prova de <strong>Duatlo</strong> realiza-se este sábado na entrada da <strong>Cividade de Bagunte</strong>. As inscrições decorrem até às <strong>09h00</strong> e o início está marcado para as <strong>09h30</strong>. A organização apela a especial atenção ao estacionamento.</p>
+      <p>Nota ainda para a reunião de <strong>07 de dezembro</strong> (confirmação e sorteio de Futebol) e para o <strong>Cartão Branco</strong> exibido ao treinador do Bagunte, Hélder Santos, pelo comportamento exemplar.</p>
+    `.trim(),
+    capa_url: "/assets/images/galeria/sub11.webp",
+    categoria: "Futsal & Duatlo • JIF",
+    autor_nome: "Direção Desportiva AJAVP",
+    destaque: true,
+    publicado: true,
+    publicado_em: "2026-11-30T12:15:00Z",
+    created_at: "2026-11-30T12:15:00Z",
+    updated_at: "2026-11-30T12:15:00Z",
+  },
+  {
     id: "fallback-n-mudanca-canidelo-28nov",
     slug: "mudanca-pavilhao-canidelo-jogos-28-novembro-jif",
     titulo: "Alteração de Recinto: Jogos de Sábado (28/Nov) Passam de Fajozes para o Pavilhão de Canidelo",
@@ -30,7 +59,7 @@ export const FALLBACK_NOTICIAS: SiteNoticia[] = [
       <ul>
         <li><strong>08h45 • Sub-11:</strong> Gião vs Vilar do Pinheiro (AJAVP)</li>
         <li><strong>09h45 • Sub-9:</strong> Junqueira vs Vilar do Pinheiro (AJAVP)</li>
-        <li><strong>10h45 • Sub-13:</strong> Árvore vs Junqueira</li>
+        <li><strong>10h45 • Sub-13:</strong> Árvore vs Fornelo</li>
       </ul>
     `.trim(),
     capa_url: "/assets/images/galeria/sub11.webp",

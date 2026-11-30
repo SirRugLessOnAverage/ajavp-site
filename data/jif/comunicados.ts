@@ -29,6 +29,43 @@ export const JIF_VICTORY_SPOTLIGHT = {
 
 export const JIF_CIRCULARS: JifCircular[] = [
   {
+    id: 12,
+    numberFormatted: '12',
+    date: '2026-11-29',
+    formattedDate: '29 de Novembro de 2026',
+    badge: 'Comunicado 12 • Taça & Duatlo',
+    badgeColor: 'emerald',
+    title: 'Comunicado 12: Resultados da 1.ª Eliminatória da Taça (AJAVP Sub-11 3-2 Tougues), Duatlo a 05/Dez e Disciplina',
+    summaryQuote:
+      '"No sábado passado foi realizada a 1ª eliminatória da Taça de futsal, uma jornada de sub 16, assim como um jogo em atraso de sub 11... No próximo sábado será realizada a 1ª prova de duatlo. Concentração: Entrada da cividade de Bagunte. Início às 9.30 horas. Inscrições: Até às 9 horas."',
+    highlights: [
+      {
+        title: '1.ª Eliminatória da Taça & Jogo em Atraso (28/Nov)',
+        badge: 'AJAVP Sub-11 3-2 Tougues 🏆',
+        description:
+          'Sub-11: Vilar do Pinheiro 3-2 Tougues (apuramento AJAVP) e Árvore 1-5 Fornelo (jogo em atraso 5ª Jorn.). Sub-9: Modivas 2-6 Árvore, Tougues 9-1 Junqueira, Fornelo 0-5 Gião. Sub-13: Gião 7-6 Mosteiró, Arcos 1-5 Árvore. 6ª Jorn. Sub-16: Arcos 7-2 Árvore, Bagunte 1-1 Gião.'
+      },
+      {
+        title: 'Duatlo na Cividade de Bagunte • 05 de Dezembro',
+        badge: 'Inscrições até 09h00 • Início 09h30',
+        description:
+          'Concentração à entrada da Cividade de Bagunte (UF Bagunte, Ferreiró, Outeiro Maior e Parada). Inscrições até às 09h00, início às 09h30. Atenção especial ao estacionamento para evitar constrangimentos.'
+      },
+      {
+        title: 'Disciplina & Cartão Branco (Fair-Play)',
+        badge: 'Cartão Branco 🤍',
+        description:
+          'Mostrado Cartão Branco ao treinador do Bagunte, Hélder Santos, pela atitude e comportamento exemplar. No processo Sub-16 (4ª Jorn., Arcos x Junqueira), sem elementos para penalização; fica nota ao monitor da Junqueira para sensibilizar o adepto em causa.'
+      },
+      {
+        title: 'Futebol, Torneio de Natal (19/Dez) & Reunião (07/Dez)',
+        badge: 'Sede ADCCVC • 07/Dez',
+        description:
+          'Próxima reunião a 07/Dezembro (avaliação Taça/Duatlo, marcação 6ª Jorn. e Torneio de Natal, confirmação e sorteio de Futebol). Torneio de Natal (19/Dez): Top 3 após a 6ª jornada + Seleção (2 atletas de cada equipa do 4.º ao 9.º class., orientada pelo treinador do 4.º lugar).'
+      }
+    ]
+  },
+  {
     id: 11,
     numberFormatted: '11',
     date: '2026-11-24',
@@ -43,7 +80,7 @@ export const JIF_CIRCULARS: JifCircular[] = [
         title: 'Adiamentos da 5.ª Jornada & Remarcação Oficial',
         badge: '28/Nov & 02/Jan',
         description:
-          'Cinco jogos adiados por chuva e piso escorregadio em Canidelo e Modivas. Árvore x Fornelo (Sub-11) realiza-se já a 28/Nov (11h45 em Canidelo); os restantes disputam-se a 02/Jan/2027 no Pavilhão de Mindelo em simultâneo com o Badminton (Sub-11 Gião x AJAVP às 08h45, Sub-9 Junqueira x AJAVP às 09h45, Sub-13 Árvore x Junqueira às 10h45).'
+          'Cinco jogos adiados por chuva e piso escorregadio em Canidelo e Modivas. Árvore x Fornelo (Sub-11) realiza-se já a 28/Nov (11h45 em Canidelo); os restantes disputam-se a 02/Jan/2027 no Pavilhão de Mindelo em simultâneo com o Badminton (Sub-11 Gião x AJAVP às 08h45, Sub-9 Junqueira x AJAVP às 09h45, Sub-13 Árvore x Fornelo às 10h45).'
       },
       {
         title: 'Prova de Duatlo Individual • 05 de Dezembro (09h30)',
