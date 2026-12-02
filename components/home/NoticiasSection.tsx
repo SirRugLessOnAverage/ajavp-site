@@ -29,7 +29,7 @@ export const FALLBACK_NOTICIAS: SiteNoticia[] = [
       <p>A 1.ª prova de <strong>Duatlo</strong> realiza-se este sábado na entrada da <strong>Cividade de Bagunte</strong>. As inscrições decorrem até às <strong>09h00</strong> e o início está marcado para as <strong>09h30</strong>. A organização apela a especial atenção ao estacionamento.</p>
       <p>Nota ainda para a reunião de <strong>07 de dezembro</strong> (confirmação e sorteio de Futebol) e para o <strong>Cartão Branco</strong> exibido ao treinador do Bagunte, Hélder Santos, pelo comportamento exemplar.</p>
     `.trim(),
-    capa_url: "/assets/images/galeria/sub11.webp",
+    capa_url: "/assets/images/galeria/sub11_taca_palestra_2026.webp",
     categoria: "Futsal & Duatlo • JIF",
     autor_nome: "Direção Desportiva AJAVP",
     destaque: true,

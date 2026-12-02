@@ -698,6 +698,15 @@ export const SPONSORS_LIST: SponsorItem[] = [
 ];
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: "futsal-26-27-sub11-taca-palestra",
+    src: "/assets/images/galeria/sub11_taca_palestra_2026.webp",
+    title: "🏆 Palestra técnica antes da vitória épica dos Sub-11 (3-2 frente a Tougues) na Taça Concelhia dos XL JIF",
+    badge: "Taça Concelhia • Sub-11",
+    category: "futsal",
+    featuredNew: true,
+    objectPosition: "center 35%",
+  },
   // XL Jogos Inter-Freguesias 2026/2027 • Ténis de Mesa (Guilhabreu)
   // --- Bloco da Manhã (Sub-11 Masc, Sub-13 Masc, Sub-15 Fem) ---
   {
