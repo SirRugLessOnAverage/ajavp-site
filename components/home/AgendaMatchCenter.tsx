@@ -30,6 +30,19 @@ import {
   type CalendarEventData,
 } from "@/lib/calendar-export";
 import { ShareBar } from "@/components/shared/ShareBar";
+import {
+  formatEscalaoLabel,
+  getEscalaoBadgeStyle,
+  formatTitleWithEscalao,
+  cleanFutsalEyebrowLabel,
+} from "@/lib/agenda/match-formatting";
+
+export {
+  formatEscalaoLabel,
+  getEscalaoBadgeStyle,
+  formatTitleWithEscalao,
+  cleanFutsalEyebrowLabel,
+};
 
 export interface AgendaMatchCenterProps {
   eventos: SiteEvento[];
@@ -100,21 +113,30 @@ export function buildDynamicAgenda(
           const isHome = match.homeTeam.toLowerCase().includes("vilar do pinheiro");
           const opponent = isHome ? match.awayTeam : match.homeTeam;
           const venue = findVenueInfo(session.venueName, session.venueId);
+          const { categoryLabel, usedNoteAsRound } = cleanFutsalEyebrowLabel(
+            jornada.label,
+            match.category,
+            match.notes
+          );
+          const escalaoFormatted = formatEscalaoLabel(match.category) || match.category;
 
           items.push({
             id: `futsal-j${jornada.number}-${match.category}-${match.time}-${match.homeTeam}`,
             dateStr: jornada.date,
             timeLabel: `${match.time.replace(":", "h")}`,
-            categoryLabel: `Futsal ${jornada.label} • ${match.category}`,
+            categoryLabel,
             sportKey: "futsal",
-            escalao: match.category,
-            title: `${match.homeTeam} vs ${match.awayTeam}`,
+            escalao: escalaoFormatted,
+            title: formatTitleWithEscalao(
+              `${match.homeTeam} vs ${match.awayTeam}`,
+              escalaoFormatted
+            ),
             opponent,
             locationName: session.venueName,
             mapsUrl: venue.mapsUrl,
             wazeUrl: venue.wazeUrl,
             isAjavpMatch: true,
-            notes: match.notes,
+            notes: usedNoteAsRound ? undefined : match.notes,
           });
           addedForJornada = true;
         }
@@ -135,7 +157,9 @@ export function buildDynamicAgenda(
       (i) =>
         i.dateStr === evDateStr &&
         ev.escalao_id &&
-        i.categoryLabel.toLowerCase().includes(ev.escalao_id.toLowerCase())
+        (i.escalao || i.categoryLabel)
+          .toLowerCase()
+          .includes(ev.escalao_id.toLowerCase())
     );
     if (isDuplicate) continue;
 
@@ -153,17 +177,19 @@ export function buildDynamicAgenda(
     else if (mId.includes("futebol")) sportKey = "futebol";
 
     const venue = findVenueInfo(ev.local_nome);
+    const escalaoFormatted = formatEscalaoLabel(ev.escalao_id);
+    const sportLabel = (ev.modalidade_id || "Competição")
+      .replace(/-/g, " ")
+      .toUpperCase();
 
     items.push({
       id: `db-${ev.id}`,
       dateStr: evDateStr,
       timeLabel: timeStr.replace(":", "h"),
-      categoryLabel: `${(ev.modalidade_id || "Competição").toUpperCase()}${
-        ev.escalao_id ? ` • ${ev.escalao_id.toUpperCase()}` : ""
-      }`,
+      categoryLabel: `${sportLabel} • XL JIF`,
       sportKey,
-      escalao: ev.escalao_id || undefined,
-      title: ev.titulo,
+      escalao: escalaoFormatted,
+      title: formatTitleWithEscalao(ev.titulo, escalaoFormatted),
       opponent: ev.adversario || undefined,
       locationName: ev.local_nome,
       mapsUrl: ev.maps_url || venue.mapsUrl,
@@ -404,6 +430,12 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
                     );
                   })()}
 
+                  {proximoJogo.escalao && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-white text-[11px] font-black uppercase tracking-wider">
+                      {proximoJogo.escalao}
+                    </span>
+                  )}
+
                   <span className="text-xs font-bold text-slate-300">
                     {proximoJogo.categoryLabel}
                   </span>
@@ -628,12 +660,16 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
                       {ev.title}
                     </h4>
 
-                    {ev.opponent && (
+                    {(ev.escalao || ev.notes) && (
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-xs font-bold text-emerald-800 dark:text-emerald-300">
-                          <Trophy className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                          <span>Adversário: {ev.opponent}</span>
-                        </div>
+                        {ev.escalao && (
+                          <div
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border text-xs font-extrabold ${getEscalaoBadgeStyle(ev.escalao)}`}
+                          >
+                            <Trophy className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                            <span>Escalão: {ev.escalao}</span>
+                          </div>
+                        )}
                         {ev.notes && (
                           <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-[11px] font-bold text-amber-800 dark:text-amber-300">
                             {ev.notes}
