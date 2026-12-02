@@ -39,6 +39,7 @@ import {
   cleanFutsalEyebrowLabel,
   getSpotlightDayEvents,
   formatSpotlightPillLabel,
+  matchesSelectedEscalao,
 } from "@/lib/agenda/match-formatting";
 
 export {
@@ -261,6 +262,7 @@ const ESCALOES_OPCOES = [
   { key: "Sub-9", label: "Sub-9" },
   { key: "Sub-11", label: "Sub-11" },
   { key: "Sub-13", label: "Sub-13" },
+  { key: "Sub-15 Feminino", label: "Sub-15 Feminino" },
   { key: "Sub-16", label: "Sub-16" },
   { key: "Seniores", label: "Seniores" },
 ] as const;
@@ -373,10 +375,7 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
           }
         }
         // 2. Filtro de Escalão do Utilizador
-        if (meuEscalao !== "todos") {
-          const itemEscalao = (i.escalao || i.categoryLabel || "").toLowerCase();
-          if (!itemEscalao.includes(meuEscalao.toLowerCase())) return false;
-        }
+        if (!matchesSelectedEscalao(i, meuEscalao)) return false;
         return true;
       })
       .slice(0, 8);

@@ -7,6 +7,8 @@ const ESCALAO_BADGE_STYLES: Record<string, string> = {
     "bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300",
   "sub-13":
     "bg-indigo-50 dark:bg-indigo-500/15 border-indigo-200 dark:border-indigo-500/30 text-indigo-800 dark:text-indigo-300",
+  "sub-15-feminino":
+    "bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-500/30 text-rose-800 dark:text-rose-300",
   "sub-16":
     "bg-purple-50 dark:bg-purple-500/15 border-purple-200 dark:border-purple-500/30 text-purple-800 dark:text-purple-300",
 };
@@ -19,6 +21,8 @@ export function formatEscalaoLabel(raw?: string | null): string | undefined {
   if (!raw) return undefined;
   const trimmed = raw.trim();
   if (!trimmed) return undefined;
+  const subFemMatch = trimmed.match(/^sub[-\s]?(\d+)[-\s]+fem(?:inino)?$/i);
+  if (subFemMatch) return `Sub-${subFemMatch[1]} Feminino`;
   const subMatch = trimmed.match(/^sub[-\s]?(\d+)$/i);
   if (subMatch) return `Sub-${subMatch[1]}`;
   return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
@@ -91,6 +95,25 @@ export interface SpotlightSelectableItem {
   isAjavpMatch?: boolean;
 }
 
+export function matchesSelectedEscalao(
+  item: Pick<SpotlightSelectableItem, "escalao" | "categoryLabel" | "title" | "timeLabel">,
+  meuEscalao: string
+): boolean {
+  const normalizedTarget = meuEscalao.trim().toLowerCase();
+  if (!normalizedTarget || normalizedTarget === "todos") return true;
+
+  const isSub15Fem = /sub[-\s]?15\s*fem/.test(normalizedTarget);
+  const haystack = item.escalao
+    ? item.escalao.toLowerCase().replace(/-/g, " ")
+    : `${item.categoryLabel} ${item.title} ${item.timeLabel}`.toLowerCase();
+
+  if (isSub15Fem) {
+    return /sub[-\s]?15\s*fem/.test(haystack);
+  }
+
+  return haystack.includes(normalizedTarget.replace(/-/g, " ")) || haystack.includes(normalizedTarget);
+}
+
 /**
  * Returns all chronological events occurring on the same day as the next
  * target event (filtered by `meuEscalao` when a specific age group is active).
@@ -104,8 +127,7 @@ export function getSpotlightDayEvents<T extends SpotlightSelectableItem>(
   const normalizedEscalao = meuEscalao.trim().toLowerCase();
   const hasSpecificEscalao = normalizedEscalao !== "" && normalizedEscalao !== "todos";
 
-  const matchesEscalao = (item: T) =>
-    (item.escalao || item.categoryLabel || "").toLowerCase().includes(normalizedEscalao);
+  const matchesEscalao = (item: T) => matchesSelectedEscalao(item, meuEscalao);
 
   const anchor = hasSpecificEscalao
     ? items.find((i) => i.isAjavpMatch && matchesEscalao(i)) ??

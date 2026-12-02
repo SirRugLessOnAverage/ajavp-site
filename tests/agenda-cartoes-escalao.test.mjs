@@ -9,6 +9,7 @@ import {
   cleanFutsalEyebrowLabel,
   getSpotlightDayEvents,
   formatSpotlightPillLabel,
+  matchesSelectedEscalao,
 } from "../lib/agenda/match-formatting.ts";
 
 test("Agenda: cleanFutsalEyebrowLabel remove referências mistas de outros escalões", () => {
@@ -150,4 +151,32 @@ test("Agenda: getSpotlightDayEvents devolve todos os jogos e atividades do mesmo
 
   assert.equal(formatSpotlightPillLabel(sample[0]), "Sub-11 • 08h45");
   assert.equal(formatSpotlightPillLabel(sample[2]), "Duatlo BTT • 09h00");
+});
+
+test("Agenda: filtro O Meu Escalão suporta Sub-15 Feminino em provas e eventos", () => {
+  assert.equal(formatEscalaoLabel("sub-15-feminino"), "Sub-15 Feminino");
+  assert.equal(formatEscalaoLabel("Sub-15 Fem"), "Sub-15 Feminino");
+  assert.ok(getEscalaoBadgeStyle("Sub-15 Feminino").includes("rose"));
+
+  const duatlo = {
+    escalao: undefined,
+    categoryLabel: "Duatlo BTT • XL JIF",
+    title: "Duatlo • 1ª Prova Individual (Sub-11, 13, Sub-15 Fem, 16, Seniores)",
+    timeLabel: "Início 09h30",
+  };
+  const futsalSub11 = {
+    escalao: "Sub-11",
+    categoryLabel: "Futsal • 6ª Jornada",
+    title: "Sub-11 • AJAVP (Vilar do Pinheiro) vs Bagunte",
+    timeLabel: "08h45",
+  };
+
+  assert.equal(matchesSelectedEscalao(duatlo, "Sub-15 Feminino"), true);
+  assert.equal(matchesSelectedEscalao(futsalSub11, "Sub-15 Feminino"), false);
+
+  const agendaContent = fs.readFileSync(
+    path.resolve("components/home/AgendaMatchCenter.tsx"),
+    "utf-8"
+  );
+  assert.ok(agendaContent.includes('"Sub-15 Feminino"'));
 });
