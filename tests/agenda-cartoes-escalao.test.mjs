@@ -86,4 +86,8 @@ test("Agenda: AgendaMatchCenter usa títulos com escalão e substitui chip redun
     agendaContent.includes("cleanFutsalEyebrowLabel("),
     "buildDynamicAgenda deve limpar eyebrows com cleanFutsalEyebrowLabel"
   );
+  assert.ok(
+    agendaContent.includes("formatarNomeEquipa("),
+    "buildDynamicAgenda deve formatar equipas com formatarNomeEquipa para exibir AJAVP (Vilar do Pinheiro)"
+  );
 });

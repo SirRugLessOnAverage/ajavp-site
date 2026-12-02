@@ -19,7 +19,7 @@ export const FALLBACK_NOTICIAS: SiteNoticia[] = [
       <p>A equipa de <strong>Sub-11 da AJAVP</strong> venceu este sábado o Tougues por <strong>3-2</strong>, garantindo a passagem à fase seguinte da <strong>Taça Concelhia de Futsal dos XL JIF</strong>.</p>
       <h3>🏆 Resumo da 1.ª Eliminatória da Taça & 6.ª Jornada Sub-16 (28/Nov)</h3>
       <ul>
-        <li><strong>Sub-11 (Taça):</strong> Vilar do Pinheiro (AJAVP) 3-2 Tougues</li>
+        <li><strong>Sub-11 (Taça):</strong> AJAVP (Vilar do Pinheiro) 3-2 Tougues</li>
         <li><strong>Sub-11 (Jogo em atraso 5.ª Jorn.):</strong> Árvore 1-5 Fornelo</li>
         <li><strong>Sub-9 (Taça):</strong> Modivas 2-6 Árvore • Tougues 9-1 Junqueira • Fornelo 0-5 Gião</li>
         <li><strong>Sub-13 (Taça):</strong> Gião 7-6 Mosteiró • Arcos 1-5 Árvore</li>
@@ -48,7 +48,7 @@ export const FALLBACK_NOTICIAS: SiteNoticia[] = [
       <p>Informamos todos os atletas, encarregados de educação e adeptos que os encontros dos <strong>XL Jogos Inter-Freguesias</strong> inicialmente previstos para o Pavilhão de Fajozes neste sábado, <strong>28 de novembro de 2026</strong>, passaram oficialmente para o <strong>Pavilhão de Canidelo</strong>.</p>
       <h3>Jogos no Pavilhão de Canidelo (28/Nov)</h3>
       <ul>
-        <li><strong>08h45 • Sub-11 (Taça Concelhia - 1.ª Eliminatória):</strong> Vilar do Pinheiro (AJAVP) vs Tougues</li>
+        <li><strong>08h45 • Sub-11 (Taça Concelhia - 1.ª Eliminatória):</strong> AJAVP (Vilar do Pinheiro) vs Tougues</li>
         <li><strong>09h45 • Sub-9:</strong> Tougues vs Junqueira</li>
         <li><strong>10h45 • Sub-9:</strong> Fornelo vs Gião</li>
         <li><strong>11h45 • Sub-11 (Jogo em atraso da 5.ª Jornada):</strong> Árvore vs Fornelo</li>
@@ -57,8 +57,8 @@ export const FALLBACK_NOTICIAS: SiteNoticia[] = [
       <h3>Jogos em atraso a 2 de janeiro de 2027 (Pavilhão de Mindelo)</h3>
       <p>Recordamos ainda que os restantes encontros adiados da 5.ª jornada serão disputados a <strong>02 de janeiro de 2027</strong> no Pavilhão de Mindelo, em simultâneo com o Badminton:</p>
       <ul>
-        <li><strong>08h45 • Sub-11:</strong> Gião vs Vilar do Pinheiro (AJAVP)</li>
-        <li><strong>09h45 • Sub-9:</strong> Junqueira vs Vilar do Pinheiro (AJAVP)</li>
+        <li><strong>08h45 • Sub-11:</strong> Gião vs AJAVP (Vilar do Pinheiro)</li>
+        <li><strong>09h45 • Sub-9:</strong> Junqueira vs AJAVP (Vilar do Pinheiro)</li>
         <li><strong>10h45 • Sub-13:</strong> Árvore vs Fornelo</li>
       </ul>
     `.trim(),
@@ -110,14 +110,14 @@ export const FALLBACK_NOTICIAS: SiteNoticia[] = [
       <h3>📅 Jogos em Atraso da 5.ª Jornada — 02 de Janeiro de 2027</h3>
       <p>Os encontros adiados em Canidelo serão disputados no <strong>Pavilhão Desportivo de Mindelo</strong> na manhã de sábado, <strong>2 de janeiro de 2027</strong>:</p>
       <ul>
-        <li><strong>08h45 • Sub-11:</strong> Gião vs <strong>Vilar do Pinheiro (AJAVP)</strong></li>
-        <li><strong>09h45 • Sub-9:</strong> Junqueira vs <strong>Vilar do Pinheiro (AJAVP)</strong></li>
+        <li><strong>08h45 • Sub-11:</strong> Gião vs <strong>AJAVP (Vilar do Pinheiro)</strong></li>
+        <li><strong>09h45 • Sub-9:</strong> Junqueira vs <strong>AJAVP (Vilar do Pinheiro)</strong></li>
         <li><strong>11h45 • Sub-9:</strong> Árvore vs Modivas</li>
       </ul>
       <h3>🏆 Taça Concelhia &amp; Reposição a 28 de Novembro</h3>
       <p>Já este sábado, <strong>28 de novembro de 2026</strong>, no <strong>Pavilhão Desportivo de Fajozes</strong>, o escalão Sub-11 da AJAVP entra em campo para a 1.ª Eliminatória da Taça Concelhia com novo horário confirmado:</p>
       <ul>
-        <li><strong>08h45 • Sub-11 (Taça Concelhia):</strong> <strong>Vilar do Pinheiro (AJAVP)</strong> vs Tougues</li>
+        <li><strong>08h45 • Sub-11 (Taça Concelhia):</strong> <strong>AJAVP (Vilar do Pinheiro)</strong> vs Tougues</li>
         <li><strong>11h45 • Sub-11 (Jogo em atraso 5.ª Jornada):</strong> Árvore vs Fornelo</li>
       </ul>
       <p>Todas as restantes jornadas até ao final de janeiro — <strong>6.ª Jornada (12/12)</strong>, <strong>Sub-9 &amp; Torneio de Natal (19/12)</strong>, <strong>7.ª Jornada (16/01/2027)</strong> e <strong>8.ª Jornada (30/01/2027)</strong> — já se encontram totalmente atualizadas no Portal JIF e no Centro de Jogos.</p>

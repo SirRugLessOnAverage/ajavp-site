@@ -30,6 +30,7 @@ import {
   type CalendarEventData,
 } from "@/lib/calendar-export";
 import { ShareBar } from "@/components/shared/ShareBar";
+import { formatarNomeEquipa } from "@/lib/jif/team-matches";
 import {
   formatEscalaoLabel,
   getEscalaoBadgeStyle,
@@ -111,7 +112,9 @@ export function buildDynamicAgenda(
       for (const match of session.matches) {
         if (match.isAjavp && !match.isCompleted) {
           const isHome = match.homeTeam.toLowerCase().includes("vilar do pinheiro");
-          const opponent = isHome ? match.awayTeam : match.homeTeam;
+          const homeTeam = formatarNomeEquipa(match.homeTeam);
+          const awayTeam = formatarNomeEquipa(match.awayTeam);
+          const opponent = formatarNomeEquipa(isHome ? match.awayTeam : match.homeTeam);
           const venue = findVenueInfo(session.venueName, session.venueId);
           const { categoryLabel, usedNoteAsRound } = cleanFutsalEyebrowLabel(
             jornada.label,
@@ -127,10 +130,7 @@ export function buildDynamicAgenda(
             categoryLabel,
             sportKey: "futsal",
             escalao: escalaoFormatted,
-            title: formatTitleWithEscalao(
-              `${match.homeTeam} vs ${match.awayTeam}`,
-              escalaoFormatted
-            ),
+            title: formatTitleWithEscalao(`${homeTeam} vs ${awayTeam}`, escalaoFormatted),
             opponent,
             locationName: session.venueName,
             mapsUrl: venue.mapsUrl,
@@ -182,6 +182,11 @@ export function buildDynamicAgenda(
       .replace(/-/g, " ")
       .toUpperCase();
 
+    const tituloNormalizado = ev.titulo.replace(
+      /Vilar do Pinheiro\s*\(AJAVP\)/gi,
+      "AJAVP (Vilar do Pinheiro)"
+    );
+
     items.push({
       id: `db-${ev.id}`,
       dateStr: evDateStr,
@@ -189,8 +194,8 @@ export function buildDynamicAgenda(
       categoryLabel: `${sportLabel} • XL JIF`,
       sportKey,
       escalao: escalaoFormatted,
-      title: formatTitleWithEscalao(ev.titulo, escalaoFormatted),
-      opponent: ev.adversario || undefined,
+      title: formatTitleWithEscalao(tituloNormalizado, escalaoFormatted),
+      opponent: ev.adversario ? formatarNomeEquipa(ev.adversario) : undefined,
       locationName: ev.local_nome,
       mapsUrl: ev.maps_url || venue.mapsUrl,
       wazeUrl: venue.wazeUrl,
