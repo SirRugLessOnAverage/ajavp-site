@@ -45,7 +45,7 @@ export const TENIS_MESA_ENCONTROS: TenisMesaEncontroInfo[] = [
   },
   {
     numero: 2,
-    data: '2027-01-23',
+    data: '2027-01-30',
     local: 'Casa da Juventude de Guilhabreu',
     estado: 'Agendado',
     descricao: '2º Encontro Concelhio Oficial de Ténis de Mesa dos XL JIF (Manhã 09h30 • Tarde 14h30).'

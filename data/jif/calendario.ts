@@ -173,16 +173,6 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     time: 'Mindelo (08h45-11h45) | Caxinas Sub-7 (09h30 e 11h00)'
   },
   {
-    id: 16,
-    date: '2027-01-23',
-    day: '23',
-    month: 'JAN',
-    sport: 'tenis-mesa',
-    title: 'Ténis de Mesa • 2º Encontro Concelhio Oficial',
-    location: 'Casa da Juventude de Guilhabreu',
-    time: 'Manhã 09h30 (Sub-11, 13 masc, Sub-15 fem) | Tarde 14h30 (Sub-16 e Livre)'
-  },
-  {
     id: 17,
     date: '2027-01-30',
     day: '30',
@@ -191,6 +181,16 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     title: 'Futsal • 8ª Jornada • AJAVP em Macieira (Sub-13 às 09h00 e Sub-9 às 10h00 vs Touguinha Touguinhó)',
     location: 'Pavilhões de Macieira, Mindelo, Canidelo e Fajozes',
     time: '09h00 (Sub-13) | 10h00 (Sub-9) em Macieira'
+  },
+  {
+    id: 16,
+    date: '2027-01-30',
+    day: '30',
+    month: 'JAN',
+    sport: 'tenis-mesa',
+    title: 'Ténis de Mesa • 2º Encontro Concelhio Oficial',
+    location: 'Casa da Juventude de Guilhabreu',
+    time: 'Manhã 09h30 (Sub-11, 13 masc, Sub-15 fem) | Tarde 14h30 (Sub-16 e Livre)'
   },
   {
     id: 18,
