@@ -88,12 +88,12 @@ export function normalizarEscalaoJogo(escalao?: string, nomePavilhao?: string): 
  * Padroniza a exibição de equipas:
  * Converte variantes de Vilar do Pinheiro, Touguinha/Touguinhó e Outeiro Maior para os seus nomes oficiais.
  */
-export function formatarNomeEquipa(nome?: string): string {
+export function formatarNomeEquipa(nome?: string, compact = false): string {
   if (!nome) return '';
   const n = nome.trim();
   const chave = chaveCanonicaEquipa(n);
 
-  if (chave === 'ajavp') return 'AJAVP (Vilar do Pinheiro)';
+  if (chave === 'ajavp') return compact ? 'AJAVP' : 'AJAVP (Vilar do Pinheiro)';
   if (chave === 'touguinha') return 'Touguinha Touguinhó';
   if (chave === 'outeiro') return 'Outeiro Maior';
 

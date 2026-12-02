@@ -13,6 +13,7 @@ import {
   Navigation,
   Sparkles,
   Flame,
+  ChevronLeft,
   ChevronRight,
   CheckCircle2,
   Star,
@@ -36,6 +37,8 @@ import {
   getEscalaoBadgeStyle,
   formatTitleWithEscalao,
   cleanFutsalEyebrowLabel,
+  getSpotlightDayEvents,
+  formatSpotlightPillLabel,
 } from "@/lib/agenda/match-formatting";
 
 export {
@@ -267,6 +270,8 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
   const [meuEscalao, setMeuEscalao] = useState<string>("todos");
   const [agendaModalMatch, setAgendaModalMatch] = useState<DynamicAgendaItem | null>(null);
   const [tempoRestante, setTempoRestante] = useState({ dias: 0, horas: 0, minutos: 0, segundos: 0 });
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [isSlidePaused, setIsSlidePaused] = useState(false);
 
   const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const allAgendaItems = useMemo(
@@ -288,20 +293,34 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
     } catch {}
   };
 
-  // Spotlight: Próximo jogo da AJAVP (adaptado ao Meu Escalão se selecionado)
-  const proximoJogo = useMemo(() => {
-    if (meuEscalao !== "todos") {
-      const jogoDoEscalao = allAgendaItems.find(
-        (i) =>
-          i.isAjavpMatch &&
-          (i.escalao || i.categoryLabel || "")
-            .toLowerCase()
-            .includes(meuEscalao.toLowerCase())
-      );
-      if (jogoDoEscalao) return jogoDoEscalao;
+  // Spotlight: Todos os jogos/provas do mesmo dia do próximo evento AJAVP
+  const spotlightEvents = useMemo(
+    () => getSpotlightDayEvents(allAgendaItems, meuEscalao),
+    [allAgendaItems, meuEscalao]
+  );
+
+  useEffect(() => {
+    setActiveSlideIndex(0);
+  }, [meuEscalao, spotlightEvents.length]);
+
+  useEffect(() => {
+    if (spotlightEvents.length <= 1 || isSlidePaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
     }
-    return allAgendaItems.find((i) => i.isAjavpMatch) || allAgendaItems[0] || null;
-  }, [allAgendaItems, meuEscalao]);
+
+    const timer = setInterval(() => {
+      setActiveSlideIndex((prev) => (prev + 1) % spotlightEvents.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [spotlightEvents.length, isSlidePaused]);
+
+  const safeSlideIndex =
+    spotlightEvents.length > 0 ? activeSlideIndex % spotlightEvents.length : 0;
+  const proximoJogo = spotlightEvents[safeSlideIndex] ?? null;
 
   // Contagem decrescente em tempo real para o Spotlight
   useEffect(() => {
@@ -404,9 +423,15 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
           </div>
         </div>
 
-        {/* 1. SPOTLIGHT: PRÓXIMO CONFRONTO AJAVP (CARD NOBRE COM CONTAGEM DECRESCENTE) */}
+        {/* 1. SPOTLIGHT: PRÓXIMO CONFRONTO AJAVP (CARD NOBRE COM CONTAGEM DECRESCENTE E SLIDE DO DIA) */}
         {proximoJogo && (
-          <div className="relative overflow-hidden rounded-3xl sm:rounded-4xl bg-linear-to-r from-brand-navy via-slate-900 to-emerald-950 text-white border border-white/10 shadow-2xl p-6 sm:p-8 lg:p-10">
+          <div
+            onMouseEnter={() => setIsSlidePaused(true)}
+            onMouseLeave={() => setIsSlidePaused(false)}
+            onFocusCapture={() => setIsSlidePaused(true)}
+            onBlurCapture={() => setIsSlidePaused(false)}
+            className="relative overflow-hidden rounded-3xl sm:rounded-4xl bg-linear-to-r from-brand-navy via-slate-900 to-emerald-950 text-white border border-white/10 shadow-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+          >
             {/* Ambient Glows */}
             <div
               className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"
@@ -416,6 +441,62 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
               className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"
               aria-hidden="true"
             />
+
+            {spotlightEvents.length > 1 && (
+              <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 shrink-0 mr-1">
+                    {spotlightEvents.length} neste dia:
+                  </span>
+                  {spotlightEvents.map((evItem, idx) => {
+                    const isSelected = idx === safeSlideIndex;
+                    return (
+                      <button
+                        key={evItem.id}
+                        type="button"
+                        onClick={() => setActiveSlideIndex(idx)}
+                        aria-current={isSelected ? "true" : undefined}
+                        className={`motion-press px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer shrink-0 border active:scale-[0.97] ${
+                          isSelected
+                            ? "bg-amber-400 text-slate-950 border-amber-300 shadow-sm font-black"
+                            : "bg-white/10 hover:bg-white/20 text-slate-200 border-white/15"
+                        }`}
+                      >
+                        {formatSpotlightPillLabel(evItem)}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center justify-end gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveSlideIndex(
+                        (prev) => (prev - 1 + spotlightEvents.length) % spotlightEvents.length
+                      )
+                    }
+                    aria-label="Jogo anterior do dia"
+                    className="motion-press p-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors cursor-pointer active:scale-[0.95]"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <span className="text-xs font-black tabular-nums text-slate-300 min-w-[38px] text-center">
+                    {safeSlideIndex + 1} / {spotlightEvents.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveSlideIndex((prev) => (prev + 1) % spotlightEvents.length)
+                    }
+                    aria-label="Próximo jogo do dia"
+                    className="motion-press p-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors cursor-pointer active:scale-[0.95]"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Lado Esquerdo do Spotlight */}

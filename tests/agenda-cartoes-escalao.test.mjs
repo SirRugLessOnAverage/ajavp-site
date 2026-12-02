@@ -7,6 +7,8 @@ import {
   getEscalaoBadgeStyle,
   formatTitleWithEscalao,
   cleanFutsalEyebrowLabel,
+  getSpotlightDayEvents,
+  formatSpotlightPillLabel,
 } from "../lib/agenda/match-formatting.ts";
 
 test("Agenda: cleanFutsalEyebrowLabel remove referências mistas de outros escalões", () => {
@@ -90,4 +92,62 @@ test("Agenda: AgendaMatchCenter usa títulos com escalão e substitui chip redun
     agendaContent.includes("formatarNomeEquipa("),
     "buildDynamicAgenda deve formatar equipas com formatarNomeEquipa para exibir AJAVP (Vilar do Pinheiro)"
   );
+  assert.ok(
+    agendaContent.includes("getSpotlightDayEvents("),
+    "AgendaMatchCenter deve agrupar todos os jogos/provas do mesmo dia no Spotlight"
+  );
+  assert.ok(
+    agendaContent.includes("prefers-reduced-motion: reduce"),
+    "Auto-slide do Spotlight deve respeitar prefers-reduced-motion"
+  );
+});
+
+test("Agenda: getSpotlightDayEvents devolve todos os jogos e atividades do mesmo dia", () => {
+  const sample = [
+    {
+      dateStr: "2026-12-12",
+      escalao: "Sub-11",
+      categoryLabel: "Futsal • 6ª Jornada",
+      timeLabel: "08h45",
+      title: "Sub-11 • AJAVP (Vilar do Pinheiro) vs Bagunte",
+      isAjavpMatch: true,
+    },
+    {
+      dateStr: "2026-12-12",
+      escalao: "Sub-13",
+      categoryLabel: "Futsal • 6ª Jornada",
+      timeLabel: "09h45",
+      title: "Sub-13 • AJAVP (Vilar do Pinheiro) vs Tougues",
+      isAjavpMatch: true,
+    },
+    {
+      dateStr: "2026-12-12",
+      escalao: undefined,
+      categoryLabel: "Duatlo BTT • XL JIF",
+      timeLabel: "Inscrições até 09h00 | Início 09h30",
+      title: "Duatlo BTT",
+      isAjavpMatch: false,
+    },
+    {
+      dateStr: "2026-12-19",
+      escalao: "Sub-9",
+      categoryLabel: "Futsal • Sub-9 Masculinos",
+      timeLabel: "10h00",
+      title: "Sub-9 • Arcos vs AJAVP (Vilar do Pinheiro)",
+      isAjavpMatch: true,
+    },
+  ];
+
+  const allSameDay = getSpotlightDayEvents(sample, "todos");
+  assert.equal(allSameDay.length, 3);
+  assert.equal(allSameDay[0].escalao, "Sub-11");
+  assert.equal(allSameDay[1].escalao, "Sub-13");
+  assert.equal(allSameDay[2].title, "Duatlo BTT");
+
+  const onlySub13 = getSpotlightDayEvents(sample, "Sub-13");
+  assert.equal(onlySub13.length, 1);
+  assert.equal(onlySub13[0].escalao, "Sub-13");
+
+  assert.equal(formatSpotlightPillLabel(sample[0]), "Sub-11 • 08h45");
+  assert.equal(formatSpotlightPillLabel(sample[2]), "Duatlo BTT • 09h00");
 });

@@ -81,3 +81,57 @@ export function cleanFutsalEyebrowLabel(
     usedNoteAsRound: false,
   };
 }
+
+export interface SpotlightSelectableItem {
+  dateStr: string;
+  escalao?: string;
+  categoryLabel: string;
+  timeLabel: string;
+  title: string;
+  isAjavpMatch?: boolean;
+}
+
+/**
+ * Returns all chronological events occurring on the same day as the next
+ * target event (filtered by `meuEscalao` when a specific age group is active).
+ */
+export function getSpotlightDayEvents<T extends SpotlightSelectableItem>(
+  items: T[],
+  meuEscalao: string
+): T[] {
+  if (items.length === 0) return [];
+
+  const normalizedEscalao = meuEscalao.trim().toLowerCase();
+  const hasSpecificEscalao = normalizedEscalao !== "" && normalizedEscalao !== "todos";
+
+  const matchesEscalao = (item: T) =>
+    (item.escalao || item.categoryLabel || "").toLowerCase().includes(normalizedEscalao);
+
+  const anchor = hasSpecificEscalao
+    ? items.find((i) => i.isAjavpMatch && matchesEscalao(i)) ??
+      items.find(matchesEscalao) ??
+      items.find((i) => i.isAjavpMatch) ??
+      items[0]
+    : items.find((i) => i.isAjavpMatch) ?? items[0];
+
+  if (!anchor) return [];
+
+  const sameDay = items.filter((i) => i.dateStr === anchor.dateStr);
+  if (hasSpecificEscalao) {
+    const filteredSameDay = sameDay.filter(matchesEscalao);
+    if (filteredSameDay.length > 0) return filteredSameDay;
+  }
+
+  return sameDay;
+}
+
+/** Formats a compact pill label for Spotlight day-carousel navigation. */
+export function formatSpotlightPillLabel(item: SpotlightSelectableItem): string {
+  const compactTime =
+    item.timeLabel.match(/\d{1,2}h\d{2}/i)?.[0] || item.timeLabel.slice(0, 12);
+  if (item.escalao) {
+    return `${item.escalao} • ${compactTime}`;
+  }
+  const shortCategory = item.categoryLabel.split("•")[0]?.trim() || item.title;
+  return `${shortCategory} • ${compactTime}`;
+}

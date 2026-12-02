@@ -267,7 +267,7 @@ export default async function HomePage() {
                                 {jogo.escalao || "Futsal"}
                               </span>
                               <span className="truncate">
-                                {formatarNomeEquipa(jogo.casa)} vs {formatarNomeEquipa(jogo.fora)}
+                                {formatarNomeEquipa(jogo.casa, true)} vs {formatarNomeEquipa(jogo.fora, true)}
                               </span>
                             </span>
                             <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium pl-0.5 truncate sm:hidden">
