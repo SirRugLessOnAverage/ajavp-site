@@ -71,6 +71,7 @@ function chaveConfronto(escalao?: string, pavNome?: string, casa?: string, fora?
 function construirJornadasBase(todayStr: string = obterDataHojePortugal()): FutsalJornada[] {
   return FUTSAL_JORNADAS.map((fj) => ({
     numero: fj.number,
+    label: fj.label,
     data: fj.formattedDate || fj.date,
     estado: fj.date < todayStr ? 'Concluída' : 'Agendada',
     pavilhoes: fj.venueSessions.map((v) => ({
@@ -575,6 +576,7 @@ export function resolverEstadoDinamicoFutsal(
 
   const proximaJornada = {
     numero: proximaObj.numero,
+    label: metaAtiva?.label,
     dataPrevisao: metaAtiva?.formattedDate || proximaObj.data,
     estado: metaAtiva?.isTaça ? 'Taça Concelhia' : proximaObj.estado,
     jogosAjavp: jogosAjavpDaAtiva.map((j) => ({
@@ -599,9 +601,13 @@ export function resolverEstadoDinamicoFutsal(
       )
     );
 
+    const rotuloJornada = metaAtiva?.label
+      ? metaAtiva.label.split('&')[0].trim()
+      : `${proximaObj.numero}ª Jornada`;
+
     const titulo = metaAtiva?.isTaça
-      ? `Taça Concelhia & ${proximaObj.numero}ª Jornada: ${escaloesLista.join(', ')}!`
-      : `${proximaObj.numero}ª Jornada XL JIF: ${escaloesLista.join(', ')} em Campo!`;
+      ? `Taça Concelhia & ${rotuloJornada}: ${escaloesLista.join(', ')}!`
+      : `${rotuloJornada} XL JIF: ${escaloesLista.join(', ')} em Campo!`;
 
     const subtitulo = `A AJAVP entra em ação em ${metaAtiva?.formattedDate || proximaObj.data} nos pavilhões de ${pavilhoesCurtos.join(', ')}. Vem apoiar a formação de Vilar do Pinheiro!`;
     const badge =

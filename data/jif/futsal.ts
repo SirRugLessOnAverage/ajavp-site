@@ -34,6 +34,7 @@ export interface FutsalPavilhao {
 
 export interface FutsalJornada {
   numero: number;
+  label?: string;
   data: string;
   estado: string;
   pavilhoes: FutsalPavilhao[];
@@ -95,6 +96,7 @@ export interface ProximaJornadaJogo {
 
 export interface ProximaJornada {
   numero: number;
+  label?: string;
   dataPrevisao: string;
   estado: string;
   jogosAjavp: ProximaJornadaJogo[];

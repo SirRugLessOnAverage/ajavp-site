@@ -244,7 +244,14 @@ export default async function HomePage() {
                         {proximaJornada
                           ? proximaJornada.numero === 6
                             ? "Próxima Jornada • Taça (1ª Elim.)"
-                            : `Próxima Jornada • ${proximaJornada.numero}ª Jorn.`
+                            : `Próxima Jornada • ${
+                                proximaJornada.label
+                                  ? proximaJornada.label
+                                      .split("&")[0]
+                                      .trim()
+                                      .replace(/Jornada/i, "Jorn.")
+                                  : `${proximaJornada.numero}ª Jorn.`
+                              }`
                           : "Próxima Jornada"}
                       </span>
                     </div>
