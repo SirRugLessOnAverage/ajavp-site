@@ -15,6 +15,7 @@ import {
   Info,
 } from 'lucide-react';
 import type { JifParishRanking, StageHistoryPoint } from '@/data/jif/classificacao';
+import { computeEvolutionChartScale } from '@/lib/jif/chart-scale';
 
 interface JifEvolucaoKpiChartProps {
   rankings: JifParishRanking[];
@@ -63,32 +64,26 @@ export default function JifEvolucaoKpiChart({ rankings }: JifEvolucaoKpiChartPro
     return { rank: melhor.rankAtStage, label: melhor.stageLabel };
   }, [ativa]);
 
-  // Configurações do Gráfico SVG (ViewBox e Coordenadas)
+  const ultimaEtapa = ativa.history?.[ativa.history.length - 1];
+
+  // Configurações do Gráfico SVG (ViewBox e Escala Dinâmica)
   const chartConfig = useMemo(() => {
-    const width = 640;
-    const height = 240;
-    const padding = { top: 30, right: 40, bottom: 40, left: 50 };
-
-    const innerWidth = width - padding.left - padding.right;
-    const innerHeight = height - padding.top - padding.bottom;
-
-    // Escala Y para pontos acumulados (de min pts acumulados até max pts de Bagunte)
-    const maxPts = 190;
-    const minPts = -40;
-    const ptsRange = maxPts - minPts;
-
-    const getY = (pts: number) => {
-      const normalized = (pts - minPts) / ptsRange;
-      return padding.top + innerHeight - normalized * innerHeight;
-    };
-
-    const getX = (index: number, total: number) => {
-      if (total <= 1) return padding.left + innerWidth / 2;
-      return padding.left + (index / (total - 1)) * innerWidth;
-    };
-
-    return { width, height, padding, innerWidth, innerHeight, getY, getX, minPts, maxPts };
-  }, []);
+    const visibleValues: number[] = [];
+    for (const h of ativa.history || []) {
+      visibleValues.push(h.cumulativePts);
+    }
+    if (compararComLider && lider.name !== ativa.name) {
+      for (const h of lider.history || []) {
+        visibleValues.push(h.cumulativePts);
+      }
+    }
+    const stageCount = Math.max(
+      ativa.history?.length || 0,
+      compararComLider ? lider.history?.length || 0 : 0,
+      1
+    );
+    return computeEvolutionChartScale(visibleValues, stageCount);
+  }, [ativa, lider, compararComLider]);
 
   // Gerar caminho SVG para a freguesia ativa
   const pathAtiva = useMemo(() => {
@@ -141,7 +136,7 @@ export default function JifEvolucaoKpiChart({ rankings }: JifEvolucaoKpiChartPro
             Evolução e Tendência Concelhia
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Analise a trajetória prova a prova de cada uma das 19 freguesias desde o Corta-Mato até à 3.ª Jornada de Futsal.
+            Analise a trajetória prova a prova de cada uma das 19 freguesias desde o Corta-Mato até {ultimaEtapa ? `à etapa ${ultimaEtapa.stageLabel}` : 'ao momento'}.
           </p>
         </div>
 
@@ -205,12 +200,12 @@ export default function JifEvolucaoKpiChart({ rankings }: JifEvolucaoKpiChartPro
             {ativa.delta > 0 ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-black text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md">
                 <TrendingUp className="w-3 h-3" />
-                <span>+{ativa.delta} posições vs Pós-Futebol</span>
+                <span>+{ativa.delta} posições vs etapa anterior</span>
               </span>
             ) : ativa.delta < 0 ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-black text-amber-700 dark:text-amber-400 bg-amber-100 dark:bg-amber-950/60 px-2 py-0.5 rounded-md">
                 <TrendingDown className="w-3 h-3" />
-                <span>{ativa.delta} posições vs Pós-Futebol</span>
+                <span>{ativa.delta} posições vs etapa anterior</span>
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 dark:text-slate-400 bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-md">
@@ -236,7 +231,7 @@ export default function JifEvolucaoKpiChart({ rankings }: JifEvolucaoKpiChartPro
             </span>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-1">
-            Média: {(ativa.pontos / 3).toFixed(1)} pts / modalidade
+            Média: {(ativa.pontos / Math.max(1, ativa.history?.length || 1)).toFixed(1)} pts / etapa
           </p>
         </div>
 
@@ -362,7 +357,7 @@ export default function JifEvolucaoKpiChart({ rankings }: JifEvolucaoKpiChartPro
               </defs>
 
               {/* Linhas de Grelha Horizontais */}
-              {[0, 50, 100, 150].map((val) => {
+              {chartConfig.gridTicks.map((val) => {
                 const y = chartConfig.getY(val);
                 return (
                   <g key={val}>
@@ -513,7 +508,7 @@ export default function JifEvolucaoKpiChart({ rankings }: JifEvolucaoKpiChartPro
                       textAnchor="middle"
                       className="fill-slate-400 dark:fill-slate-500 text-[9px] font-medium"
                     >
-                      (+{p.stagePts} nesta)
+                      ({p.stagePts >= 0 ? `+${p.stagePts}` : p.stagePts} nesta)
                     </text>
 
                     {/* Rótulo do Eixo X: Nome da Etapa */}
@@ -537,7 +532,7 @@ export default function JifEvolucaoKpiChart({ rankings }: JifEvolucaoKpiChartPro
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>
-              <strong>Trajetória de {ativa.name}:</strong> Iniciou em {ativa.history[0]?.rankAtStage}º no Corta-Mato, passou para {ativa.history[1]?.rankAtStage}º no Futebol e ocupa atualmente o {ativa.history[2]?.rankAtStage}º lugar com {ativa.pontos} pontos.
+              <strong>Trajetória de {ativa.name}:</strong> Iniciou em {ativa.history[0]?.rankAtStage}º no Corta-Mato, passou para {ativa.history[1]?.rankAtStage}º no Futebol e ocupa atualmente o {ultimaEtapa?.rankAtStage ?? contextoVizinhos.posAtual}º lugar com {ativa.pontos} pontos.
             </span>
           </div>
         </div>
