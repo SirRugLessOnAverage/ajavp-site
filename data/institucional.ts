@@ -1,4 +1,5 @@
 import { GESTAO_LINKS } from "@/lib/site";
+import { DUATLO_GALLERY_PHOTOS } from "./jif/duatlo-galeria";
 
 export interface SportPhoto {
   src: string;
@@ -95,7 +96,7 @@ export interface GalleryPhoto {
   src: string;
   title: string;
   badge: string;
-  category: "equipamento" | "futsal" | "atletismo" | "outras" | "familia" | "tenis-mesa";
+  category: "equipamento" | "futsal" | "atletismo" | "duatlo" | "outras" | "familia" | "tenis-mesa";
   featuredNew?: boolean;
   objectPosition?: string;
 }
@@ -703,10 +704,11 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: "/assets/images/galeria/duatlo_bagunte_2026.jpg",
     title: "🚴 Comitiva da AJAVP (Vilar do Pinheiro) na 1.ª Prova de Duatlo dos XL JIF em Bagunte — 4.º Lugar Geral, Ouro Feminino e Prata Sub-11",
     badge: "Duatlo • 1.ª Prova",
-    category: "atletismo",
+    category: "duatlo",
     featuredNew: true,
     objectPosition: "center 30%",
   },
+  ...DUATLO_GALLERY_PHOTOS,
   {
     id: "futsal-26-27-sub11-taca-palestra",
     src: "/assets/images/galeria/sub11_taca_palestra_2026.webp",
