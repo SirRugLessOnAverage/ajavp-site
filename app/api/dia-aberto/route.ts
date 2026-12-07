@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { obterIpCliente, verificarRateLimitMemoria } from '@/lib/security';
+import { enviarEmailPreInscricaoDiaAberto } from '@/lib/email/dia-aberto';
 
 const SUPABASE_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL ||
@@ -193,6 +194,17 @@ export async function POST(req: Request) {
     }
 
     const id = await rpcRes.json().catch(() => null);
+
+    await enviarEmailPreInscricaoDiaAberto({
+      id,
+      nomeJovem,
+      anoNascimento,
+      modalidade,
+      nomeEncarregado,
+      contacto,
+      elegibilidadeJif,
+      observacoes,
+    });
 
     return NextResponse.json(
       {
