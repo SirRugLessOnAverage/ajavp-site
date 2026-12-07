@@ -5,6 +5,7 @@ export interface SiteNoticia {
   resumo: string;
   conteudo_html: string;
   capa_url: string | null;
+  youtube_id?: string | null;
   categoria: string | null;
   autor_nome: string | null;
   destaque: boolean | null;
