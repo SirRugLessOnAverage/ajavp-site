@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { EvolucaoJifInfografico } from "@/components/jif/EvolucaoJifInfografico";
 import type { SiteDocumento } from "@/lib/types/database";
 import {
   Shield,
@@ -463,6 +464,13 @@ export default async function AssociacaoPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Evolução Histórica e Impacto Desportivo (2022–2027) */}
+      <section className="py-16 bg-slate-50/70 dark:bg-slate-950/60 border-t border-slate-200/70 dark:border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <EvolucaoJifInfografico />
         </div>
       </section>
 
