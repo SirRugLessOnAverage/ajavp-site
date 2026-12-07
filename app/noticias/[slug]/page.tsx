@@ -93,6 +93,10 @@ export default async function NoticiaDetalhePage({ params }: NoticiaPageProps) {
   const corpoHtml = noticia.conteudo_html?.trim()
     ? sanitizarHtmlEditorial(noticia.conteudo_html)
     : `<p>${escapeHtmlText(noticia.resumo || "")}</p>`;
+  const youtubeId =
+    noticia.youtube_id && /^[a-zA-Z0-9_-]{11}$/.test(noticia.youtube_id.trim())
+      ? noticia.youtube_id.trim()
+      : null;
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-white transition-colors py-10 sm:py-14">
@@ -166,6 +170,20 @@ export default async function NoticiaDetalhePage({ params }: NoticiaPageProps) {
             className="w-full h-full object-cover object-[center_30%]"
           />
         </div>
+
+        {/* Vídeo YouTube Embutido (quando associado à notícia) */}
+        {youtubeId && (
+          <div className="relative aspect-16/9 rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl bg-black">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+              title={`Vídeo: ${noticia.titulo}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+              className="w-full h-full border-0"
+            />
+          </div>
+        )}
 
         {/* Corpo Editorial */}
         <div
