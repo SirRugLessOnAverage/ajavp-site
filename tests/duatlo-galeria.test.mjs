@@ -38,4 +38,14 @@ test("Galeria Duatlo: institucional.ts e MediaGallery.tsx integram categoria dua
     "utf-8"
   );
   assert.ok(noticias.includes("/multimedia?categoria=duatlo#galeria-fotos"));
+
+  const multimediaPage = fs.readFileSync(
+    path.resolve("app/multimedia/page.tsx"),
+    "utf-8"
+  );
+  assert.ok(multimediaPage.includes('"duatlo"'), "VALID_CATEGORIES deve incluir duatlo");
+  assert.ok(
+    multimediaPage.includes("GALLERY_PHOTOS.filter"),
+    "MultimediaPage deve fazer merge entre site_multimedia e GALLERY_PHOTOS sem descartar fotos estáticas"
+  );
 });
