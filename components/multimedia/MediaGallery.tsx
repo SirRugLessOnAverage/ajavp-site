@@ -19,20 +19,35 @@ const CATEGORY_TABS: {
   { id: "tenis-mesa", label: "Ténis de Mesa (JIF)", icon: "🏓" },
   { id: "equipamento", label: "Novo Equipamento 26/27", icon: "👕" },
   { id: "futsal", label: "Futsal & Futebol", icon: "🥅" },
+  { id: "duatlo", label: "Duatlo BTT (JIF)", icon: "🚴" },
   { id: "atletismo", label: "Atletismo & Campeões", icon: "🏃" },
   { id: "outras", label: "Outras Modalidades", icon: "🏅" },
   { id: "familia", label: "Família & 25 de Abril", icon: "💚" },
 ];
 
+const PAGE_SIZE = 24;
+
 export function MediaGallery({ photos, videos }: MediaGalleryProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("todas");
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const cat = new URLSearchParams(window.location.search).get("categoria");
+    if (cat && CATEGORY_TABS.some((tab) => tab.id === cat)) {
+      setActiveCategory(cat as CategoryFilter);
+      setVisibleCount(PAGE_SIZE);
+    }
+  }, []);
 
   const filteredPhotos =
     activeCategory === "todas"
       ? photos
       : photos.filter((p) => p.category === activeCategory);
+
+  const visiblePhotos = filteredPhotos.slice(0, visibleCount);
 
   const featuredNewPhotos = photos.filter((p) => p.featuredNew);
 
@@ -253,6 +268,7 @@ export function MediaGallery({ photos, videos }: MediaGalleryProps) {
                   aria-selected={isSelected}
                   onClick={() => {
                     setActiveCategory(tab.id);
+                    setVisibleCount(PAGE_SIZE);
                     setLightboxIndex(null);
                   }}
                   className={`motion-press inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
@@ -280,7 +296,7 @@ export function MediaGallery({ photos, videos }: MediaGalleryProps) {
 
         {/* Grelha de Fotografias */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          {filteredPhotos.map((photo, index) => (
+          {visiblePhotos.map((photo, index) => (
             <button
               key={photo.id}
               type="button"
@@ -313,6 +329,30 @@ export function MediaGallery({ photos, videos }: MediaGalleryProps) {
             </button>
           ))}
         </div>
+
+        {visibleCount < filteredPhotos.length && (
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              A mostrar {visiblePhotos.length} de {filteredPhotos.length} fotografias
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="motion-press px-5 py-2.5 rounded-full bg-brand-green hover:bg-brand-greenDark text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
+              >
+                Carregar mais (+{Math.min(PAGE_SIZE, filteredPhotos.length - visiblePhotos.length)})
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleCount(filteredPhotos.length)}
+                className="motion-press px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-white/10 transition-colors cursor-pointer"
+              >
+                Ver todas ({filteredPhotos.length})
+              </button>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* SECÇÃO 3: VÍDEOS & REELS DA ÉPOCA */}

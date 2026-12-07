@@ -292,6 +292,9 @@ export const FALLBACK_NOTICIAS: SiteNoticia[] = [
 export function getNoticiaLink(item: SiteNoticia): { href: string; label: string } {
   const cat = (item.categoria || "").toLowerCase();
   const slug = (item.slug || "").toLowerCase();
+  if (slug === "ajavp-duatlo-bagunte-2026-xl-jif") {
+    return { href: "/multimedia?categoria=duatlo#galeria-fotos", label: "Ver Galeria de Fotos do Duatlo" };
+  }
   if (slug.includes("duatlo") || cat.includes("duatlo")) {
     return { href: "/jif#duatlo", label: "Ver Quadro de Honra & Duatlo" };
   }

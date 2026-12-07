@@ -38,7 +38,7 @@ test("UI JIF & Notícia: tabela inclui coluna Duatlo e notícia oficial publicad
     "utf-8"
   );
   assert.ok(
-    noticiasContent.includes("duatlo-jif-ajavp-vilar-do-pinheiro-4-lugar-ouro-feminino-prata-sub11")
+    noticiasContent.includes("ajavp-duatlo-bagunte-2026-xl-jif")
   );
   assert.ok(noticiasContent.includes("/assets/images/galeria/duatlo_bagunte_2026.jpg"));
   assert.ok(fs.existsSync(path.resolve("public/assets/images/galeria/duatlo_bagunte_2026.jpg")));
