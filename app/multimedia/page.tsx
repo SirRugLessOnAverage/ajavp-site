@@ -63,6 +63,7 @@ const VALID_CATEGORIES = new Set<GalleryPhoto["category"]>([
   "equipamento",
   "futsal",
   "atletismo",
+  "duatlo",
   "outras",
   "familia",
   "tenis-mesa",
@@ -106,7 +107,11 @@ export default async function MultimediaPage() {
           description: r.description || "",
         }));
 
-      if (dbPhotos.length > 0) photos = dbPhotos;
+      if (dbPhotos.length > 0) {
+        const dbSrcs = new Set(dbPhotos.map((p) => p.src));
+        const extraStaticPhotos = GALLERY_PHOTOS.filter((p) => !dbSrcs.has(p.src));
+        photos = [...extraStaticPhotos, ...dbPhotos];
+      }
       if (dbVideos.length > 0) videos = dbVideos;
     }
   } catch (err) {
