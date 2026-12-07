@@ -11,25 +11,26 @@ interface NoticiasSectionProps {
 export const FALLBACK_NOTICIAS: SiteNoticia[] = [
   {
     id: "fallback-n-duatlo-bagunte-1a-prova",
-    slug: "duatlo-jif-ajavp-vilar-do-pinheiro-4-lugar-ouro-feminino-prata-sub11",
-    titulo: "Duatlo JIF: AJAVP (Vilar do Pinheiro) Brilha em Bagunte com 4.º Lugar Geral, Ouro Feminino e Prata Sub-11",
+    slug: "ajavp-duatlo-bagunte-2026-xl-jif",
+    titulo: "AJAVP arranca XL JIF com 4.º Lugar Geral e pódios no Duatlo de Bagunte",
     resumo:
-      "Com 15 atletas em prova na Cividade de Bagunte, a AJAVP (Vilar do Pinheiro) conquistou o 4.º lugar coletivo entre 16 freguesias (+26 pontos na Geral JIF), com Ouro individual e coletivo em Livre Femininos e Prata coletiva em Sub-11 Masculinos.",
+      "Os 15 atletas da AJAVP brilharam na 1.ª prova dos XL Jogos Inter-Freguesias em Bagunte, conquistando o 1.º lugar coletivo em Livre Femininos, 2.º em Sub-11 Masculinos e o 4.º lugar na geral entre 16 freguesias (+26 pontos na Geral JIF, consolidando o 4.º lugar concelhio com 222 pontos).",
     conteudo_html: `
-      <p>A comitiva da <strong>AJAVP (Vilar do Pinheiro)</strong> assinou uma excelente prestação este sábado, <strong>5 de dezembro de 2026</strong>, na <strong>1.ª Prova de Duatlo dos XL Jogos Inter-Freguesias</strong>, disputada na Cividade de Bagunte.</p>
-      <p>Entre <strong>16 freguesias participantes</strong>, Vilar do Pinheiro alcançou o <strong>4.º lugar geral coletivo</strong> (36 pontos de prova, somando <strong>+26 pontos</strong> na Classificação Geral Virtual dos XL JIF e consolidando o <strong>4.º lugar concelhio com 222 pontos</strong>, a apenas 6 pontos do pódio).</p>
-      <h3>🥇 Destaques &amp; Pódios da AJAVP (15 Atletas em Prova)</h3>
+      <p>No arranque da prova de Duatlo dos <strong>XL Jogos Inter-Freguesias</strong>, na Cividade de Bagunte (5 de dezembro de 2026), a comitiva da AJAVP – Associação Jovens e Adultos de Vilar do Pinheiro protagonizou uma manhã de enorme garra, superação e espírito de equipa.</p>
+      <p>Com a entrega exemplar dos nossos <strong>15 atletas</strong> em prova entre <strong>16 freguesias participantes</strong>, conquistámos um brilhante <strong>4.º Lugar Geral coletivo (36 pontos de prova)</strong>, somando <strong>+26 pontos</strong> na Classificação Geral Virtual dos XL JIF e consolidando o <strong>4.º lugar concelhio com 222 pontos</strong> (a apenas 6 pontos do pódio).</p>
+      <h3>🥇 Classificações Oficiais por Escalão</h3>
       <ul>
-        <li><strong>Livre Femininos (1.º Lugar Coletivo 🥇 • 18 pts):</strong> Vitória coletiva com <strong>Ana Pereira</strong> em <strong>1.º lugar individual (Ouro 🥇)</strong>, acompanhada por Inês Almeida (7.º), Filipa Lima (10.º), Diana Barata (11.º) e Beatriz Ribeiro (13.º).</li>
-        <li><strong>Sub-11 Masculinos (2.º Lugar Coletivo 🥈 • 20 pts):</strong> Grande prova de equipa com Rafael Vieira (5.º), Diogo Moura (6.º) e Rodrigo Vieira (9.º).</li>
-        <li><strong>Sub-13 Masculinos (4.º Lugar Coletivo • 47 pts):</strong> Leandro Fernandes (12.º), Henrique Ribeiro (17.º) e Gonçalo Bertão (18.º).</li>
-        <li><strong>Livre Masculinos (4.º Lugar Coletivo • 49 pts):</strong> Rui Neves (12.º), Rui Vieira (16.º), Maurício Xavier (21.º) e Francisco Azevedo (23.º).</li>
+        <li><strong>Livre Femininos — 1.º Lugar Coletivo 🥇 (18 pts):</strong> Carina Pereira (1.º Lugar Individual 🥇), Diana Barata (3.º Lugar / Pódio Veteranos Femininos 🥉), Inês Almeida (7.º), Filipa Lima (10.º) e Beatriz Ribeiro (13.º).</li>
+        <li><strong>Sub-11 Masculinos — 2.º Lugar Coletivo 🥈 (20 pts):</strong> Rafael Vieira (5.º), Diogo Moura (6.º) e Rodrigo Vieira (9.º).</li>
+        <li><strong>Sub-13 Masculinos — 4.º Lugar Coletivo (47 pts):</strong> Leandro Fernandes (12.º), Henrique Ribeiro (17.º) e Gonçalo Bertão (18.º).</li>
+        <li><strong>Livre Masculinos — 4.º Lugar Coletivo (49 pts):</strong> Rui Neves (12.º), Rui Vieira (16.º), Maurício Xavier (21.º) e Francisco Azevedo (23.º).</li>
       </ul>
-      <p>Parabéns a todos os atletas, treinadores e famílias da Mancha Verde pelo esforço, espírito de equipa e dedicação em representação da nossa freguesia!</p>
+      <p>Deixamos um agradecimento especial a todos os atletas pela entrega dentro de prova, aos treinadores, pais e apoiantes que estiveram em Bagunte a puxar pelas nossas cores. Continuamos juntos na luta pelo pódio!</p>
+      <p><em>Fotografia: Guilherme Macedo (@guilhermelostcam)</em></p>
     `.trim(),
     capa_url: "/assets/images/galeria/duatlo_bagunte_2026.jpg",
-    categoria: "Duatlo • JIF",
-    autor_nome: "Direção Desportiva AJAVP",
+    categoria: "Competição & JIF",
+    autor_nome: "Direção AJAVP",
     destaque: true,
     publicado: true,
     publicado_em: "2026-12-07T11:30:00Z",
