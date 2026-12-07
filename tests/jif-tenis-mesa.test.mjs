@@ -28,14 +28,14 @@ test("Classificação Geral Virtual: deve integrar 4ª etapa (TM) com rigor mate
   // Vilar do Pinheiro
   assert.ok(content.includes('name: "Vilar do Pinheiro"'), "Deve conter Vilar do Pinheiro");
   assert.ok(content.includes("tmPts: 54"), "AJAVP deve ter 54 pts em TM");
-  assert.ok(content.includes("pontos: 196"), "AJAVP deve ter 196 pontos acumulados");
-  assert.ok(content.includes("gold: 5, silver: 5, bronze: 5"), "AJAVP deve liderar o medalheiro com 5 ouros, 5 pratas e 5 bronzes");
+  assert.ok(content.includes("pontos: 222"), "AJAVP deve ter 222 pontos acumulados pós-Duatlo");
+  assert.ok(content.includes("gold: 7, silver: 6, bronze: 5"), "AJAVP deve liderar o medalheiro com 7 ouros, 6 pratas e 5 bronzes");
   assert.ok(content.includes("stageId: 'tm'"), "History deve conter etapa tm");
 
   // Top 3 concelhio
-  assert.ok(content.includes("pontos: 213"), "Bagunte deve ter 213 pontos");
-  assert.ok(content.includes("pontos: 202"), "Árvore deve ter 202 pontos");
-  assert.ok(content.includes("pontos: 198"), "Gião deve ter 198 pontos");
+  assert.ok(content.includes("pontos: 245"), "Bagunte deve ter 245 pontos");
+  assert.ok(content.includes("pontos: 230"), "Árvore deve ter 230 pontos");
+  assert.ok(content.includes("pontos: 228"), "Gião deve ter 228 pontos");
 });
 
 test("UI & Componentes: Hub JIF e Homepage devem integrar Quadro de Honra e Banners", async () => {

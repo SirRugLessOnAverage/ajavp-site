@@ -10,6 +10,33 @@ interface NoticiasSectionProps {
 
 export const FALLBACK_NOTICIAS: SiteNoticia[] = [
   {
+    id: "fallback-n-duatlo-bagunte-1a-prova",
+    slug: "duatlo-jif-ajavp-vilar-do-pinheiro-4-lugar-ouro-feminino-prata-sub11",
+    titulo: "Duatlo JIF: AJAVP (Vilar do Pinheiro) Brilha em Bagunte com 4.º Lugar Geral, Ouro Feminino e Prata Sub-11",
+    resumo:
+      "Com 15 atletas em prova na Cividade de Bagunte, a AJAVP (Vilar do Pinheiro) conquistou o 4.º lugar coletivo entre 16 freguesias (+26 pontos na Geral JIF), com Ouro individual e coletivo em Livre Femininos e Prata coletiva em Sub-11 Masculinos.",
+    conteudo_html: `
+      <p>A comitiva da <strong>AJAVP (Vilar do Pinheiro)</strong> assinou uma excelente prestação este sábado, <strong>5 de dezembro de 2026</strong>, na <strong>1.ª Prova de Duatlo dos XL Jogos Inter-Freguesias</strong>, disputada na Cividade de Bagunte.</p>
+      <p>Entre <strong>16 freguesias participantes</strong>, Vilar do Pinheiro alcançou o <strong>4.º lugar geral coletivo</strong> (36 pontos de prova, somando <strong>+26 pontos</strong> na Classificação Geral Virtual dos XL JIF e consolidando o <strong>4.º lugar concelhio com 222 pontos</strong>, a apenas 6 pontos do pódio).</p>
+      <h3>🥇 Destaques &amp; Pódios da AJAVP (15 Atletas em Prova)</h3>
+      <ul>
+        <li><strong>Livre Femininos (1.º Lugar Coletivo 🥇 • 18 pts):</strong> Vitória coletiva com <strong>Ana Pereira</strong> em <strong>1.º lugar individual (Ouro 🥇)</strong>, acompanhada por Inês Almeida (7.º), Filipa Lima (10.º), Diana Barata (11.º) e Beatriz Ribeiro (13.º).</li>
+        <li><strong>Sub-11 Masculinos (2.º Lugar Coletivo 🥈 • 20 pts):</strong> Grande prova de equipa com Rafael Vieira (5.º), Diogo Moura (6.º) e Rodrigo Vieira (9.º).</li>
+        <li><strong>Sub-13 Masculinos (4.º Lugar Coletivo • 47 pts):</strong> Leandro Fernandes (12.º), Henrique Ribeiro (17.º) e Gonçalo Bertão (18.º).</li>
+        <li><strong>Livre Masculinos (4.º Lugar Coletivo • 49 pts):</strong> Rui Neves (12.º), Rui Vieira (16.º), Maurício Xavier (21.º) e Francisco Azevedo (23.º).</li>
+      </ul>
+      <p>Parabéns a todos os atletas, treinadores e famílias da Mancha Verde pelo esforço, espírito de equipa e dedicação em representação da nossa freguesia!</p>
+    `.trim(),
+    capa_url: "/assets/images/galeria/duatlo_bagunte_2026.jpg",
+    categoria: "Duatlo • JIF",
+    autor_nome: "Direção Desportiva AJAVP",
+    destaque: true,
+    publicado: true,
+    publicado_em: "2026-12-07T11:30:00Z",
+    created_at: "2026-12-07T11:30:00Z",
+    updated_at: "2026-12-07T11:30:00Z",
+  },
+  {
     id: "fallback-n-taca-sub11-comunicado12",
     slug: "sub11-vencem-taca-e-comunicado-12-duatlo-bagunte",
     titulo: "Sub-11 Vencem Tougues (3-2) na Taça e Comunicado 12 Confirma Duatlo a 05/Dez",
@@ -32,7 +59,7 @@ export const FALLBACK_NOTICIAS: SiteNoticia[] = [
     capa_url: "/assets/images/galeria/sub11_taca_palestra_2026.webp",
     categoria: "Futsal & Duatlo • JIF",
     autor_nome: "Direção Desportiva AJAVP",
-    destaque: true,
+    destaque: false,
     publicado: true,
     publicado_em: "2026-11-30T12:15:00Z",
     created_at: "2026-11-30T12:15:00Z",
@@ -265,7 +292,7 @@ export function getNoticiaLink(item: SiteNoticia): { href: string; label: string
   const cat = (item.categoria || "").toLowerCase();
   const slug = (item.slug || "").toLowerCase();
   if (slug.includes("duatlo") || cat.includes("duatlo")) {
-    return { href: "/jif#duatlo", label: "Ver Regulamento & Percursos Duatlo" };
+    return { href: "/jif#duatlo", label: "Ver Quadro de Honra & Duatlo" };
   }
   if (slug.includes("tenis") || cat.includes("ténis") || cat.includes("tenis")) {
     return { href: "/jif/classificacao#tenis-de-mesa", label: "Ver Quadro de Honra Ténis de Mesa" };

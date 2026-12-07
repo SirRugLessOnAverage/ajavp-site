@@ -699,6 +699,15 @@ export const SPONSORS_LIST: SponsorItem[] = [
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
+    id: "duatlo-26-27-bagunte-1a-prova",
+    src: "/assets/images/galeria/duatlo_bagunte_2026.jpg",
+    title: "🚴 Comitiva da AJAVP (Vilar do Pinheiro) na 1.ª Prova de Duatlo dos XL JIF em Bagunte — 4.º Lugar Geral, Ouro Feminino e Prata Sub-11",
+    badge: "Duatlo • 1.ª Prova",
+    category: "atletismo",
+    featuredNew: true,
+    objectPosition: "center 30%",
+  },
+  {
     id: "futsal-26-27-sub11-taca-palestra",
     src: "/assets/images/galeria/sub11_taca_palestra_2026.webp",
     title: "🏆 Palestra técnica antes da vitória épica dos Sub-11 (3-2 frente a Tougues) na Taça Concelhia dos XL JIF",

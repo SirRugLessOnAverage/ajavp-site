@@ -155,3 +155,75 @@ export const DUATLO_SECOES_REGULAMENTO: DuatloSecaoRegulamento[] = [
     ],
   },
 ];
+
+export interface DuatloAtletaResultado {
+  clas: number;
+  nome: string;
+}
+
+export interface DuatloEscalaoResultado {
+  escalao: string;
+  clasColetiva?: number;
+  pontosProva?: number;
+  medalha?: 'ouro' | 'prata' | 'bronze';
+  atletas: DuatloAtletaResultado[];
+}
+
+export const DUATLO_1A_PROVA_RESULTADOS = {
+  data: '2026-12-05',
+  dataFormatada: '05 de Dezembro de 2026',
+  local: 'Cividade de Bagunte',
+  equipasParticipantes: 16,
+  ajavpClasGeral: 4,
+  ajavpPontosProva: 36,
+  ajavpPontosJif: 26,
+  ajavpTotalAtletas: 15,
+  ajavpMedalhas: { ouro: 2, prata: 1, bronze: 0 },
+  escaloesAjavp: [
+    {
+      escalao: 'Livre Femininos',
+      clasColetiva: 1,
+      pontosProva: 18,
+      medalha: 'ouro',
+      atletas: [
+        { clas: 1, nome: 'Ana Pereira' },
+        { clas: 7, nome: 'Inês Almeida' },
+        { clas: 10, nome: 'Filipa Lima' },
+        { clas: 11, nome: 'Diana Barata' },
+        { clas: 13, nome: 'Beatriz Ribeiro' },
+      ],
+    },
+    {
+      escalao: 'Sub-11 Masculinos',
+      clasColetiva: 2,
+      pontosProva: 20,
+      medalha: 'prata',
+      atletas: [
+        { clas: 5, nome: 'Rafael Vieira' },
+        { clas: 6, nome: 'Diogo Moura' },
+        { clas: 9, nome: 'Rodrigo Vieira' },
+      ],
+    },
+    {
+      escalao: 'Sub-13 Masculinos',
+      clasColetiva: 4,
+      pontosProva: 47,
+      atletas: [
+        { clas: 12, nome: 'Leandro Fernandes' },
+        { clas: 17, nome: 'Henrique Ribeiro' },
+        { clas: 18, nome: 'Gonçalo Bertão' },
+      ],
+    },
+    {
+      escalao: 'Livre Masculinos',
+      clasColetiva: 4,
+      pontosProva: 49,
+      atletas: [
+        { clas: 12, nome: 'Rui Neves' },
+        { clas: 16, nome: 'Rui Vieira' },
+        { clas: 21, nome: 'Maurício Xavier' },
+        { clas: 23, nome: 'Francisco Azevedo' },
+      ],
+    },
+  ] as DuatloEscalaoResultado[],
+};

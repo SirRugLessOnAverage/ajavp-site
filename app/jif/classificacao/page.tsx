@@ -58,7 +58,7 @@ export default async function JifClassificacaoPage() {
         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-400 text-slate-950">
           Classificação Virtual
         </span>
-        <span>XL Jogos Inter-Freguesias 2026/2027 • Corta-Mato, Futebol e Futsal Integrados! 🏆</span>
+        <span>XL Jogos Inter-Freguesias 2026/2027 • Corta-Mato, Futebol, Futsal, Ténis de Mesa e Duatlo Integrados! 🏆</span>
         <Link href="/jif" className="underline hover:text-amber-200 font-semibold ml-1 hidden sm:inline">
           Ver Hub Principal JIF &rarr;
         </Link>

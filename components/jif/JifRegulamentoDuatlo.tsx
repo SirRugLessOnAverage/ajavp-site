@@ -11,11 +11,13 @@ import {
   Users,
   CheckCircle2,
   AlertTriangle,
+  Trophy,
 } from "lucide-react";
 import {
   DUATLO_INFO_GERAL,
   DUATLO_ESCALOES,
   DUATLO_SECOES_REGULAMENTO,
+  DUATLO_1A_PROVA_RESULTADOS,
 } from "@/data/jif/duatlo";
 
 export function JifRegulamentoDuatlo({ className = "" }: { className?: string }) {
@@ -40,10 +42,10 @@ export function JifRegulamentoDuatlo({ className = "" }: { className?: string })
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-[11px] font-black uppercase tracking-wider">
-                Próxima Prova • 05 Dezembro
+                1ª Prova Concluída • 4º Lugar Geral
               </span>
               <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
-                135 Atletas Inscritos
+                15 Atletas AJAVP • +{DUATLO_1A_PROVA_RESULTADOS.ajavpPontosJif} pts JIF
               </span>
             </div>
 
@@ -83,8 +85,57 @@ export function JifRegulamentoDuatlo({ className = "" }: { className?: string })
         </div>
       </div>
 
-      {/* Matriz Oficial de Escalões e Distâncias */}
+      {/* Resultados Oficiais 1ª Prova & Matriz de Escalões */}
       <div className="p-6 sm:p-8 space-y-6">
+        {/* Quadro de Honra da 1ª Prova (05/12/2026) */}
+        <div className="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-500/30 p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-heading font-black text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
+              <Trophy className="w-5 h-5 text-amber-500 shrink-0" />
+              <span>Quadro de Honra AJAVP • 1ª Prova ({DUATLO_1A_PROVA_RESULTADOS.dataFormatada})</span>
+            </h3>
+            <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-brand-navy text-white dark:bg-emerald-500 dark:text-slate-950">
+              {DUATLO_1A_PROVA_RESULTADOS.ajavpClasGeral}º Lugar Geral ({DUATLO_1A_PROVA_RESULTADOS.ajavpPontosProva} pts prova • +{DUATLO_1A_PROVA_RESULTADOS.ajavpPontosJif} pts JIF)
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+            {DUATLO_1A_PROVA_RESULTADOS.escaloesAjavp.map((esc) => (
+              <div
+                key={esc.escalao}
+                className="p-3.5 rounded-xl bg-white dark:bg-slate-900/90 border border-emerald-200/70 dark:border-white/10 space-y-2"
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <span className="font-heading font-black text-xs text-slate-900 dark:text-white">
+                    {esc.escalao}
+                  </span>
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                      esc.medalha === "ouro"
+                        ? "bg-amber-400 text-slate-950"
+                        : esc.medalha === "prata"
+                        ? "bg-slate-200 text-slate-900"
+                        : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                    }`}
+                  >
+                    {esc.clasColetiva}º Coletivo {esc.medalha === "ouro" ? "🥇" : esc.medalha === "prata" ? "🥈" : ""}
+                  </span>
+                </div>
+                <ul className="space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
+                  {esc.atletas.map((a) => (
+                    <li key={a.nome} className="flex items-center justify-between gap-2">
+                      <span className={a.clas === 1 ? "font-black text-amber-700 dark:text-amber-300" : ""}>
+                        {a.clas}º {a.nome}
+                      </span>
+                      {a.clas === 1 && <span aria-label="Medalha de Ouro">🥇</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div>
           <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
             <h3 className="font-heading font-black text-lg text-slate-900 dark:text-white flex items-center gap-2">

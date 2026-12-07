@@ -10,7 +10,7 @@ interface JifRankingTableProps {
 
 export default function JifRankingTable({ rankings = JIF_CLASSIFICACAO }: JifRankingTableProps) {
   const [viewMode, setViewMode] = useState<'total' | 'breakdown' | 'medals'>('total');
-  const [modalidadeFiltro, setModalidadeFiltro] = useState<'atletismo' | 'futebol' | 'futsal' | 'tenis-de-mesa'>('tenis-de-mesa');
+  const [modalidadeFiltro, setModalidadeFiltro] = useState<'atletismo' | 'futebol' | 'futsal' | 'tenis-de-mesa' | 'duatlo'>('duatlo');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   let items = [...rankings];
@@ -29,6 +29,8 @@ export default function JifRankingTable({ rankings = JIF_CLASSIFICACAO }: JifRan
       items.sort((a, b) => b.fsPts - a.fsPts);
     } else if (modalidadeFiltro === 'tenis-de-mesa') {
       items.sort((a, b) => b.tmPts - a.tmPts);
+    } else if (modalidadeFiltro === 'duatlo') {
+      items.sort((a, b) => b.dtPts - a.dtPts);
     }
   }
 
@@ -149,6 +151,17 @@ export default function JifRankingTable({ rankings = JIF_CLASSIFICACAO }: JifRan
             >
               <span>🏓 Ténis de Mesa (E1)</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setModalidadeFiltro('duatlo')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                modalidadeFiltro === 'duatlo'
+                  ? 'bg-blue-600 text-white shadow-xs scale-105'
+                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-100 dark:hover:bg-slate-700'
+              }`}
+            >
+              <span>🚴 Duatlo (E1)</span>
+            </button>
           </div>
 
           <div className="text-[11px] font-bold text-blue-800 dark:text-blue-300 bg-white/70 dark:bg-slate-900/60 px-3 py-1.5 rounded-xl border border-blue-200/60 dark:border-blue-800/40">
@@ -156,6 +169,7 @@ export default function JifRankingTable({ rankings = JIF_CLASSIFICACAO }: JifRan
             {modalidadeFiltro === 'futebol' && '🥇 Bagunte em 1º Lugar (48 pts • Campeã Torneio Futebol)'}
             {modalidadeFiltro === 'futsal' && '🥇 Bagunte em 1º Lugar (75 pts) • Vilar do Pinheiro em 5º (55 pts)'}
             {modalidadeFiltro === 'tenis-de-mesa' && '🥇 Vilar do Pinheiro em 1º Lugar (54 pts • Venceu 1º Encontro com 14 pts de prova)'}
+            {modalidadeFiltro === 'duatlo' && '🚴 Bagunte em 1º (32 pts) • Vilar do Pinheiro em 4º (26 pts JIF • Ouro Livre Fem + Prata Sub-11)'}
           </div>
         </div>
       )}
@@ -247,6 +261,25 @@ export default function JifRankingTable({ rankings = JIF_CLASSIFICACAO }: JifRan
                   >
                     <span className="block font-bold">🏓 Ténis Mesa</span>
                     <span className="block text-[9px] font-normal text-slate-300">1º = 54 pts</span>
+                  </button>
+                </th>
+                <th
+                  scope="col"
+                  aria-sort={viewMode === 'breakdown' && modalidadeFiltro === 'duatlo' ? 'descending' : 'none'}
+                  className="py-1 px-1 text-center min-w-[105px]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => { setViewMode('breakdown'); setModalidadeFiltro('duatlo'); }}
+                    className={`w-full py-2 px-2 rounded-xl transition-colors cursor-pointer text-center focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                      viewMode === 'breakdown' && modalidadeFiltro === 'duatlo'
+                        ? 'bg-blue-800 text-amber-300 ring-2 ring-amber-400 font-black'
+                        : 'hover:bg-brand-navy/80 text-white'
+                    }`}
+                    title="Clique para ordenar por Duatlo"
+                  >
+                    <span className="block font-bold">🚴 Duatlo</span>
+                    <span className="block text-[9px] font-normal text-slate-300">1º = 32 pts</span>
                   </button>
                 </th>
                 <th scope="col" className="py-3 px-3 text-center min-w-[110px] bg-slate-950 text-amber-300 font-black">
@@ -446,6 +479,35 @@ export default function JifRankingTable({ rankings = JIF_CLASSIFICACAO }: JifRan
                             {item.tmRank}º
                           </span>
                           <span className="text-[10px] text-slate-400 block">({item.tmPts} pts)</span>
+                        </div>
+                      )}
+                    </td>
+
+                    {/* Duatlo (E1) */}
+                    <td className={`py-3 px-3 text-center align-middle transition-colors ${
+                      viewMode === 'breakdown' && modalidadeFiltro === 'duatlo'
+                        ? 'bg-blue-500/10 font-bold'
+                        : ''
+                    }`}>
+                      {item.dtNp ? (
+                        <div>
+                          <span className="text-xs font-bold text-rose-600 dark:text-rose-400">N/P</span>
+                          <span className="text-[10px] text-rose-500 font-bold block">(-10 pts)</span>
+                        </div>
+                      ) : (
+                        <div>
+                          <span
+                            className={`text-xs font-bold ${
+                              item.dtRank === 1
+                                ? 'text-amber-600 dark:text-amber-400 font-black'
+                                : item.isAjavp
+                                ? 'text-brand-green dark:text-emerald-400 font-black'
+                                : 'text-slate-800 dark:text-slate-200'
+                            }`}
+                          >
+                            {item.dtRank}º
+                          </span>
+                          <span className="text-[10px] text-slate-400 block">({item.dtPts} pts)</span>
                         </div>
                       )}
                     </td>

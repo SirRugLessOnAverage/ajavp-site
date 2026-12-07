@@ -72,7 +72,7 @@ export default function JifPodioRanking({ rankings }: JifPodioRankingProps) {
               {second.pontos} <span className="text-xs font-normal text-slate-400">pts</span>
             </div>
             <div className="text-[11px] text-slate-500 pt-2 border-t border-slate-100 dark:border-white/5">
-              🏃 {second.cmPts} pts • ⚽ {second.fbPts} pts • 🥅 {second.fsPts} pts
+              🏃 {second.cmPts} • ⚽ {second.fbPts} • 🥅 {second.fsPts} • 🏓 {second.tmPts} • 🚴 {second.dtPts}
             </div>
           </div>
         )}
@@ -95,7 +95,7 @@ export default function JifPodioRanking({ rankings }: JifPodioRankingProps) {
               {first.pontos} <span className="text-xs font-normal text-slate-400">pts</span>
             </div>
             <div className="text-[11px] text-slate-600 dark:text-slate-300 pt-2 border-t border-amber-200 dark:border-white/10 font-medium">
-              🏃 {first.cmPts} pts • ⚽ {first.fbPts} pts • 🥅 {first.fsPts} pts
+              🏃 {first.cmPts} • ⚽ {first.fbPts} • 🥅 {first.fsPts} • 🏓 {first.tmPts} • 🚴 {first.dtPts}
             </div>
           </div>
         )}
@@ -116,7 +116,7 @@ export default function JifPodioRanking({ rankings }: JifPodioRankingProps) {
               {third.pontos} <span className="text-xs font-normal text-slate-400">pts</span>
             </div>
             <div className="text-[11px] text-slate-500 pt-2 border-t border-slate-100 dark:border-white/5">
-              🏃 {third.cmPts} pts • ⚽ {third.fbPts} pts • 🥅 {third.fsPts} pts
+              🏃 {third.cmPts} • ⚽ {third.fbPts} • 🥅 {third.fsPts} • 🏓 {third.tmPts} • 🚴 {third.dtPts}
             </div>
           </div>
         )}
