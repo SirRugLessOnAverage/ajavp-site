@@ -100,6 +100,31 @@ export function formatarNomeEquipa(nome?: string, compact = false): string {
   return n;
 }
 
+export function formatarRotuloJornadaFutsal(jornada: {
+  numero: number;
+  label?: string;
+}): string {
+  const raw = jornada.label?.trim();
+  if (!raw) return `${jornada.numero}ª Jornada`;
+
+  const lower = raw.toLowerCase();
+  if (lower.includes('taça concelhia')) {
+    const matchParen = raw.match(/\(([^)]+)\)/);
+    return matchParen ? `Taça (${matchParen[1]})` : 'Taça Concelhia';
+  }
+  if (lower.includes('jogos em atraso')) {
+    const roundMatch = raw.match(/\d+ª\s*Jornada/i);
+    return roundMatch
+      ? `Atrasos ${roundMatch[0].replace(/Jornada/i, 'Jorn.')}`
+      : 'Jogos em Atraso';
+  }
+  if (lower.includes('torneio de natal')) {
+    return 'Sub-9 & Natal';
+  }
+
+  return raw.split('&')[0]?.trim() || `${jornada.numero}ª Jornada`;
+}
+
 export function equipaCorresponde(nomeBusca: string, nomeEquipa: string): boolean {
   const cBusca = chaveCanonicaEquipa(nomeBusca);
   const cEquipa = chaveCanonicaEquipa(nomeEquipa);
@@ -227,7 +252,7 @@ export function obterJogosDaEquipa(
           matchesMap.set(matchId, {
             id: matchId,
             jornadaNumero: j.numero,
-            jornadaLabel: existente?.jornadaLabel || `${j.numero}ª Jornada`,
+            jornadaLabel: existente?.jornadaLabel || formatarRotuloJornadaFutsal(j),
             data: j.data,
             hora: jogo.hora || existente?.hora || '--:--',
             escalao: escalaoNorm,
