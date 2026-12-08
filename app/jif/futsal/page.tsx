@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import { obterDadosFutsal } from "@/lib/jif/data-service";
 import { FutsalHero } from "@/components/jif/futsal/FutsalHero";
 import { FutsalJornadasView } from "@/components/jif/futsal/FutsalJornadasView";
+import { FutsalTacaBracket } from "@/components/jif/futsal/FutsalTacaBracket";
 import { FutsalClassificacoes } from "@/components/jif/futsal/FutsalClassificacoes";
 import { FutsalMarcadores } from "@/components/jif/futsal/FutsalMarcadores";
 
@@ -49,6 +50,9 @@ export default async function JifFutsalPage() {
           jornadas={futsalData.jornadas}
           jornadaAtivaNumero={futsalData.jornadaAtiva}
         />
+
+        {/* Quadro Eliminatório da Taça Concelhia (1/8 → 1/4 → 1/2 → Final) */}
+        <FutsalTacaBracket />
 
         {/* Tabelas Dinâmicas dos 5 Escalões */}
         <FutsalClassificacoes

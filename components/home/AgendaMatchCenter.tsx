@@ -81,11 +81,14 @@ const SPORT_LABELS: Record<string, string> = {
 };
 
 function findVenueInfo(locationText: string, venueId?: string) {
+  const lower = locationText.toLowerCase();
+  if (venueId === "tbd" || lower.includes("a definir")) {
+    return { mapsUrl: undefined, wazeUrl: undefined };
+  }
   if (venueId) {
     const byId = JIF_VENUES.find((v) => v.id === venueId);
     if (byId) return { mapsUrl: byId.mapsUrl, wazeUrl: byId.wazeUrl };
   }
-  const lower = locationText.toLowerCase();
   const matched = JIF_VENUES.find(
     (v) =>
       lower.includes(v.id) ||

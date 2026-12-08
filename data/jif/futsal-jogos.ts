@@ -578,6 +578,24 @@ export const FUTSAL_JORNADAS: FutsalJornada[] = [
         ]
       }
     ]
+  },
+  {
+    number: 12,
+    label: 'Taça Concelhia (1/4 Final)',
+    date: '2027-02-13',
+    formattedDate: '13 de Fevereiro de 2027',
+    isTaça: true,
+    venueSessions: [
+      {
+        venueId: 'tbd',
+        venueName: 'Pavilhão a definir',
+        matches: [
+          { time: 'A definir', category: 'Sub-9', homeTeam: 'Vilar do Pinheiro', awayTeam: 'Tougues', isCompleted: false, isAjavp: true, notes: '1/4 Final Taça Concelhia' },
+          { time: 'A definir', category: 'Sub-11', homeTeam: 'Vilar do Pinheiro', awayTeam: 'Bagunte', isCompleted: false, isAjavp: true, notes: '1/4 Final Taça Concelhia' },
+          { time: 'A definir', category: 'Sub-13', homeTeam: 'Gião', awayTeam: 'Vilar do Pinheiro', isCompleted: false, isAjavp: true, notes: '1/4 Final Taça Concelhia' }
+        ]
+      }
+    ]
   }
 ];
 

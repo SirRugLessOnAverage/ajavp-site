@@ -208,9 +208,9 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '13',
     month: 'FEV',
     sport: 'futsal',
-    title: 'Futsal • 2ª Eliminatória da Taça Concelhia',
-    location: 'Pavilhões Concelhios',
-    time: 'Manhã 8h45-12h30 | Tarde 14h30-18h00'
+    title: 'Futsal • 1/4 de Final da Taça Concelhia (Sub-9: AJAVP vs Tougues • Sub-11: AJAVP vs Bagunte • Sub-13: Gião vs AJAVP)',
+    location: 'Pavilhões Concelhios (a definir)',
+    time: 'Horários e locais a definir'
   },
   {
     id: 20,
@@ -278,7 +278,7 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '03',
     month: 'ABR',
     sport: 'futsal',
-    title: 'Futsal • 3ª Eliminatória da Taça Concelhia',
+    title: 'Futsal • 1/2 Final da Taça Concelhia',
     location: 'Pavilhões Concelhios',
     time: 'Manhã 8h45-12h30 | Tarde 14h30-18h00'
   },
