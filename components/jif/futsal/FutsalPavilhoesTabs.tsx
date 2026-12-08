@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { MapPin, Calendar, Clock, Trophy, CheckCircle2 } from "lucide-react";
 import type { FutsalJornada, FutsalJogo, FutsalPavilhao } from "@/data/jif/futsal";
+import { formatarRotuloJornadaFutsal } from "@/lib/jif/team-matches";
 
 interface FutsalPavilhoesTabsProps {
   jornadas: FutsalJornada[];
@@ -62,7 +63,7 @@ export function FutsalPavilhoesTabs({
                     : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
-                Jornada {j.numero}
+                {formatarRotuloJornadaFutsal(j)}
                 {j.numero === jornadaAtivaNumero && (
                   <span className="ml-1 text-[9px] px-1 py-0.2 rounded bg-amber-400 text-slate-950 font-black">
                     Ativa

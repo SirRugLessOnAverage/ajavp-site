@@ -23,6 +23,7 @@ import { ShareBar } from "@/components/shared/ShareBar";
 import { identificarPavilhao, PavilhaoInfo } from "@/lib/jif/pavilhoes";
 import {
   formatarNomeEquipa,
+  formatarRotuloJornadaFutsal,
   chaveCanonicaEquipa,
   normalizarEscalaoJogo,
   type ConsolidatedMatch,
@@ -110,7 +111,7 @@ export function FutsalJornadasView({
     setJogoCalendario({
       id: `j${jornadaAtual.numero}-${escalaoNorm}-${chaveCanonicaEquipa(jogo.casa)}-${chaveCanonicaEquipa(jogo.fora)}`,
       jornadaNumero: jornadaAtual.numero,
-      jornadaLabel: `${jornadaAtual.numero}ª Jornada`,
+      jornadaLabel: formatarRotuloJornadaFutsal(jornadaAtual),
       data: jornadaAtual.data,
       hora: jogo.hora,
       escalao: escalaoNorm,
@@ -199,7 +200,7 @@ export function FutsalJornadasView({
                             : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50"
                         }`}
                       >
-                        <span>{j.numero}ª Jornada</span>
+                        <span>{formatarRotuloJornadaFutsal(j)}</span>
                         {isJornadaOficialAtiva && (
                           <span
                             className={`text-[9px] px-1.5 py-0.2 rounded font-black ${
@@ -252,7 +253,7 @@ export function FutsalJornadasView({
               >
                 {jornadas.map((j) => (
                   <option key={j.numero} value={j.numero}>
-                    {j.numero}ª Jornada {j.numero === jornadaAtivaNumero ? "★ (Ativa)" : ""} {j.data ? `• ${j.data}` : ""}
+                    {formatarRotuloJornadaFutsal(j)} {j.numero === jornadaAtivaNumero ? "★ (Ativa)" : ""} {j.data ? `• ${j.data}` : ""}
                   </option>
                 ))}
               </select>
@@ -289,8 +290,8 @@ export function FutsalJornadasView({
             jogos agendados
           </span>
           <ShareBar
-            title={`Futsal XL JIF • ${jornadaAtual?.numero}ª Jornada (${jornadaAtual?.data})`}
-            text={`Confere os jogos e resultados da AJAVP na ${jornadaAtual?.numero}ª Jornada do Futsal JIF!`}
+            title={`Futsal XL JIF • ${jornadaAtual ? formatarRotuloJornadaFutsal(jornadaAtual) : "Jornada"} (${jornadaAtual?.data})`}
+            text={`Confere os jogos e resultados da AJAVP na ${jornadaAtual ? formatarRotuloJornadaFutsal(jornadaAtual) : "jornada"} do Futsal JIF!`}
             url="https://ajavp.pt/jif/futsal"
             compact
           />

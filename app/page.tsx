@@ -23,7 +23,7 @@ import { VdpCommunityHub } from "@/components/home/VdpCommunityHub";
 import { BannerSociosOficial } from "@/components/home/BannerSociosOficial";
 import { obterDadosFutsal } from "@/lib/jif/data-service";
 import { obterNoticiasPublicadas } from "@/lib/noticias";
-import { formatarNomeEquipa } from "@/lib/jif/team-matches";
+import { formatarNomeEquipa, formatarRotuloJornadaFutsal } from "@/lib/jif/team-matches";
 import { JIF_MASTER_EVENTS } from "@/data/jif/calendario";
 import type { SiteNoticia, SiteEvento } from "@/lib/types/database";
 
@@ -95,7 +95,7 @@ export default async function HomePage() {
         startDate: j.hora ? `${jornadaMetaIso}T${j.hora.replace("h", ":")}:00` : jornadaMetaIso,
         locationName: j.pavilhaoNome,
         performers: [formatarNomeEquipa(j.casa), formatarNomeEquipa(j.fora)],
-        description: `${proximaJornada.numero}ª Jornada de Futsal dos XL Jogos Inter-Freguesias em ${j.pavilhaoNome}.`,
+        description: `${formatarRotuloJornadaFutsal(proximaJornada)} de Futsal dos XL Jogos Inter-Freguesias em ${j.pavilhaoNome}.`,
       }))
     : [];
 
@@ -242,16 +242,7 @@ export default async function HomePage() {
                       <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                       <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                         {proximaJornada
-                          ? proximaJornada.numero === 6
-                            ? "Próxima Jornada • Taça (1ª Elim.)"
-                            : `Próxima Jornada • ${
-                                proximaJornada.label
-                                  ? proximaJornada.label
-                                      .split("&")[0]
-                                      .trim()
-                                      .replace(/Jornada/i, "Jorn.")
-                                  : `${proximaJornada.numero}ª Jorn.`
-                              }`
+                          ? `Próxima Jornada • ${formatarRotuloJornadaFutsal(proximaJornada).replace(/Jornada/i, "Jorn.")}`
                           : "Próxima Jornada"}
                       </span>
                     </div>
