@@ -9,80 +9,7 @@ import {
   Navigation,
 } from "lucide-react";
 import { TRAINING_VENUES } from "@/data/institucional";
-
-interface WeatherSummary {
-  tempMax: number;
-  tempMin: number;
-  rainProb: number;
-  condition: string;
-  icon: string;
-  ringueStatus: "Ringue Apto" | "Atenção ao Piso" | "Chuva / Piso Molhado";
-  statusColor: string;
-}
-
-async function getTodayVdpWeather(): Promise<WeatherSummary> {
-  try {
-    const res = await fetch(
-      "https://api.open-meteo.com/v1/forecast?latitude=41.27&longitude=-8.66&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FLisbon",
-      { next: { revalidate: 1800 } }
-    );
-    if (!res.ok) throw new Error("Falha na API meteo");
-
-    const data = await res.json();
-    const rain = data?.daily?.precipitation_probability_max?.[0] ?? 10;
-    const tempMax = Math.round(data?.daily?.temperature_2m_max?.[0] ?? 18);
-    const tempMin = Math.round(data?.daily?.temperature_2m_min?.[0] ?? 11);
-    const code = data?.daily?.weathercode?.[0] ?? 1;
-
-    let icon = "☀️";
-    let condition = "Céu Limpo";
-    if (code > 2 && code < 50) {
-      icon = "⛅";
-      condition = "Pouco Nublado";
-    } else if (code >= 51 && code <= 67) {
-      icon = "🌧️";
-      condition = "Possibilidade de Chuva";
-    } else if (code >= 80) {
-      icon = "⛈️";
-      condition = "Aguaceiros";
-    }
-
-    let ringueStatus: WeatherSummary["ringueStatus"] = "Ringue Apto";
-    let statusColor =
-      "bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-400/30";
-
-    if (rain > 40) {
-      ringueStatus = "Chuva / Piso Molhado";
-      statusColor =
-        "bg-rose-100 text-rose-900 border-rose-300 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-400/30";
-    } else if (rain > 20) {
-      ringueStatus = "Atenção ao Piso";
-      statusColor =
-        "bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-400/30";
-    }
-
-    return {
-      tempMax,
-      tempMin,
-      rainProb: rain,
-      condition,
-      icon,
-      ringueStatus,
-      statusColor,
-    };
-  } catch {
-    return {
-      tempMax: 18,
-      tempMin: 12,
-      rainProb: 15,
-      condition: "Clima Ameno",
-      icon: "⛅",
-      ringueStatus: "Ringue Apto",
-      statusColor:
-        "bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-400/30",
-    };
-  }
-}
+import { getTodayVdpWeather } from "@/lib/weather";
 
 export async function VdpCommunityHub() {
   const weather = await getTodayVdpWeather();
@@ -131,23 +58,23 @@ export async function VdpCommunityHub() {
 
               <div className="flex items-baseline gap-2">
                 <span className="font-heading font-black text-3xl sm:text-4xl text-slate-900 dark:text-white">
-                  {weather.tempMax}º
+                  {weather.maxTemp}º
                 </span>
                 <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">
-                  Mín: {weather.tempMin}º &bull; {weather.condition}
+                  Mín: {weather.minTemp}º &bull; {weather.desc}
                 </span>
               </div>
 
               <div className="text-xs text-slate-600 dark:text-slate-300">
                 Probabilidade de precipitação:{" "}
                 <strong className="text-slate-900 dark:text-white">
-                  {weather.rainProb}%
+                  {weather.rain}%
                 </strong>
               </div>
             </div>
 
             <div
-              className={`mt-3 p-3 rounded-2xl border text-xs font-bold flex items-center gap-2 ${weather.statusColor}`}
+              className={`mt-3 p-3 rounded-2xl border text-xs font-bold flex items-center gap-2 ${weather.ringueClass}`}
             >
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>Condição: {weather.ringueStatus}</span>

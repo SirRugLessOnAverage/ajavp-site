@@ -10,13 +10,7 @@ export function MobileTabBar() {
 
   const handleOpenSearch = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.dispatchEvent(
-      new KeyboardEvent("keydown", {
-        key: "k",
-        metaKey: true,
-        bubbles: true,
-      })
-    );
+    window.dispatchEvent(new CustomEvent("ajavp:open-search"));
   };
 
   const handleAgendaClick = () => {

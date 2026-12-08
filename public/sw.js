@@ -1,6 +1,6 @@
 // AJAVP - Service Worker (PWA)
 // Versão do Cache
-const CACHE_NAME = 'ajavp-pwa-v28';
+const CACHE_NAME = 'ajavp-pwa-v30';
 
 // Recursos essenciais para pré-cache (App Shell - Next.js App Router)
 const PRECACHE_ASSETS = [
@@ -16,13 +16,10 @@ const PRECACHE_ASSETS = [
   '/contactos',
   '/acessibilidade',
   '/manifest.webmanifest',
-  '/manifest.json',
   '/assets/css/a11y.css',
   '/assets/js/a11y.js',
   '/assets/js/pwa.js',
-  '/assets/images/logo.png',
   '/assets/images/logo.webp',
-  '/assets/images/logo_white.png',
   '/assets/images/logo_white.webp',
   '/assets/images/hero-amalgama.webp',
   '/assets/images/jif/hero-portal-jif.webp',
@@ -73,8 +70,15 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Ignorar pedidos que não sejam GET ou que venham de extensões
-  if (request.method !== 'GET' || !url.protocol.startsWith('http')) {
+  // Ignorar pedidos que não sejam GET, externos ou payloads dinâmicos RSC do Next.js App Router
+  if (
+    request.method !== 'GET' ||
+    !url.protocol.startsWith('http') ||
+    url.origin !== self.location.origin ||
+    url.searchParams.has('_rsc') ||
+    request.headers.get('RSC') === '1' ||
+    url.pathname.startsWith('/_next/data/')
+  ) {
     return;
   }
 

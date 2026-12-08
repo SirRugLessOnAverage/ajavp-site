@@ -39,9 +39,8 @@ test('Futsal JSON Fallback: jogos de Caxinas (Sub-7) na 2ª Jornada devem ter es
 
 test('Futsal Modal Equipa: FutsalTeamMatchesModal.tsx deve cumprir acessibilidade, feedback tátil e pills de escalão', () => {
   const content = fs.readFileSync('components/jif/futsal/FutsalTeamMatchesModal.tsx', 'utf-8');
-  assert.ok(content.includes('role="dialog"'), 'Deve ter role="dialog"');
-  assert.ok(content.includes('aria-modal="true"'), 'Deve ter aria-modal="true"');
-  assert.ok(content.includes('Escape'), 'Deve escutar a tecla Escape');
+  assert.ok(content.includes('<ModalDialog'), 'Deve usar ModalDialog nativo (<dialog>)');
+  assert.ok(content.includes('ariaLabelledBy="team-modal-title"'), 'Deve associar ariaLabelledBy ao título');
   assert.ok(content.includes('escalaoAtivo'), 'Deve gerir estado escalaoAtivo');
   assert.ok(content.includes('escaloesDisponiveis'), 'Deve renderizar pills dos escaloes disponíveis');
   assert.ok(content.includes('onSelectPavilhao'), 'Deve permitir abrir pavilhão');
@@ -57,10 +56,10 @@ test('Futsal Pavilhoes: lib/jif/pavilhoes.ts deve mapear pavilhões oficiais com
   assert.ok(content.includes('appleMapsUrl'), 'Deve conter link Apple Maps');
 });
 
-test('Futsal Date Modal: FutsalDateModal.tsx deve gerar links Google Calendar e .ics', () => {
+test('Futsal Date Modal: FutsalDateModal.tsx deve usar lib/calendar-export e formatarNomeEquipa', () => {
   const content = fs.readFileSync('components/jif/futsal/FutsalDateModal.tsx', 'utf-8');
-  assert.ok(content.includes('calendar.google.com'), 'Deve conter integração Google Calendar');
-  assert.ok(content.includes('BEGIN:VCALENDAR'), 'Deve gerar especificação iCalendar');
+  assert.ok(content.includes('getGoogleCalendarUrl'), 'Deve usar getGoogleCalendarUrl de lib/calendar-export');
+  assert.ok(content.includes('downloadIcsFile'), 'Deve usar downloadIcsFile de lib/calendar-export');
   assert.ok(content.includes('formatarNomeEquipa'), 'Deve aplicar formatarNomeEquipa');
 });
 

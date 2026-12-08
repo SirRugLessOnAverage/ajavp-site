@@ -31,6 +31,8 @@ import {
   type CalendarEventData,
 } from "@/lib/calendar-export";
 import { ShareBar } from "@/components/shared/ShareBar";
+import { MatchCountdown } from "@/components/home/MatchCountdown";
+import { ModalDialog } from "@/components/shared/ModalDialog";
 import { formatarNomeEquipa } from "@/lib/jif/team-matches";
 import {
   formatEscalaoLabel,
@@ -274,7 +276,6 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
   const [activeFilter, setActiveFilter] = useState<string>("todos");
   const [meuEscalao, setMeuEscalao] = useState<string>("todos");
   const [agendaModalMatch, setAgendaModalMatch] = useState<DynamicAgendaItem | null>(null);
-  const [tempoRestante, setTempoRestante] = useState({ dias: 0, horas: 0, minutos: 0, segundos: 0 });
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [isSlidePaused, setIsSlidePaused] = useState(false);
 
@@ -326,44 +327,6 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
   const safeSlideIndex =
     spotlightEvents.length > 0 ? activeSlideIndex % spotlightEvents.length : 0;
   const proximoJogo = spotlightEvents[safeSlideIndex] ?? null;
-
-  // Contagem decrescente em tempo real para o Spotlight
-  useEffect(() => {
-    if (!proximoJogo) return;
-
-    const [ano, mes, dia] = proximoJogo.dateStr.split("-").map(Number);
-    // Parse hora aproximada (ex: "08h45" ou "10h00")
-    let hora = 9;
-    let minuto = 0;
-    const horaMatch = proximoJogo.timeLabel.match(/(\d{1,2})h(\d{2})?/i);
-    if (horaMatch) {
-      hora = parseInt(horaMatch[1], 10);
-      if (horaMatch[2]) minuto = parseInt(horaMatch[2], 10);
-    }
-
-    const dataAlvo = new Date(ano, mes - 1, dia, hora, minuto, 0).getTime();
-
-    const atualizar = () => {
-      const agora = Date.now();
-      const diff = dataAlvo - agora;
-
-      if (diff <= 0) {
-        setTempoRestante({ dias: 0, horas: 0, minutos: 0, segundos: 0 });
-        return;
-      }
-
-      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutos = Math.floor((diff / (1000 * 60)) % 60);
-      const segundos = Math.floor((diff / 1000) % 60);
-
-      setTempoRestante({ dias, horas, minutos, segundos });
-    };
-
-    atualizar();
-    const interval = setInterval(atualizar, 1000);
-    return () => clearInterval(interval);
-  }, [proximoJogo]);
 
   // Filtragem dos eventos combinada com modalidade e escalão
   const filteredItems = useMemo(() => {
@@ -606,45 +569,7 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
 
               {/* Lado Direito do Spotlight: Contagem Decrescente */}
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-center shadow-xl">
-                  <span className="text-[11px] font-black uppercase tracking-widest text-emerald-300 block mb-3">
-                    Tempo Restante Para o Jogo
-                  </span>
-
-                  <div className="grid grid-cols-4 gap-2 text-center select-none font-heading">
-                    <div className="p-2 sm:p-3 rounded-xl bg-slate-900/60 border border-white/10">
-                      <span className="block font-black text-2xl sm:text-3xl text-emerald-400 tabular-nums">
-                        {tempoRestante.dias}
-                      </span>
-                      <span className="text-[10px] uppercase font-bold text-slate-400">Dias</span>
-                    </div>
-
-                    <div className="p-2 sm:p-3 rounded-xl bg-slate-900/60 border border-white/10">
-                      <span className="block font-black text-2xl sm:text-3xl text-emerald-400 tabular-nums">
-                        {String(tempoRestante.horas).padStart(2, "0")}
-                      </span>
-                      <span className="text-[10px] uppercase font-bold text-slate-400">Horas</span>
-                    </div>
-
-                    <div className="p-2 sm:p-3 rounded-xl bg-slate-900/60 border border-white/10">
-                      <span className="block font-black text-2xl sm:text-3xl text-emerald-400 tabular-nums">
-                        {String(tempoRestante.minutos).padStart(2, "0")}
-                      </span>
-                      <span className="text-[10px] uppercase font-bold text-slate-400">Min</span>
-                    </div>
-
-                    <div className="p-2 sm:p-3 rounded-xl bg-slate-900/60 border border-white/10">
-                      <span className="block font-black text-2xl sm:text-3xl text-amber-400 tabular-nums">
-                        {String(tempoRestante.segundos).padStart(2, "0")}
-                      </span>
-                      <span className="text-[10px] uppercase font-bold text-slate-400">Seg</span>
-                    </div>
-                  </div>
-
-                  <p className="text-[11px] text-slate-300 mt-3.5 leading-snug">
-                    Veste a Mancha Verde e vem apoiar os atletas de Vilar do Pinheiro no pavilhão!
-                  </p>
-                </div>
+                <MatchCountdown dateStr={proximoJogo.dateStr} timeLabel={proximoJogo.timeLabel} />
               </div>
             </div>
           </div>
@@ -710,7 +635,7 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 sm:overflow-visible overflow-x-auto sm:pb-0 pb-4 snap-x snap-mandatory touch-pan-y no-scrollbar sm:grid">
+          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory touch-pan-y no-scrollbar">
             {filteredItems.map((ev) => {
               const dt = new Date(`${ev.dateStr}T12:00:00`);
               const dateFormatted = dt.toLocaleDateString("pt-PT", {
@@ -723,7 +648,7 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
               return (
                 <article
                   key={ev.id}
-                  className={`motion-card min-w-[285px] sm:min-w-0 snap-start bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border transition-[transform,box-shadow,border-color] duration-160 shadow-xs hover:shadow-xl flex flex-col justify-between ${
+                  className={`motion-card min-w-[285px] sm:min-w-[310px] md:min-w-0 shrink-0 md:shrink snap-start bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border transition-[transform,box-shadow,border-color] duration-160 shadow-xs hover:shadow-xl flex flex-col justify-between ${
                     ev.isAjavpMatch
                       ? "border-emerald-300/90 dark:border-emerald-500/40 ring-1 ring-emerald-500/15"
                       : "border-slate-200/80 dark:border-white/10 hover:border-amber-300 dark:hover:border-amber-500/30"
@@ -830,16 +755,14 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
 
         {/* 4. MODAL AMIGÁVEL TÁTIL PARA GUARDAR NA AGENDA */}
         {agendaModalMatch && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200"
-            onClick={() => setAgendaModalMatch(null)}
+          <ModalDialog
+            isOpen={Boolean(agendaModalMatch)}
+            onClose={() => setAgendaModalMatch(null)}
+            ariaLabel="Adicionar à Minha Agenda"
+            alignBottomOnMobile
+            panelClassName="w-full sm:w-[calc(100vw-2rem)] sm:max-w-md"
           >
-            <div
-              className="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl p-6 border border-slate-200 dark:border-white/10 shadow-2xl space-y-4 animate-in slide-in-from-bottom-5 duration-200"
-              onClick={(e) => e.stopPropagation()}
-            >
+            <div className="w-full bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl p-6 border border-slate-200 dark:border-white/10 shadow-2xl space-y-4 animate-in slide-in-from-bottom-5 duration-200">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
@@ -915,7 +838,7 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
                 </button>
               </div>
             </div>
-          </div>
+          </ModalDialog>
         )}
       </div>
     </section>

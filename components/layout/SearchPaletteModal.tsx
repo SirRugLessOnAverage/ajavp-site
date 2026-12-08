@@ -22,6 +22,7 @@ import {
   type SearchItem,
   type SearchCategory,
 } from "@/lib/search-index";
+import { ModalDialog } from "@/components/shared/ModalDialog";
 
 interface SearchPaletteModalProps {
   isOpen: boolean;
@@ -89,7 +90,7 @@ export function SearchPaletteModal({ isOpen, onClose }: SearchPaletteModalProps)
     };
   }, [isOpen, hasFetchedDynamic]);
 
-  // Foco automático e bloqueio de scroll ao abrir
+  // Foco automático ao abrir
   useEffect(() => {
     if (!isOpen) {
       setQuery("");
@@ -97,16 +98,12 @@ export function SearchPaletteModal({ isOpen, onClose }: SearchPaletteModalProps)
       return;
     }
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
     const rafId = requestAnimationFrame(() => {
       inputRef.current?.focus();
     });
 
     return () => {
       cancelAnimationFrame(rafId);
-      document.body.style.overflow = prevOverflow;
     };
   }, [isOpen]);
 
@@ -217,22 +214,17 @@ export function SearchPaletteModal({ isOpen, onClose }: SearchPaletteModalProps)
   let runningIndex = -1;
 
   return (
-    <div
-      className="fixed inset-0 z-100 flex items-start justify-center pt-14 sm:pt-20 px-3 sm:px-4 pb-6"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Pesquisar no site da AJAVP"
+    <ModalDialog
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel="Pesquisar no site da AJAVP"
+      alignTop
+      backdropClassName="backdrop:bg-slate-950/60 backdrop:backdrop-blur-xs"
+      panelClassName="w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-2rem)] max-w-2xl"
       onKeyDown={handleKeyDown}
     >
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs animate-in fade-in duration-150"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
       {/* Janela da Paleta */}
-      <div className="relative z-10 w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden animate-in fade-in zoom-in-[0.97] duration-150 ease-out">
+      <div className="relative w-full bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden animate-in fade-in zoom-in-[0.97] duration-150 ease-out">
         {/* Barra de Input */}
         <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-100 dark:border-white/10">
           <Search className="w-5 h-5 text-brand-green dark:text-emerald-400 shrink-0" />
@@ -243,7 +235,7 @@ export function SearchPaletteModal({ isOpen, onClose }: SearchPaletteModalProps)
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Pesquisar modalidades, futsal, pavilhões, sócios, notícias..."
             aria-label="Termo de pesquisa"
-            className="flex-1 bg-transparent text-sm sm:text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none min-w-0"
+            className="flex-1 bg-transparent text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none min-w-0"
           />
           {query && (
             <button
@@ -406,7 +398,7 @@ export function SearchPaletteModal({ isOpen, onClose }: SearchPaletteModalProps)
           </span>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 }
 

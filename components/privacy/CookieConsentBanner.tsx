@@ -63,7 +63,23 @@ export function CookieConsentBanner() {
 
     aplicarConsentimento(status);
     setVisivel(false);
+    if (typeof document !== "undefined") {
+      delete document.documentElement.dataset.cookieBannerOpen;
+      window.dispatchEvent(new CustomEvent("ajavp:cookie-banner-closed"));
+    }
   };
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (visivel) {
+      document.documentElement.dataset.cookieBannerOpen = "true";
+    } else {
+      delete document.documentElement.dataset.cookieBannerOpen;
+    }
+    return () => {
+      delete document.documentElement.dataset.cookieBannerOpen;
+    };
+  }, [visivel]);
 
   if (!mounted || !visivel) return null;
 

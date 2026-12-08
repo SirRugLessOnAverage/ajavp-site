@@ -1,8 +1,15 @@
 "use client";
 
-import React, { useEffect } from "react";
-import { X, Calendar, Clock, MapPin, Download, ExternalLink, Check } from "lucide-react";
+import React from "react";
+import { X, Calendar, Clock, MapPin, Download, ExternalLink } from "lucide-react";
 import { formatarNomeEquipa, type ConsolidatedMatch } from "@/lib/jif/team-matches";
+import {
+  downloadIcsFile,
+  getGoogleCalendarUrl,
+  parseEventTime,
+  type CalendarEventData,
+} from "@/lib/calendar-export";
+import { ModalDialog } from "@/components/shared/ModalDialog";
 
 interface FutsalDateModalProps {
   match: ConsolidatedMatch | null;
@@ -10,137 +17,39 @@ interface FutsalDateModalProps {
   onClose: () => void;
 }
 
-/**
- * Converte data em texto (ex: "14/11/2026" ou "2026-10-10" ou "14 de Novembro de 2026")
- * e hora (ex: "08:45" ou "08h45") num par de timestamps UTC para o Google Calendar e .ics
- */
-function gerarDatasIso(dataStr: string, horaStr: string): { startIso: string; endIso: string; dataFormatada: string } {
-  const agora = new Date();
-  let ano = 2026;
-  let mes = 10; // Novembro (0-indexed)
-  let dia = 14;
-
-  // Tenta extrair DD/MM/YYYY
-  const regexDMY = /(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/;
-  const matchDMY = dataStr.match(regexDMY);
-  if (matchDMY) {
-    dia = parseInt(matchDMY[1], 10);
-    mes = parseInt(matchDMY[2], 10) - 1;
-    ano = parseInt(matchDMY[3], 10);
-  } else {
-    // Tenta YYYY-MM-DD
-    const regexYMD = /(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/;
-    const matchYMD = dataStr.match(regexYMD);
-    if (matchYMD) {
-      ano = parseInt(matchYMD[1], 10);
-      mes = parseInt(matchYMD[2], 10) - 1;
-      dia = parseInt(matchYMD[3], 10);
-    }
-  }
-
-  // Extrair hora e minuto
-  let hora = 10;
-  let minuto = 0;
-  const matchHora = horaStr.match(/(\d{1,2})[h:](\d{2})/i);
-  if (matchHora) {
-    hora = parseInt(matchHora[1], 10);
-    minuto = parseInt(matchHora[2], 10);
-  }
-
-  const startDate = new Date(ano, mes, dia, hora, minuto);
-  const endDate = new Date(startDate.getTime() + 60 * 60 * 1000); // 1 hora de duração
-
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const formatUtc = (d: Date) =>
-    `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
-
-  const dataFormatada = `${pad(dia)}/${pad(mes + 1)}/${ano}`;
-
-  return {
-    startIso: formatUtc(startDate),
-    endIso: formatUtc(endDate),
-    dataFormatada,
-  };
-}
-
 export function FutsalDateModal({
   match,
   isOpen,
   onClose,
 }: FutsalDateModalProps) {
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen, onClose]);
-
   if (!isOpen || !match) return null;
 
-  const { startIso, endIso, dataFormatada } = gerarDatasIso(match.data, match.hora);
+  const { formattedDate: dataFormatada } = parseEventTime(match.data, match.hora, 60);
   const casaNome = formatarNomeEquipa(match.casa);
   const foraNome = formatarNomeEquipa(match.fora);
 
-  const tituloEvento = `JIF Futsal: ${casaNome} vs ${foraNome} (${match.escalao})`;
-  const descricaoEvento = `XL Jogos Inter-Freguesias de Vila do Conde\n${match.jornadaLabel} - Escalão ${match.escalao}\nConfronto: ${casaNome} vs ${foraNome}\nLocal: ${match.pavilhao}\nMais informações em: https://ajavp.pt/jif/futsal`;
-  const localEvento = `${match.pavilhao}, Vila do Conde`;
-
-  // URL Google Calendar
-  const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-    tituloEvento
-  )}&dates=${startIso}/${endIso}&details=${encodeURIComponent(
-    descricaoEvento
-  )}&location=${encodeURIComponent(localEvento)}`;
-
-  // Download .ics
-  const handleDownloadIcs = () => {
-    const icsContent = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//AJAVP//XL JIF 2026-2027//PT",
-      "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      `SUMMARY:${tituloEvento}`,
-      `DESCRIPTION:${descricaoEvento.replace(/\n/g, "\\n")}`,
-      `LOCATION:${localEvento}`,
-      `DTSTART:${startIso}`,
-      `DTEND:${endIso}`,
-      `STATUS:CONFIRMED`,
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ].join("\r\n");
-
-    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-    const link = document.createElement("a");
-    link.href = window.URL.createObjectURL(blob);
-    link.setAttribute("download", `jif-${match.casa}-${match.fora}.ics`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const eventData: CalendarEventData = {
+    title: `JIF Futsal: ${casaNome} vs ${foraNome} (${match.escalao})`,
+    description: `XL Jogos Inter-Freguesias de Vila do Conde\n${match.jornadaLabel} - Escalão ${match.escalao}\nConfronto: ${casaNome} vs ${foraNome}\nLocal: ${match.pavilhao}\nMais informações em: https://ajavp.pt/jif/futsal`,
+    location: `${match.pavilhao}, Vila do Conde`,
+    dateStr: match.data,
+    timeStr: match.hora,
+    durationMinutes: 60,
   };
 
+  const googleCalUrl = getGoogleCalendarUrl(eventData);
+  const handleDownloadIcs = () =>
+    downloadIcsFile(eventData, `jif-${match.casa}-${match.fora}`);
+
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="date-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200"
-      onClick={onClose}
+    <ModalDialog
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabelledBy="date-modal-title"
+      alignBottomOnMobile
+      panelClassName="w-full sm:w-[calc(100vw-2rem)] sm:max-w-md"
     >
-      <div
-        className="w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden transform transition-all duration-300 flex flex-col"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="w-full bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col animate-in fade-in duration-200">
         {/* Topo do Modal */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-white/10 bg-slate-50/70 dark:bg-slate-800/40">
           <div className="flex items-center gap-2.5">
@@ -227,6 +136,6 @@ export function FutsalDateModal({
           </p>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 }
