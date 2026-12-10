@@ -2,6 +2,7 @@ import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { EvolucaoJifInfografico } from "@/components/jif/EvolucaoJifInfografico";
+import { supabasePublic } from "@/lib/supabase/public";
 import type { SiteDocumento } from "@/lib/types/database";
 import {
   Shield,
@@ -187,31 +188,20 @@ const DOC_COLOR_MAP: Record<string, string> = {
   gold: "bg-amber-500 text-slate-950",
 };
 
+export const revalidate = 300;
+
 async function getSiteDocumentos(): Promise<SiteDocumento[]> {
-  const supabaseUrl =
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    process.env.SUPABASE_URL ||
-    "https://mudgnaajtolytggksvvq.supabase.co";
-  const supabaseAnonKey =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    process.env.SUPABASE_ANON_KEY ||
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11ZGduYWFqdG9seXRnZ2tzdnZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNjAxODcsImV4cCI6MjEwNzYzNjE4N30.lL5jb84u0PUWH4BjQWdZ4uZLpGKybUuhGISGB9tvdIQ";
-
   try {
-    const res = await fetch(
-      `${supabaseUrl}/rest/v1/site_documentos?ativo=eq.true&order=ordem.asc`,
-      {
-        headers: {
-          apikey: supabaseAnonKey,
-          Authorization: `Bearer ${supabaseAnonKey}`,
-        },
-        next: { revalidate: 300 },
-      }
-    );
+    const { data, error } = await supabasePublic
+      .from("site_documentos")
+      .select("*")
+      .eq("ativo", true)
+      .order("ordem", { ascending: true });
 
-    if (!res.ok) return FALLBACK_DOCUMENTOS;
-    const data = (await res.json()) as SiteDocumento[];
-    return Array.isArray(data) && data.length > 0 ? data : FALLBACK_DOCUMENTOS;
+    if (error || !Array.isArray(data) || data.length === 0) {
+      return FALLBACK_DOCUMENTOS;
+    }
+    return data as SiteDocumento[];
   } catch {
     return FALLBACK_DOCUMENTOS;
   }

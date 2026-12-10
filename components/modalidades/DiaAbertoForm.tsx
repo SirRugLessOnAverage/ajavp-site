@@ -190,7 +190,7 @@ export function DiaAbertoForm() {
             value={nomeJovem}
             onChange={(e) => setNomeJovem(e.target.value)}
             placeholder="Ex: Tomás Silva"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
           />
         </div>
 
@@ -205,7 +205,7 @@ export function DiaAbertoForm() {
             id="ano-nascimento"
             value={anoNascimento}
             onChange={(e) => setAnoNascimento(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
           >
             {ANOS_NASCIMENTO.map((ano) => (
               <option key={ano} value={String(ano)}>
@@ -233,7 +233,7 @@ export function DiaAbertoForm() {
             value={nomeEncarregado}
             onChange={(e) => setNomeEncarregado(e.target.value)}
             placeholder="Ex: Maria Silva"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
           />
         </div>
 
@@ -253,7 +253,7 @@ export function DiaAbertoForm() {
             value={contacto}
             onChange={(e) => setContacto(e.target.value)}
             placeholder="Ex: 912 345 678 ou email"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
           />
         </div>
       </div>
@@ -269,7 +269,7 @@ export function DiaAbertoForm() {
           id="elegibilidade-jif"
           value={elegibilidadeJif}
           onChange={(e) => setElegibilidadeJif(e.target.value as ElegibilidadeOption)}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
         >
           <option value="reside_vc">Residente ou recenseado em Vila do Conde</option>
           <option value="estuda_vc">Estuda em instituição de ensino de Vila do Conde</option>
@@ -292,7 +292,7 @@ export function DiaAbertoForm() {
           value={observacoes}
           onChange={(e) => setObservacoes(e.target.value)}
           placeholder="Ex: Tem bicicleta própria / Prefere sábados de manhã..."
-          className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
+          className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-green"
         />
       </div>
 

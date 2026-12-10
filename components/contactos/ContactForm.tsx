@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { EMAIL_GERAL } from "@/lib/site";
+import { Loader2, Send } from "lucide-react";
 
 const MODALIDADES_OPTIONS = [
   "Futsal / Futebol Formação",
@@ -23,6 +23,7 @@ export function ContactForm() {
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState<
     string | null
   >(null);
+  const [enviando, setEnviando] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const buildWhatsAppUrl = () => {
@@ -53,23 +54,39 @@ export function ContactForm() {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (honeypot) return;
     setErrorMsg(null);
+    setSubmittedWhatsAppUrl(null);
+    setEnviando(true);
 
-    const whatsappUrl = buildWhatsAppUrl();
-    setSubmittedWhatsAppUrl(whatsappUrl);
+    try {
+      const res = await fetch("/api/contactos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome,
+          telefone,
+          email,
+          modalidade,
+          mensagem,
+          website_url_hp: honeypot,
+        }),
+      });
 
-    const mailtoSubject = encodeURIComponent(
-      `Inscrição / Contacto AJAVP - ${nome.trim()}`
-    );
-    const mailtoBody = encodeURIComponent(
-      `Nome: ${nome.trim()}\nTelefone: ${telefone.trim()}\nEmail: ${email.trim()}\nModalidade: ${modalidade}\nMensagem:\n${
-        mensagem.trim() || "Sem observações adicionais."
-      }`
-    );
-    window.location.href = `mailto:${EMAIL_GERAL}?subject=${mailtoSubject}&body=${mailtoBody}`;
+      const data = (await res.json().catch(() => ({}))) as { error?: string; success?: boolean };
+      if (!res.ok) {
+        throw new Error(data.error || "Não foi possível enviar a mensagem.");
+      }
+
+      setSubmittedWhatsAppUrl(buildWhatsAppUrl());
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Erro ao enviar a mensagem.";
+      setErrorMsg(msg);
+    } finally {
+      setEnviando(false);
+    }
   };
 
   return (
@@ -105,7 +122,7 @@ export function ContactForm() {
             value={nome}
             onChange={(e) => setNome(e.target.value)}
             placeholder="O teu nome ou do encarregado"
-            className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-brand-green dark:focus:border-emerald-400 transition-colors"
+            className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/20 text-base sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-brand-green dark:focus:border-emerald-400 transition-colors"
           />
         </div>
 
@@ -123,7 +140,7 @@ export function ContactForm() {
             value={telefone}
             onChange={(e) => setTelefone(e.target.value)}
             placeholder="Ex: 912 345 678"
-            className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-brand-green dark:focus:border-emerald-400 transition-colors"
+            className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/20 text-base sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-brand-green dark:focus:border-emerald-400 transition-colors"
           />
         </div>
       </div>
@@ -143,7 +160,7 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="exemplo@email.com"
-            className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-brand-green dark:focus:border-emerald-400 transition-colors"
+            className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/20 text-base sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-brand-green dark:focus:border-emerald-400 transition-colors"
           />
         </div>
 
@@ -158,7 +175,7 @@ export function ContactForm() {
             id="contactModalidade"
             value={modalidade}
             onChange={(e) => setModalidade(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-green dark:focus:border-emerald-400 transition-colors"
+            className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/20 text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-green dark:focus:border-emerald-400 transition-colors"
           >
             {MODALIDADES_OPTIONS.map((opt) => (
               <option key={opt} value={opt} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
@@ -182,7 +199,7 @@ export function ContactForm() {
           value={mensagem}
           onChange={(e) => setMensagem(e.target.value)}
           placeholder="Indica o ano de nascimento do atleta ou a tua dúvida específica..."
-          className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/20 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-brand-green dark:focus:border-emerald-400 transition-colors"
+          className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/20 text-base sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:border-brand-green dark:focus:border-emerald-400 transition-colors"
         />
       </div>
 
@@ -202,10 +219,10 @@ export function ContactForm() {
         >
           <div className="flex items-center gap-2 font-bold text-emerald-900 dark:text-emerald-300 text-sm">
             <span>✅</span>
-            <span>Mensagem preparada com sucesso!</span>
+            <span>Mensagem enviada com sucesso!</span>
           </div>
           <p className="leading-relaxed text-slate-700 dark:text-slate-200">
-            Para um atendimento mais rápido e imediato com os treinadores da AJAVP, podes abrir diretamente a conversa no WhatsApp com os teus dados já preenchidos:
+            Recebemos o teu contacto e responderemos brevemente. Se preferires um atendimento imediato com os treinadores da AJAVP, podes também abrir a conversa no WhatsApp com os teus dados já preenchidos:
           </p>
           <a
             href={submittedWhatsAppUrl}
@@ -222,9 +239,20 @@ export function ContactForm() {
       <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
         <button
           type="submit"
-          className="motion-press w-full sm:w-auto px-8 py-3.5 bg-brand-green hover:bg-brand-greenDark text-white font-heading font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg shadow-brand-green/25 transition-colors cursor-pointer"
+          disabled={enviando}
+          className="motion-press w-full sm:w-auto px-8 py-3.5 bg-brand-green hover:bg-brand-greenDark disabled:opacity-60 text-white font-heading font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg shadow-brand-green/25 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
         >
-          ✉️ Preparar no Email
+          {enviando ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+              <span>A enviar...</span>
+            </>
+          ) : (
+            <>
+              <Send className="w-4 h-4" aria-hidden="true" />
+              <span>Enviar Mensagem</span>
+            </>
+          )}
         </button>
         <button
           type="button"

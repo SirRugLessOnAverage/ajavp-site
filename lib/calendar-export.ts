@@ -12,8 +12,46 @@ export interface CalendarEventData {
   durationMinutes?: number;
 }
 
+function parseDateComponents(dateStr: string): { ano: number; mes: number; dia: number } {
+  const matchYmd = dateStr.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  if (matchYmd) {
+    return {
+      ano: Number(matchYmd[1]),
+      mes: Number(matchYmd[2]),
+      dia: Number(matchYmd[3]),
+    };
+  }
+
+  const matchDmy = dateStr.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+  if (matchDmy) {
+    return {
+      dia: Number(matchDmy[1]),
+      mes: Number(matchDmy[2]),
+      ano: Number(matchDmy[3]),
+    };
+  }
+
+  return { ano: 2026, mes: 11, dia: 14 };
+}
+
+function getLisbonOffsetMinutes(refUtcDate: Date): number {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Lisbon",
+    timeZoneName: "shortOffset",
+  }).formatToParts(refUtcDate);
+
+  const tzValue = parts.find((p) => p.type === "timeZoneName")?.value ?? "GMT";
+  const offsetMatch = tzValue.match(/(?:GMT|UTC)([+-])(\d{1,2})(?::(\d{2}))?/);
+  if (!offsetMatch) return 0;
+
+  const sign = offsetMatch[1] === "-" ? -1 : 1;
+  const hours = Number(offsetMatch[2]);
+  const mins = Number(offsetMatch[3] ?? 0);
+  return sign * (hours * 60 + mins);
+}
+
 export function parseEventTime(dateStr: string, timeStr: string, durationMinutes = 75) {
-  const [ano, mes, dia] = dateStr.split("-").map(Number);
+  const { ano, mes, dia } = parseDateComponents(dateStr);
   let hora = 9;
   let minuto = 0;
 
@@ -23,8 +61,10 @@ export function parseEventTime(dateStr: string, timeStr: string, durationMinutes
     if (matchHora[2]) minuto = parseInt(matchHora[2], 10);
   }
 
-  // Obter timestamps em UTC para o formato iCalendar: YYYYMMDDTHHMMSSZ
-  const startDate = new Date(Date.UTC(ano, mes - 1, dia, hora, minuto, 0));
+  // Converter hora local de Portugal (Europe/Lisbon, WET/WEST) para UTC exato
+  const localAsUtcMs = Date.UTC(ano, mes - 1, dia, hora, minuto, 0);
+  const offsetMinutes = getLisbonOffsetMinutes(new Date(localAsUtcMs));
+  const startDate = new Date(localAsUtcMs - offsetMinutes * 60 * 1000);
   const endDate = new Date(startDate.getTime() + durationMinutes * 60 * 1000);
 
   const formatUtcIso = (d: Date) =>

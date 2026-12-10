@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import { X, MapPin, Navigation, ExternalLink, Compass } from "lucide-react";
 import { PavilhaoInfo } from "@/lib/jif/pavilhoes";
+import { ModalDialog } from "@/components/shared/ModalDialog";
 
 interface FutsalPavilhaoModalProps {
   pavilhao: PavilhaoInfo | null;
@@ -15,36 +16,17 @@ export function FutsalPavilhaoModal({
   isOpen,
   onClose,
 }: FutsalPavilhaoModalProps) {
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen, onClose]);
-
   if (!isOpen || !pavilhao) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="pavilhao-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200"
-      onClick={onClose}
+    <ModalDialog
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabelledBy="pavilhao-modal-title"
+      alignBottomOnMobile
+      panelClassName="w-full sm:w-[calc(100vw-2rem)] sm:max-w-lg"
     >
-      <div
-        className="w-full sm:max-w-lg bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden transform transition-all duration-300 max-h-[90vh] flex flex-col"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="w-full bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden max-h-[90dvh] flex flex-col animate-in fade-in duration-200">
         {/* Barra superior com botão fechar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-white/10 bg-slate-50/70 dark:bg-slate-800/40">
           <div className="flex items-center gap-2.5">
@@ -146,6 +128,6 @@ export function FutsalPavilhaoModal({
           </p>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 }

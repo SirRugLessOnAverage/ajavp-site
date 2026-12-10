@@ -130,11 +130,20 @@ export function Header() {
       }
     };
 
+    const handleOpenSearch = () => {
+      setIsJifDropdownOpen(false);
+      setIsSomosVdpDropdownOpen(false);
+      setMobileMenuOpen(false);
+      setIsSearchOpen(true);
+    };
+
     document.addEventListener("pointerdown", handleClickOutside);
     document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("ajavp:open-search", handleOpenSearch);
     return () => {
       document.removeEventListener("pointerdown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("ajavp:open-search", handleOpenSearch);
     };
   }, []);
 

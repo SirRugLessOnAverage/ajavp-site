@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { X, PlayCircle, ShieldCheck, ArrowRight, ExternalLink } from 'lucide-react';
+import { X, PlayCircle, ShieldCheck, ExternalLink } from 'lucide-react';
 import { GESTAO_LINKS } from '@/lib/site';
+import { ModalDialog } from '@/components/shared/ModalDialog';
 
 interface ModalVideoInscricaoProps {
   isOpen: boolean;
@@ -11,29 +12,6 @@ interface ModalVideoInscricaoProps {
 
 export function ModalVideoInscricao({ isOpen, onClose }: ModalVideoInscricaoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Fechar com Escape e restaurar scroll do body
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    containerRef.current?.focus();
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
 
   // Pausar o vídeo ao fechar
   useEffect(() => {
@@ -42,23 +20,15 @@ export function ModalVideoInscricao({ isOpen, onClose }: ModalVideoInscricaoProp
     }
   }, [isOpen]);
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-guia-site-titulo"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+    <ModalDialog
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabelledBy="modal-guia-site-titulo"
+      backdropClassName="backdrop:bg-slate-950/80 backdrop:backdrop-blur-md"
+      panelClassName="w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-2.5rem)] max-w-4xl"
     >
-      <div
-        ref={containerRef}
-        tabIndex={-1}
-        className="relative w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-white/10 overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 ease-out duration-200 focus:outline-none transition-colors"
-      >
+      <div className="relative w-full bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-white/10 overflow-hidden flex flex-col max-h-[92dvh] animate-in zoom-in-95 ease-out duration-200 transition-colors">
         {/* Cabeçalho */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-white/10 bg-slate-50/70 dark:bg-slate-950/40">
           <div className="flex items-center gap-3">
@@ -134,7 +104,7 @@ export function ModalVideoInscricao({ isOpen, onClose }: ModalVideoInscricaoProp
           </div>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 }
 

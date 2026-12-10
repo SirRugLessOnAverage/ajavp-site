@@ -20,6 +20,7 @@ import {
   TeamStatsSummary,
 } from "@/lib/jif/team-matches";
 import type { FutsalJornada as HubJornada } from "@/data/jif/futsal";
+import { ModalDialog } from "@/components/shared/ModalDialog";
 
 interface FutsalTeamMatchesModalProps {
   teamName: string | null;
@@ -51,22 +52,6 @@ export function FutsalTeamMatchesModal({
     }
   }, [isOpen, initialCategory]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen, onClose]);
-
   if (!isOpen || !teamName) return null;
 
   // Obter dados recalculados dinamicamente com o escalão ativo
@@ -83,17 +68,14 @@ export function FutsalTeamMatchesModal({
       : [...stats.jogosRealizados, ...stats.proximosJogos];
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="team-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200"
-      onClick={onClose}
+    <ModalDialog
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabelledBy="team-modal-title"
+      alignBottomOnMobile
+      panelClassName="w-full sm:w-[calc(100vw-2rem)] sm:max-w-2xl"
     >
-      <div
-        className="w-full sm:max-w-2xl bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden transform transition-all duration-300 max-h-[92vh] flex flex-col"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="w-full bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col animate-in fade-in duration-200">
         {/* Topo do Modal */}
         <div className="px-6 py-5 border-b border-slate-100 dark:border-white/10 bg-slate-50/80 dark:bg-slate-800/40">
           <div className="flex items-start justify-between gap-4">
@@ -399,6 +381,6 @@ export function FutsalTeamMatchesModal({
           <span className="font-semibold">{stats.totalJogos} jogos {escalaoAtivo !== "todos" ? `em ${escalaoAtivo}` : "no calendário"}</span>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 }

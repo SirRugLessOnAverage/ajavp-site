@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export function PwaManager() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -33,6 +36,12 @@ export function PwaManager() {
       };
     }
   }, []);
+
+  // Re-sincronizar botões PWA/Push montados dinamicamente após navegação SPA
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.dispatchEvent(new CustomEvent("ajavp:route-change"));
+  }, [pathname]);
 
   return null;
 }

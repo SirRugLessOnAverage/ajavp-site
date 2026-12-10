@@ -16,7 +16,7 @@
     }
   }
 
-  // 1. Registar Service Worker imediatamente e forçar verificação de atualização
+  // 1. Reutilizar registo único do Service Worker (gerido por PwaManager.tsx) com fallback seguro
   let swRegistrationPromise = null;
 
   function ensureServiceWorker() {
@@ -25,10 +25,12 @@
     }
     if (!swRegistrationPromise) {
       swRegistrationPromise = navigator.serviceWorker
-        .register('/sw.js', { updateViaCache: 'none' })
+        .getRegistration()
+        .then((existingReg) => {
+          if (existingReg) return existingReg;
+          return navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
+        })
         .then((registration) => {
-          // Verificar atualizações do Service Worker
-          registration.update().catch(() => {});
           registration.onupdatefound = () => {
             const installingWorker = registration.installing;
             if (installingWorker) {
@@ -42,17 +44,12 @@
           return registration;
         })
         .catch((error) => {
-          console.warn('[PWA] Falha ao registar o Service Worker:', error);
+          console.warn('[PWA] Falha ao obter/registar o Service Worker:', error);
           swRegistrationPromise = null;
           throw error;
         });
     }
     return swRegistrationPromise;
-  }
-
-  // Iniciar registo logo no arranque
-  if ('serviceWorker' in navigator) {
-    ensureServiceWorker().catch(() => {});
   }
 
   // Obter ServiceWorkerRegistration ativa com timeout de segurança (nunca bloqueia indefinidamente no Android)
@@ -97,28 +94,49 @@
     window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;
 
+  function syncStandaloneInstallButtons() {
+    if (!isStandalone) return;
+    document.querySelectorAll('[data-pwa-install], #pwaInstallDrawerBtn').forEach((el) => {
+      el.style.display = 'none';
+    });
+  }
+
   if (isStandalone) {
     console.log('[PWA] A correr em modo aplicação instalada (Standalone).');
-    onReady(() => {
-      document.querySelectorAll('[data-pwa-install], #pwaInstallDrawerBtn').forEach((el) => {
-        el.style.display = 'none';
-      });
-    });
+    onReady(syncStandaloneInstallButtons);
   }
 
   // 3. Gestão do Evento de Instalação (beforeinstallprompt - Android/Chrome/Edge)
   let deferredPrompt = null;
+  let pendingBannerShow = false;
 
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-
+  function schedulePwaBanner() {
     const dismissedTime = localStorage.getItem('ajavp_pwa_dismissed');
     if (dismissedTime && Date.now() - parseInt(dismissedTime, 10) < 48 * 3600 * 1000) {
       return;
     }
+    const cookieBannerActive =
+      document.documentElement.dataset.cookieBannerOpen === 'true' ||
+      !localStorage.getItem('ajavp_cookie_consent_v1');
 
+    if (cookieBannerActive) {
+      pendingBannerShow = true;
+      return;
+    }
     showPwaBanner();
+  }
+
+  window.addEventListener('ajavp:cookie-banner-closed', () => {
+    if (pendingBannerShow) {
+      pendingBannerShow = false;
+      setTimeout(() => showPwaBanner(), 600);
+    }
+  });
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    schedulePwaBanner();
   });
 
   window.addEventListener('appinstalled', () => {
@@ -130,27 +148,25 @@
   // 4. Detetar iOS (iPhone / iPad)
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
-  // Ligar botões de instalação da App
-  onReady(() => {
-    document.querySelectorAll('[data-pwa-install], #pwaInstallDrawerBtn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          deferredPrompt.userChoice.then((choiceResult) => {
-            if (choiceResult.outcome === 'accepted') {
-              console.log('[PWA] Utilizador aceitou instalação via botão.');
-            }
-            deferredPrompt = null;
-            hidePwaBanner();
-          });
-        } else if (isIOS) {
-          showIOSInstructions();
-        } else {
-          showPushToast('Abre o menu do navegador (⋮) e escolhe "Instalar aplicação" ou "Adicionar ao ecrã principal".');
+  // Delegação global para botões de instalação da App (sobrevive a navegações SPA)
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pwa-install], #pwaInstallDrawerBtn');
+    if (!btn) return;
+    e.preventDefault();
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') {
+          console.log('[PWA] Utilizador aceitou instalação via botão.');
         }
+        deferredPrompt = null;
+        hidePwaBanner();
       });
-    });
+    } else if (isIOS) {
+      showIOSInstructions();
+    } else {
+      showPushToast('Abre o menu do navegador (⋮) e escolhe "Instalar aplicação" ou "Adicionar ao ecrã principal".');
+    }
   });
 
   // 5. Criar e Exibir Banner de Instalação
@@ -268,12 +284,12 @@
     });
   }
 
-  // 7. Se for utilizador iOS que ainda não instalou, mostrar o banner após 5 segundos
+  // 7. Se for utilizador iOS que ainda não instalou, mostrar o banner após 5 segundos (respeitando banner de cookies)
   if (isIOS && !isStandalone) {
     const dismissedTime = localStorage.getItem('ajavp_pwa_dismissed');
     if (!dismissedTime || Date.now() - parseInt(dismissedTime, 10) > 48 * 3600 * 1000) {
       setTimeout(() => {
-        showPwaBanner();
+        schedulePwaBanner();
       }, 5000);
     }
   }
@@ -582,7 +598,10 @@
     }
   }
 
+  let lastPushSubscribedState = false;
+
   function updatePushUI(isSubscribed) {
+    lastPushSubscribedState = Boolean(isSubscribed);
     document.querySelectorAll('[data-push-toggle]').forEach((btn) => {
       const textSpan = btn.querySelector('.push-btn-text');
       const badge = btn.querySelector('.push-btn-badge');
@@ -748,9 +767,14 @@
     await subscribeUserToPush();
   });
 
-  // Inicializar estado visual assim que o DOM estiver pronto
+  // Inicializar estado visual assim que o DOM estiver pronto e re-sincronizar em navegações SPA
   onReady(() => {
     checkPushSubscription();
+  });
+
+  window.addEventListener('ajavp:route-change', () => {
+    syncStandaloneInstallButtons();
+    updatePushUI(lastPushSubscribedState);
   });
 
   // Exportar para controlo global
