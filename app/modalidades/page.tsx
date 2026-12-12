@@ -1,6 +1,7 @@
 import { SITE_URL, GESTAO_LINKS } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { supabasePublic } from "@/lib/supabase/public";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ModalidadesActionGrid } from "@/components/modalidades/ModalidadesActionGrid";
@@ -218,10 +219,14 @@ export default async function ModalidadesPage() {
               <div className="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-5">
                 <div className="space-y-4 sm:space-y-5">
                   <div className="polaroid-left motion-photo relative rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-white/15 bg-zinc-900 shadow-xl aspect-4/3">
-                    <img
+                    <Image
                       src="/assets/images/galeria/sub7banco.webp"
                       alt="Sub-7 AJAVP no banco de suplentes com o novo equipamento 26/27"
-                      className="motion-photo-zoom w-full h-full object-cover"
+                      fill
+                      priority
+                      fetchPriority="high"
+                      sizes="(max-width: 1024px) 50vw, 280px"
+                      className="motion-photo-zoom object-cover"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
@@ -233,10 +238,12 @@ export default async function ModalidadesPage() {
                   </div>
 
                   <div className="polaroid-right motion-photo relative rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-white/15 bg-zinc-900 shadow-xl aspect-4/3">
-                    <img
+                    <Image
                       src="/assets/images/galeria/corta_mato_equipa_2026.webp"
                       alt="Comitiva de Corta-Mato e Atletismo da AJAVP"
-                      className="motion-photo-zoom w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 280px"
+                      className="motion-photo-zoom object-cover"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
@@ -250,10 +257,13 @@ export default async function ModalidadesPage() {
 
                 <div className="space-y-4 sm:space-y-5 pt-6 sm:pt-8">
                   <div className="polaroid-right motion-photo relative rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-white/15 bg-zinc-900 shadow-xl aspect-4/3">
-                    <img
+                    <Image
                       src="/assets/images/galeria/Sub-9e11.webp"
                       alt="União dos escalões Sub-9 e Sub-11 da AJAVP"
-                      className="motion-photo-zoom w-full h-full object-cover"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 50vw, 280px"
+                      className="motion-photo-zoom object-cover"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
@@ -265,10 +275,12 @@ export default async function ModalidadesPage() {
                   </div>
 
                   <div className="polaroid-left motion-photo relative rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-white/15 bg-zinc-900 shadow-xl aspect-4/3">
-                    <img
+                    <Image
                       src="/assets/images/galeria/foto_17.webp"
                       alt="Duplas de Duatlo BTT da AJAVP"
-                      className="motion-photo-zoom w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 280px"
+                      className="motion-photo-zoom object-cover"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">

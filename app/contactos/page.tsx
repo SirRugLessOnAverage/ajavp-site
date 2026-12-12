@@ -1,5 +1,6 @@
 import { SITE_URL, GESTAO_LINKS, EMAIL_GERAL } from "@/lib/site";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ContactForm } from "@/components/contactos/ContactForm";
 import { FaqJsonLd } from "@/components/seo/JsonLd";
@@ -91,10 +92,14 @@ export default function ContactosPage() {
 
               <div className="lg:col-span-5">
                 <div className="motion-photo relative rounded-3xl overflow-hidden border-2 border-slate-200 dark:border-white/15 bg-zinc-900 shadow-2xl aspect-4/3">
-                  <img
+                  <Image
                     src="/assets/images/galeria/contactos_uniao_equipa.webp"
                     alt="União e espírito de equipa da família AJAVP"
-                    className="motion-photo-zoom w-full h-full object-cover"
+                    fill
+                    priority
+                    fetchPriority="high"
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="motion-photo-zoom object-cover"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">

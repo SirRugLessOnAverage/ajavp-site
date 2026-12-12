@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Award, Trophy, ChevronRight, Scale, AlertTriangle, ArrowLeft, Info, HelpCircle } from 'lucide-react';
 import { SITE_URL } from '@/lib/site';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
@@ -53,17 +54,6 @@ export default async function JifClassificacaoPage() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-800 dark:text-slate-100">
-      {/* Top Banner */}
-      <div className="bg-brand-green text-white py-2 px-4 text-center text-xs sm:text-sm font-medium flex items-center justify-center gap-2 shadow-inner">
-        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-400 text-slate-950">
-          Classificação Virtual
-        </span>
-        <span>XL Jogos Inter-Freguesias 2026/2027 • Corta-Mato, Futebol, Futsal, Ténis de Mesa e Duatlo Integrados! 🏆</span>
-        <Link href="/jif" className="underline hover:text-amber-200 font-semibold ml-1 hidden sm:inline">
-          Ver Hub Principal JIF &rarr;
-        </Link>
-      </div>
-
       {/* Hero Header */}
       <section className="relative bg-slate-950 text-white pt-12 pb-14 lg:pt-14 lg:pb-16 overflow-hidden hero-pattern border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -145,20 +135,25 @@ export default async function JifClassificacaoPage() {
             {/* Coluna Direita: Fotografia Real dos Atletas Medalhados nos JIF */}
             <div className="lg:col-span-5 flex justify-center">
               <figure className="relative w-full max-w-sm sm:max-w-md rounded-3xl overflow-hidden shadow-2xl border-2 border-white/20 bg-slate-900/60 backdrop-blur-md group transform hover:scale-[1.01] transition-transform duration-300">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/assets/images/jif/jif-atletas-medalhas.webp"
                   alt="Atletas da AJAVP com medalhas conquistadas nos Jogos Inter-Freguesias"
+                  width={800}
+                  height={600}
+                  priority
+                  fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 448px"
                   className="w-full h-auto object-cover max-h-[440px] sm:max-h-[490px]"
-                  loading="eager"
                 />
 
                 {/* Mini-badge flutuante com o jovem atleta medalhado */}
                 <div className="absolute top-3.5 right-3.5 flex items-center gap-2 p-1.5 pr-3 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-white/20 shadow-lg">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src="/assets/images/jif/jif-medalha-individual.webp"
                     alt="Atleta da AJAVP com medalha ao peito"
+                    width={32}
+                    height={32}
+                    sizes="32px"
                     className="w-8 h-8 rounded-xl object-cover border border-amber-400/80"
                   />
                   <div>

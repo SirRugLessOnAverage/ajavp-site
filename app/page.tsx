@@ -288,17 +288,6 @@ export default async function HomePage() {
                       </div>
                     )}
                   </div>
-
-                  {/* Aviso Jogos em Atraso 5.ª Jornada */}
-                  <a
-                    href="#agenda"
-                    className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-50/90 hover:bg-amber-100/90 dark:bg-amber-500/10 dark:hover:bg-amber-500/20 border border-amber-200/90 dark:border-amber-500/30 text-[11px] transition-colors"
-                  >
-                    <span className="font-bold text-amber-900 dark:text-amber-300">
-                      📅 Jogos em Atraso (5.ª Jorn.): <span className="font-black">02 Jan &bull; Mindelo</span> (Sub-11 08h45, Sub-9 09h45)
-                    </span>
-                    <ChevronRight className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
-                  </a>
                 </div>
 
                 <div className="space-y-2">
@@ -372,7 +361,7 @@ export default async function HomePage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 text-center md:text-left">
               <div className="w-12 h-12 rounded-2xl bg-slate-950 text-amber-400 flex items-center justify-center shrink-0 shadow-md">
-                <Bell className="w-6 h-6 animate-bounce" />
+                <Bell className="w-6 h-6" aria-hidden="true" />
               </div>
               <div>
                 <div className="flex items-center justify-center md:justify-start gap-2">
@@ -407,7 +396,7 @@ export default async function HomePage() {
       <NoticiasSection noticias={noticias} />
 
       {/* Modalidades Grid Section */}
-      <section className="py-20 bg-white dark:bg-slate-900 transition-colors">
+      <section className="cv-auto py-20 bg-white dark:bg-slate-900 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
             <span className="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
@@ -494,7 +483,9 @@ export default async function HomePage() {
       </section>
 
       {/* Banner Oficial de Sócios (Estilo Portal de Sócio) */}
-      <BannerSociosOficial />
+      <div className="cv-auto">
+        <BannerSociosOficial />
+      </div>
     </>
   );
 }
