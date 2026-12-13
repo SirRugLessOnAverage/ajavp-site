@@ -53,6 +53,14 @@ test('Atualização do Calendário de Futsal & Jogos em Atraso', async (t) => {
     assert.ok(comContent.includes("numberFormatted: '13'"), 'Comunicados deve conter o Comunicado 13');
     assert.ok(tacaContent.includes("id: 'taca-s9-qf-1'"), 'Taça Sub-9 1/4 Final completo');
     assert.ok(tacaContent.includes('Bagunte e Árvore já apuradas diretamente para as 1/2 Finais'), 'Taça Sub-16 deve assinalar apurados');
+    assert.ok(
+      /id:\s*'taca-s13-of-1'[\s\S]*?golosCasa:\s*7[\s\S]*?golosFora:\s*6/.test(tacaContent),
+      'Taça Sub-13 1/8 Final: Gião 7-6 Mosteiró'
+    );
+    assert.ok(
+      /id:\s*'taca-s13-of-2'[\s\S]*?golosCasa:\s*1[\s\S]*?golosFora:\s*5/.test(tacaContent),
+      'Taça Sub-13 1/8 Final: Arcos 1-5 Árvore'
+    );
   });
 
   await t.test('JIF_MASTER_EVENTS inclui 12/12, 08h45 em 28/11 e detalhes dos Jogos em Atraso em 02/01/2027', () => {
