@@ -1,10 +1,10 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Medal, Calendar, MapPin, Users, Award, ChevronRight, UserPlus, Flame } from 'lucide-react';
 import { SITE_URL, GESTAO_LINKS } from '@/lib/site';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import JifHubTabs from '@/components/jif/JifHubTabs';
-import { JifRegulamentoTenisMesa } from '@/components/jif/JifRegulamentoTenisMesa';
 import { JifRegulamentoDuatlo } from '@/components/jif/JifRegulamentoDuatlo';
 import { EvolucaoJifInfografico } from '@/components/jif/EvolucaoJifInfografico';
 import { JIF_MASTER_EVENTS } from '@/data/jif/calendario';
@@ -52,21 +52,6 @@ export default async function JifPage() {
 
   return (
     <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-800 dark:text-slate-100">
-      {/* Top Notice Banner */}
-      <div className="bg-gradient-to-r from-brand-navy via-slate-900 to-emerald-950 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium shadow-inner flex items-center justify-center gap-2">
-        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-400 text-slate-950">
-          XL JIF 2026/27
-        </span>
-        <span className="hidden sm:inline">Vilar do Pinheiro no Topo dos Jogos Concelhios!</span>
-        <Link
-          href="/jif/classificacao"
-          className="underline hover:text-amber-300 font-bold ml-1 inline-flex items-center gap-1"
-        >
-          <span>Ver Classificação Virtual</span>
-          <ChevronRight className="w-3.5 h-3.5" />
-        </Link>
-      </div>
-
       {/* Hero Section */}
       <section className="relative bg-slate-950 text-white pt-12 pb-16 lg:pt-14 lg:pb-20 overflow-hidden hero-pattern border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -151,12 +136,14 @@ export default async function JifPage() {
               <div className="w-full max-w-md rounded-3xl p-3 bg-slate-900/70 border-2 border-white/20 shadow-2xl backdrop-blur-md space-y-2.5">
                 {/* Foto Superior Grande: Fair-play e Comitiva */}
                 <div className="relative rounded-2xl overflow-hidden aspect-[16/9] border border-white/10 group shadow-md">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src="/assets/images/jif/jif-fairplay-equipa.webp"
                     alt="Atletas da AJAVP nos JIF com faixas de Fair-play: Dá-me o exemplo, Não só os resultados contam"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="eager"
+                    fill
+                    priority
+                    fetchPriority="high"
+                    sizes="(max-width: 1024px) 100vw, 424px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-2.5 pt-6 flex items-end justify-between">
                     <div>
@@ -177,12 +164,12 @@ export default async function JifPage() {
                 <div className="grid grid-cols-2 gap-2">
                   {/* Corta-Mato */}
                   <div className="relative rounded-xl overflow-hidden aspect-[4/3] border border-white/10 group shadow-xs">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src="/assets/images/galeria/corta_mato_equipa_2026.webp"
                       alt="Comitiva de Corta-Mato da AJAVP"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 208px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent p-2">
                       <span className="text-[10px] font-bold text-emerald-300 block">
@@ -196,12 +183,12 @@ export default async function JifPage() {
 
                   {/* Futsal */}
                   <div className="relative rounded-xl overflow-hidden aspect-[4/3] border border-white/10 group shadow-xs">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src="/assets/images/futsal/hero-futsal-ajavp.webp"
                       alt="Formação de Futsal da AJAVP"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 208px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent p-2">
                       <span className="text-[10px] font-bold text-amber-300 block">
@@ -246,11 +233,6 @@ export default async function JifPage() {
         {/* Regulamento Oficial da Prova de Duatlo Individual (05/Dez • Cividade de Bagunte) */}
         <div className="scroll-mt-24">
           <JifRegulamentoDuatlo />
-        </div>
-
-        {/* Regulamento Oficial das Provas de Ténis de Mesa (ADCCVC / XL JIF) */}
-        <div className="scroll-mt-24">
-          <JifRegulamentoTenisMesa />
         </div>
 
         {/* Infográfico Interativo: Evolução Histórica da Mancha Verde (2022–2027) */}

@@ -68,6 +68,13 @@
     overflow: hidden;
     overscroll-behavior: contain;
   }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
 }
 
 @layer utilities {
@@ -76,7 +83,6 @@
       transform 220ms var(--ease-out),
       box-shadow 220ms var(--ease-out),
       border-color 200ms ease;
-    will-change: transform;
   }
 
   .motion-photo {
@@ -153,6 +159,11 @@
   .pt-safe {
     padding-top: env(safe-area-inset-top, 0px);
   }
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+
   .bottom-safe {
     bottom: env(safe-area-inset-bottom, 0px);
   }

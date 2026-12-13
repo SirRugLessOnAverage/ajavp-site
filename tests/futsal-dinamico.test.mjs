@@ -26,14 +26,30 @@ test('Motor Dinâmico de Jornadas: data-service.ts deve resolver jornada ativa e
     'Não deve forçar jornadaAtiva para a última concluída com Math.max(...concluidas)'
   );
   assert.ok(
-    content.includes("meta.date < todayStr ? 'Concluída' : 'Agendada'"),
-    'Estado da jornada deve transitar automaticamente à meia-noite após a data oficial (meta.date < todayStr)'
+    content.includes("jornadaJaTerminou(meta, todayStr, nowTimeStr)"),
+    'Estado da jornada deve transitar após o fim dos jogos do dia ou à meia-noite'
   );
   assert.ok(
-    content.includes('resolverEstadoDinamicoFutsal(base)') &&
-      content.includes('resolverEstadoDinamicoFutsal(hubCalculado)'),
-    'Tanto o caminho Supabase IA como o fallback devem aplicar resolverEstadoDinamicoFutsal'
+    content.includes('resolverEstadoDinamicoFutsal(base, obterDataHojePortugal(), obterHoraPortugal())') &&
+      content.includes('resolverEstadoDinamicoFutsal(hubCalculado, obterDataHojePortugal(), obterHoraPortugal())'),
+    'Tanto o caminho Supabase IA como o fallback devem aplicar resolverEstadoDinamicoFutsal com data e hora de Portugal'
   );
+});
+
+test('Motor Dinâmico de Jornadas: transita para a próxima semana após último jogo do dia', async () => {
+  const { jornadaJaTerminou, isMatchTimePastToday } = await import('../lib/jif/schedule-window.ts');
+  const { FUTSAL_JORNADAS } = await import('../data/jif/futsal-jogos.ts');
+
+  const jornada7 = FUTSAL_JORNADAS.find((j) => j.number === 7);
+  assert.ok(jornada7, 'Jornada 7 (12/12/2026) deve existir');
+
+  // Durante os jogos da manhã (10:00), a jornada de 12/12 ainda está ativa
+  assert.equal(jornadaJaTerminou(jornada7, '2026-12-12', '10:00'), false);
+
+  // Após o último jogo do dia + 90 min (23:45), a jornada de 12/12 já terminou e avança para a próxima semana
+  assert.equal(jornadaJaTerminou(jornada7, '2026-12-12', '23:45'), true);
+  assert.equal(isMatchTimePastToday('11:45', '14:00'), true);
+  assert.equal(isMatchTimePastToday('11:45', '12:00'), false);
 });
 
 test('Homepage Destaque Competitivo: deve exibir todos os escalões da AJAVP incluindo Sub-7 sem truncagem', () => {

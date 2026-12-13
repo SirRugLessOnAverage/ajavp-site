@@ -147,6 +147,13 @@ export function Header() {
     };
   }, []);
 
+  const syncThemeColorMeta = (dark: boolean) => {
+    const color = dark ? "#090d16" : "#f8fafc";
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.setAttribute("content", color);
+    });
+  };
+
   useEffect(() => {
     const isDarkMode =
       localStorage.getItem("theme") === "dark" ||
@@ -158,6 +165,7 @@ export function Header() {
     } else {
       document.documentElement.classList.remove("dark");
     }
+    syncThemeColorMeta(isDarkMode);
   }, []);
 
   const toggleTheme = () => {
@@ -170,6 +178,7 @@ export function Header() {
       document.documentElement.classList.remove("dark");
       localStorage.setItem("theme", "light");
     }
+    syncThemeColorMeta(nextDark);
   };
 
   return (

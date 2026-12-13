@@ -1,6 +1,7 @@
 import { SITE_URL, EMAIL_GERAL } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { supabasePublic } from "@/lib/supabase/public";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { KitShowcase } from "@/components/patrocinadores/KitShowcase";
@@ -191,10 +192,14 @@ export default async function PatrocinadoresPage() {
 
               <div className="lg:col-span-5">
                 <div className="motion-photo relative rounded-3xl overflow-hidden border-2 border-amber-400/60 bg-zinc-900 shadow-2xl aspect-4/3">
-                  <img
+                  <Image
                     src="/assets/images/galeria/Sub-9e11.webp"
                     alt="Escalões Sub-9 e Sub-11 da AJAVP envergando o novo equipamento 2026/2027 com os patrocinadores"
-                    className="motion-photo-zoom w-full h-full object-cover"
+                    fill
+                    priority
+                    fetchPriority="high"
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="motion-photo-zoom object-cover"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">

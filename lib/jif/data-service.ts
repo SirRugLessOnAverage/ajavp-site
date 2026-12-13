@@ -17,6 +17,10 @@ import {
   normalizarEscalaoJogo,
   formatarNomeEquipa,
 } from '@/lib/jif/team-matches';
+import {
+  normalizarHoraHHMM,
+  jornadaJaTerminou,
+} from '@/lib/jif/schedule-window';
 
 interface ExtractedJogoRaw {
   jornada?: number;
@@ -56,11 +60,17 @@ export function obterDataHojePortugal(referenceDate: Date = new Date()): string 
   }).format(referenceDate);
 }
 
+export function obterHoraPortugal(referenceDate: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Lisbon',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(referenceDate);
+}
+
 function normalizarHora(hora?: string): string {
-  if (!hora) return '';
-  const m = hora.trim().match(/(\d{1,2})[h:](\d{2})/i);
-  if (!m) return hora.trim();
-  return `${m[1].padStart(2, '0')}:${m[2]}`;
+  return normalizarHoraHHMM(hora);
 }
 
 function chaveConfronto(escalao?: string, pavNome?: string, casa?: string, fora?: string): string {
@@ -501,7 +511,7 @@ export function adaptarExtractedParaFutsal(payload: Record<string, unknown>): Fu
     }));
   }
 
-  return resolverEstadoDinamicoFutsal(base);
+  return resolverEstadoDinamicoFutsal(base, obterDataHojePortugal(), obterHoraPortugal());
 }
 
 /**
@@ -511,7 +521,8 @@ export function adaptarExtractedParaFutsal(payload: Record<string, unknown>): Fu
  */
 export function resolverEstadoDinamicoFutsal(
   hubData: FutsalHubData,
-  todayStr: string = obterDataHojePortugal()
+  todayStr: string = obterDataHojePortugal(),
+  nowTimeStr?: string
 ): FutsalHubData {
   const metaPorNumero = new Map(FUTSAL_JORNADAS.map((fj) => [fj.number, fj]));
 
@@ -519,8 +530,8 @@ export function resolverEstadoDinamicoFutsal(
     const meta = metaPorNumero.get(jr.numero);
     if (!meta) return jr;
 
-    // A jornada mantém-se 'Agendada' durante todo o dia de jogo e passa a 'Concluída' no dia seguinte
-    const estado = meta.date < todayStr ? 'Concluída' : 'Agendada';
+    // A jornada transita para 'Concluída' após o dia civil ou após terminar o último jogo do dia
+    const estado = jornadaJaTerminou(meta, todayStr, nowTimeStr) ? 'Concluída' : 'Agendada';
     return {
       ...jr,
       data: meta.formattedDate || jr.data,
@@ -531,7 +542,7 @@ export function resolverEstadoDinamicoFutsal(
   const proximaObj =
     jornadasAtualizadas.find((jr) => {
       const meta = metaPorNumero.get(jr.numero);
-      if (meta) return meta.date >= todayStr;
+      if (meta) return !jornadaJaTerminou(meta, todayStr, nowTimeStr);
       return !jr.estado.toLowerCase().includes('concl');
     }) || jornadasAtualizadas[jornadasAtualizadas.length - 1];
 
@@ -684,7 +695,7 @@ export async function obterDadosFutsal(): Promise<FutsalHubData> {
     ),
   };
 
-  return resolverEstadoDinamicoFutsal(hubCalculado);
+  return resolverEstadoDinamicoFutsal(hubCalculado, obterDataHojePortugal(), obterHoraPortugal());
 }
 
 /**

@@ -34,6 +34,7 @@ import { ShareBar } from "@/components/shared/ShareBar";
 import { MatchCountdown } from "@/components/home/MatchCountdown";
 import { ModalDialog } from "@/components/shared/ModalDialog";
 import { formatarNomeEquipa } from "@/lib/jif/team-matches";
+import { isMatchTimePastToday } from "@/lib/jif/schedule-window";
 import {
   formatEscalaoLabel,
   getEscalaoBadgeStyle,
@@ -107,7 +108,8 @@ function findVenueInfo(locationText: string, venueId?: string) {
 
 export function buildDynamicAgenda(
   dbEventos: SiteEvento[],
-  todayStr: string
+  todayStr: string,
+  nowTimeStr?: string
 ): DynamicAgendaItem[] {
   const items: DynamicAgendaItem[] = [];
 
@@ -119,6 +121,13 @@ export function buildDynamicAgenda(
     let addedForJornada = false;
     for (const session of jornada.venueSessions) {
       for (const match of session.matches) {
+        if (
+          jornada.date === todayStr &&
+          nowTimeStr &&
+          isMatchTimePastToday(match.time, nowTimeStr)
+        ) {
+          continue;
+        }
         if (match.isAjavp && !match.isCompleted) {
           const isHome = match.homeTeam.toLowerCase().includes("vilar do pinheiro");
           const homeTeam = formatarNomeEquipa(match.homeTeam);
@@ -279,10 +288,29 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [isSlidePaused, setIsSlidePaused] = useState(false);
 
-  const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const todayStr = useMemo(
+    () =>
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Lisbon",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date()),
+    []
+  );
+  const nowTimeStr = useMemo(
+    () =>
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Lisbon",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(new Date()),
+    []
+  );
   const allAgendaItems = useMemo(
-    () => buildDynamicAgenda(eventos, todayStr),
-    [eventos, todayStr]
+    () => buildDynamicAgenda(eventos, todayStr, nowTimeStr),
+    [eventos, todayStr, nowTimeStr]
   );
 
   useEffect(() => {

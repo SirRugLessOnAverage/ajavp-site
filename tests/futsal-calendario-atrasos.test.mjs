@@ -21,24 +21,38 @@ test('Atualização do Calendário de Futsal & Jogos em Atraso', async (t) => {
     );
   });
 
-  await t.test('Jornada de Jogos em Atraso (02/01/2027) contém os jogos adiados em Mindelo', () => {
+  await t.test('Jornada de Jogos em Atraso: Sub-11 antecipado para 16/12/2026 e restantes em 02/01/2027', () => {
+    assert.ok(jogosContent.includes("date: '2026-12-16'"), 'Deve existir sessão dedicada a 2026-12-16 para o Sub-11 antecipado');
+    assert.ok(
+      jogosContent.includes("{ time: '19:10', category: 'Sub-11', homeTeam: 'Gião', awayTeam: 'Vilar do Pinheiro'"),
+      'Sub-11 Gião x Vilar do Pinheiro antecipado para 19:10 em Canidelo'
+    );
     assert.ok(jogosContent.includes("date: '2027-01-02'"), 'Deve existir jornada de jogos em atraso a 2027-01-02');
     assert.ok(
-      jogosContent.includes("{ time: '08:45', category: 'Sub-11', homeTeam: 'Gião', awayTeam: 'Vilar do Pinheiro'"),
-      'Sub-11 Gião x Vilar do Pinheiro às 08:45'
-    );
-    assert.ok(
       jogosContent.includes("{ time: '09:45', category: 'Sub-9', homeTeam: 'Junqueira', awayTeam: 'Vilar do Pinheiro'"),
-      'Sub-9 Junqueira x Vilar do Pinheiro às 09:45'
+      'Sub-9 Junqueira x Vilar do Pinheiro às 09:45 em 02/01/2027'
     );
   });
 
-  await t.test('Novas jornadas (6ª 12/12, Sub-9 19/12, 7ª 16/01 e 8ª 30/01) estão presentes em FUTSAL_JORNADAS', () => {
+  await t.test('Novas jornadas (6ª 12/12 com placares, Sub-9 19/12, 7ª 16/01 e 8ª 23/01) estão presentes em FUTSAL_JORNADAS', () => {
     assert.ok(jogosContent.includes("date: '2026-12-12'"), 'Deve incluir 6ª Jornada (12/12/2026)');
+    assert.ok(
+      jogosContent.includes("homeTeam: 'Vilar do Pinheiro', awayTeam: 'Árvore', score: '8-1', isCompleted: true"),
+      '6ª Jornada deve incluir placar oficial Sub-9 (8-1)'
+    );
     assert.ok(jogosContent.includes("date: '2026-12-19'"), 'Deve incluir Sub-9 & Torneio de Natal (19/12/2026)');
+    assert.ok(jogosContent.includes('Pavilhão Municipal de Desportos'), '19/12 deve incluir Torneio de Natal Sub-11');
     assert.ok(jogosContent.includes("date: '2027-01-16'"), 'Deve incluir 7ª Jornada (16/01/2027)');
-    assert.ok(jogosContent.includes("date: '2027-01-30'"), 'Deve incluir 8ª Jornada (30/01/2027)');
+    assert.ok(jogosContent.includes("date: '2027-01-23'"), 'Deve incluir 8ª Jornada (23/01/2027)');
     assert.ok(jogosContent.includes('Pavilhão de Macieira'), 'Deve incluir Pavilhão de Macieira');
+  });
+
+  await t.test('Comunicado 13 e Taça Concelhia (1/4 Final completos) atualizados', () => {
+    const comContent = fs.readFileSync(path.resolve('data/jif/comunicados.ts'), 'utf-8');
+    const tacaContent = fs.readFileSync(path.resolve('data/jif/taca.ts'), 'utf-8');
+    assert.ok(comContent.includes("numberFormatted: '13'"), 'Comunicados deve conter o Comunicado 13');
+    assert.ok(tacaContent.includes("id: 'taca-s9-qf-1'"), 'Taça Sub-9 1/4 Final completo');
+    assert.ok(tacaContent.includes('Bagunte e Árvore já apuradas diretamente para as 1/2 Finais'), 'Taça Sub-16 deve assinalar apurados');
   });
 
   await t.test('JIF_MASTER_EVENTS inclui 12/12, 08h45 em 28/11 e detalhes dos Jogos em Atraso em 02/01/2027', () => {
