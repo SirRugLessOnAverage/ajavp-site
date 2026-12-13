@@ -29,6 +29,43 @@ export const JIF_VICTORY_SPOTLIGHT = {
 
 export const JIF_CIRCULARS: JifCircular[] = [
   {
+    id: 13,
+    numberFormatted: '13',
+    date: '2026-12-08',
+    formattedDate: '08 de Dezembro de 2026',
+    badge: 'Comunicado 13 • Duatlo, Natal & Sub-11',
+    badgeColor: 'amber',
+    title: 'Comunicado 13: Balanço do 1.º Duatlo, Antecipação Sub-11 (16/Dez), Torneio de Natal e Veteranos',
+    summaryQuote:
+      '"Na sequência da reunião extraordinária... o jogo em atraso da 5.ª jornada de Sub-11 entre Gião e Vilar do Pinheiro foi antecipado para quarta-feira, dia 16 de Dezembro, às 19h10, no Pavilhão de Canidelo. Nota: emitido originalmente com o n.º 12 por lapso editorial da ADCCVC."',
+    highlights: [
+      {
+        title: 'Antecipação Sub-11 • Gião x Vilar do Pinheiro',
+        badge: '16 de Dezembro • 19h10 (Canidelo)',
+        description:
+          'O jogo em atraso da 5.ª Jornada em Sub-11 entre Gião e Vilar do Pinheiro foi antecipado de 02 de Janeiro para quarta-feira, 16 de Dezembro de 2026, às 19h10, no Pavilhão de Canidelo.'
+      },
+      {
+        title: 'Balanço do 1.º Duatlo (Cividade de Bagunte)',
+        badge: 'Bagunte 1.º • Ajustes na 2.ª Prova',
+        description:
+          'Bagunte venceu a 1.ª prova individual de Duatlo. Para a 2.ª prova (20/Fev), a distância de ciclismo nos escalões Sub-16 Masculinos e Livres Femininos será reduzida a metade e o início passa para as 09h00.'
+      },
+      {
+        title: 'Torneio de Natal Sub-11 (19/Dez) & Torneio de Veteranos',
+        badge: 'Pav. Desportos • 08h45–12h30',
+        description:
+          'Sorteio do Torneio de Natal Sub-11 (Pav. Municipal de Desportos, 19/Dez): 08h45 Fornelo x Árvore, 09h45 Seleção Sub-11 x Bagunte, 10h45 3.º/4.º Lugar e 11h45 Final. Definidas ainda as Séries A e B do Torneio de Veteranos (10 associações).'
+      },
+      {
+        title: 'Disciplina & Próxima Reunião ADCCVC',
+        badge: 'Multa 25€ (Tougues) • Reunião 21/Dez',
+        description:
+          'Aplicada multa regulamentar de 25€ à associação de Tougues por infração ao Art. XIV.4 em Sub-11. Próxima reunião geral marcada para 21 de Dezembro de 2026.'
+      }
+    ]
+  },
+  {
     id: 12,
     numberFormatted: '12',
     date: '2026-11-29',

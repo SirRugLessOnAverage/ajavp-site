@@ -128,9 +128,19 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '19',
     month: 'DEZ',
     sport: 'futsal',
-    title: 'Futsal • Torneio de Natal Sub-11 (Top 3 + Seleção) & 7ª Jorn. Sub-9 (Arcos vs AJAVP às 10h00 em Mindelo)',
-    location: 'Pavilhão de Desportos (Natal Sub-11), Mindelo e Fajozes (Sub-9)',
-    time: '10h00 (Sub-9 AJAVP em Mindelo) | Torneio Natal Sub-11 (09h00-18h00)'
+    title: 'Futsal • Torneio de Natal Sub-11 (08h45 Fornelo x Árvore, 09h45 Seleção x Bagunte) & Sub-9 (Arcos vs AJAVP às 10h00 em Mindelo)',
+    location: 'Pavilhão Municipal de Desportos (Natal Sub-11), Mindelo e Fajozes (Sub-9)',
+    time: '08h45-12h30 (Torneio Natal Sub-11) | 10h00 (Sub-9 AJAVP em Mindelo)'
+  },
+  {
+    id: 38,
+    date: '2026-12-16',
+    day: '16',
+    month: 'DEZ',
+    sport: 'futsal',
+    title: 'Futsal • Jogo em Atraso 5ª Jornada Sub-11: Gião vs AJAVP (Antecipado)',
+    location: 'Pavilhão de Canidelo',
+    time: '19h10 (Sub-11)'
   },
   {
     id: 12,
@@ -148,9 +158,9 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '02',
     month: 'JAN',
     sport: 'badminton futsal',
-    title: 'Futsal • Jogos em Atraso 5ª Jorn. em Mindelo (Sub-11 Gião x AJAVP 08h45, Sub-9 Junqueira x AJAVP 09h45, Sub-13 Árvore x Fornelo 10h45) & Badminton (Macieira)',
+    title: 'Futsal • Jogos em Atraso 5ª Jorn. em Mindelo (Sub-9 Junqueira x AJAVP 09h45, Sub-13 Árvore x Fornelo 10h45, Sub-9 Árvore x Modivas 11h45) & Badminton (Macieira)',
     location: 'Pavilhão de Mindelo (Futsal) & Pavilhão de Macieira (Badminton)',
-    time: '08h45 (Sub-11) | 09h45 (Sub-9) | 10h45 (Sub-13) • Badminton 09h00-17h30'
+    time: '09h45 (Sub-9 AJAVP) | 10h45 (Sub-13) | 11h45 (Sub-9) • Badminton 09h00-17h30'
   },
   {
     id: 14,
@@ -174,8 +184,8 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
   },
   {
     id: 17,
-    date: '2027-01-30',
-    day: '30',
+    date: '2027-01-23',
+    day: '23',
     month: 'JAN',
     sport: 'futsal',
     title: 'Futsal • 8ª Jornada • AJAVP em Macieira (Sub-13 às 09h00 e Sub-9 às 10h00 vs Touguinha Touguinhó)',

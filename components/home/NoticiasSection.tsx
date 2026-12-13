@@ -10,6 +10,34 @@ interface NoticiasSectionProps {
 
 export const FALLBACK_NOTICIAS: SiteNoticia[] = [
   {
+    id: "fallback-n-jornada6-comunicado13-sub11",
+    slug: "jornada-6-futsal-comunicado-13-antecipacao-sub11",
+    titulo: "Vitórias dos Sub-9 (8-1) e Sub-7 (5-2) na 6.ª Jornada e Antecipação dos Sub-11 para 16/Dez",
+    resumo:
+      "A formação da AJAVP somou triunfos expressivos em Sub-9 (8-1 vs Árvore) e Sub-7 (5-2 vs Canidelo) na 6.ª jornada dos XL JIF. Segundo o Comunicado 13, o jogo em atraso dos Sub-11 frente a Gião foi antecipado para quarta-feira, 16 de dezembro, às 19h10 em Canidelo.",
+    conteudo_html: `
+      <p>O fim de semana da <strong>6.ª Jornada de Futsal e Sub-7</strong> dos <strong>XL Jogos Inter-Freguesias</strong> (12 de dezembro de 2026) voltou a demonstrar o crescimento e a união da formação da AJAVP dentro das quatro linhas.</p>
+      <h3>⚽ Resultados da AJAVP na 6.ª Jornada (12/Dez)</h3>
+      <ul>
+        <li><strong>Sub-9:</strong> AJAVP (Vilar do Pinheiro) 8-1 Árvore <em>(Pav. Modivas)</em></li>
+        <li><strong>Sub-7:</strong> AJAVP (Vilar do Pinheiro) 5-2 Canidelo <em>(Pav. Caxinas)</em></li>
+        <li><strong>Sub-11:</strong> AJAVP (Vilar do Pinheiro) 3-7 Bagunte <em>(Pav. Mindelo)</em></li>
+        <li><strong>Sub-13:</strong> AJAVP (Vilar do Pinheiro) 0-6 Tougues <em>(Pav. Mindelo)</em></li>
+      </ul>
+      <h3>📅 Comunicado 13: Sub-11 Antecipados para Quarta-feira (16/Dez)</h3>
+      <p>De acordo com o <strong>Comunicado 13 da ADCCVC</strong> (publicado a 08/Dez), o encontro em atraso da 5.ª Jornada de <strong>Sub-11 entre Gião e Vilar do Pinheiro</strong> foi antecipado de 2 de janeiro para <strong>quarta-feira, 16 de dezembro de 2026, às 19h10, no Pavilhão de Canidelo</strong>.</p>
+      <p>O comunicado oficial confirmou ainda os horários do <strong>Torneio de Natal Sub-11</strong> (19 de dezembro no Pavilhão Municipal de Desportos) e a nova data da <strong>8.ª Jornada</strong> para <strong>23 de janeiro de 2027</strong>. Consulta todos os quadros e classificações atualizados na secção <a href="/jif/futsal">JIF • Futsal</a>.</p>
+    `.trim(),
+    capa_url: "/assets/images/noticias/jornada6-sub7-sub9-2026.webp",
+    categoria: "Futsal • Formação JIF",
+    autor_nome: "Direção Desportiva AJAVP",
+    destaque: true,
+    publicado: true,
+    publicado_em: "2026-12-12T22:30:00Z",
+    created_at: "2026-12-12T22:30:00Z",
+    updated_at: "2026-12-12T22:30:00Z",
+  },
+  {
     id: "fallback-n-duatlo-bagunte-1a-prova",
     slug: "ajavp-duatlo-bagunte-2026-xl-jif",
     titulo: "AJAVP arranca XL JIF com 4.º Lugar Geral e pódios no Duatlo de Bagunte",
