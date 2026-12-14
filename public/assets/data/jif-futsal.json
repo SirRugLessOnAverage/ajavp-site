@@ -162,71 +162,71 @@
           "pos": 1,
           "nome": "João Marques",
           "equipa": "Bagunte",
-          "golos": 17,
+          "golos": 20,
           "isAjavp": false
         },
         {
           "pos": 2,
           "nome": "João Silva",
           "equipa": "Tougues",
-          "golos": 14,
+          "golos": 17,
           "isAjavp": false
         },
         {
           "pos": 3,
           "nome": "Diana Tavares",
           "equipa": "Tougues",
-          "golos": 14,
+          "golos": 17,
           "isAjavp": false
         },
         {
           "pos": 4,
-          "nome": "Cid Ferreira",
-          "equipa": "AJAVP (Vilar do Pinheiro)",
-          "golos": 12,
-          "isAjavp": true
+          "nome": "Santiago Campos",
+          "equipa": "Gião",
+          "golos": 15,
+          "isAjavp": false
         },
         {
           "pos": 5,
+          "nome": "Cid Ferreira",
+          "equipa": "AJAVP (Vilar do Pinheiro)",
+          "golos": 13,
+          "isAjavp": true
+        },
+        {
+          "pos": 6,
+          "nome": "Miguel Magalhães",
+          "equipa": "AJAVP (Vilar do Pinheiro)",
+          "golos": 11,
+          "isAjavp": true
+        },
+        {
+          "pos": 7,
           "nome": "André Silva",
           "equipa": "Canidelo",
           "golos": 9,
           "isAjavp": false
         },
         {
-          "pos": 6,
-          "nome": "Santiago Campos",
-          "equipa": "Gião",
-          "golos": 9,
-          "isAjavp": false
-        },
-        {
-          "pos": 7,
-          "nome": "Miguel Magalhães",
-          "equipa": "AJAVP (Vilar do Pinheiro)",
-          "golos": 8,
-          "isAjavp": true
-        },
-        {
           "pos": 8,
           "nome": "Henrique Jesus",
           "equipa": "Bagunte",
-          "golos": 8,
+          "golos": 9,
           "isAjavp": false
         },
         {
           "pos": 9,
           "nome": "Rodrigo Silva",
           "equipa": "Árvore",
-          "golos": 7,
+          "golos": 8,
           "isAjavp": false
         },
         {
           "pos": 10,
-          "nome": "Kevin Ferreira",
-          "equipa": "AJAVP (Vilar do Pinheiro)",
+          "nome": "Gelson Fong",
+          "equipa": "Junqueira",
           "golos": 6,
-          "isAjavp": true
+          "isAjavp": false
         }
       ]
     },
@@ -235,74 +235,73 @@
       "atletas": [
         {
           "pos": 1,
-          "nome": "Lourenço Duarte",
-          "equipa": "AJAVP (Vilar do Pinheiro)",
-          "golos": 10,
-          "isAjavp": true,
-          "coroa": true
+          "nome": "Miguel Ramos",
+          "equipa": "Fornelo",
+          "golos": 13,
+          "isAjavp": false
         },
         {
           "pos": 2,
+          "nome": "Lourenço Duarte",
+          "equipa": "AJAVP (Vilar do Pinheiro)",
+          "golos": 12,
+          "isAjavp": true
+        },
+        {
+          "pos": 3,
           "nome": "Rafael Campos",
           "equipa": "Tougues",
           "golos": 10,
           "isAjavp": false
         },
         {
-          "pos": 3,
-          "nome": "Miguel Ramos",
-          "equipa": "Fornelo",
-          "golos": 8,
-          "isAjavp": false
-        },
-        {
           "pos": 4,
-          "nome": "Afonso Fradique",
-          "equipa": "Bagunte",
-          "golos": 8,
+          "nome": "Rafael Moreira",
+          "equipa": "Fornelo",
+          "golos": 10,
           "isAjavp": false
         },
         {
           "pos": 5,
-          "nome": "Daniel Cruz",
+          "nome": "Afonso Fradique",
           "equipa": "Bagunte",
-          "golos": 7,
+          "golos": 10,
           "isAjavp": false
         },
         {
           "pos": 6,
-          "nome": "Rafael Moreira",
-          "equipa": "Fornelo",
-          "golos": 6,
+          "nome": "Daniel Cruz",
+          "equipa": "Bagunte",
+          "golos": 9,
           "isAjavp": false
         },
         {
           "pos": 7,
           "nome": "Afonso Campos",
           "equipa": "Bagunte",
-          "golos": 6,
+          "golos": 8,
           "isAjavp": false
         },
         {
           "pos": 8,
-          "nome": "João Rodrigues",
-          "equipa": "Fajozes",
-          "golos": 5,
+          "nome": "Octávio Rosa",
+          "equipa": "Junqueira",
+          "golos": 8,
           "isAjavp": false
         },
         {
           "pos": 9,
-          "nome": "Martim Santos",
-          "equipa": "Fajozes",
-          "golos": 5,
+          "nome": "Tiago Carvalho",
+          "equipa": "Fornelo",
+          "golos": 6,
           "isAjavp": false
         },
         {
           "pos": 10,
-          "nome": "Leandro Costa",
-          "equipa": "AJAVP (Vilar do Pinheiro)",
-          "golos": 5,
-          "isAjavp": true
+          "nome": "João Rodrigues",
+          "equipa": "Fajozes",
+          "golos": 6,
+          "isAjavp": false
         }
       ]
     },
@@ -325,57 +324,57 @@
         },
         {
           "pos": 3,
-          "nome": "Diogo Moreira",
-          "equipa": "Arcos",
-          "golos": 7,
+          "nome": "Tiago Silva",
+          "equipa": "Bagunte",
+          "golos": 8,
           "isAjavp": false
         },
         {
           "pos": 4,
           "nome": "Afonso Sá",
           "equipa": "Bagunte",
-          "golos": 7,
+          "golos": 8,
           "isAjavp": false
         },
         {
           "pos": 5,
           "nome": "João Silva",
           "equipa": "Árvore",
-          "golos": 6,
+          "golos": 7,
           "isAjavp": false
         },
         {
           "pos": 6,
-          "nome": "Gonçalo Faria",
-          "equipa": "Árvore",
-          "golos": 6,
+          "nome": "Diogo Moreira",
+          "equipa": "Arcos",
+          "golos": 7,
           "isAjavp": false
         },
         {
           "pos": 7,
           "nome": "Edgar Pentieiros",
           "equipa": "Fajozes",
-          "golos": 6,
+          "golos": 7,
           "isAjavp": false
         },
         {
           "pos": 8,
-          "nome": "Tiago Silva",
-          "equipa": "Bagunte",
+          "nome": "Gonçalo Faria",
+          "equipa": "Árvore",
           "golos": 6,
           "isAjavp": false
         },
         {
           "pos": 9,
-          "nome": "Dinis Barros",
-          "equipa": "Arcos",
+          "nome": "Vasco Novais",
+          "equipa": "Fajozes",
           "golos": 5,
           "isAjavp": false
         },
         {
           "pos": 10,
-          "nome": "Rodrigo Almeida",
-          "equipa": "Touguinha Touguinhó",
+          "nome": "Dinis Barros",
+          "equipa": "Arcos",
           "golos": 5,
           "isAjavp": false
         }
@@ -388,69 +387,69 @@
           "pos": 1,
           "nome": "Martim Marques",
           "equipa": "Bagunte",
-          "golos": 6,
+          "golos": 7,
           "isAjavp": false
         },
         {
           "pos": 2,
-          "nome": "Luís Maia",
-          "equipa": "Bagunte",
-          "golos": 6,
-          "isAjavp": false
-        },
-        {
-          "pos": 3,
           "nome": "Afonso Costa",
           "equipa": "Outeiro Maior",
           "golos": 6,
           "isAjavp": false
         },
         {
+          "pos": 3,
+          "nome": "André Silva",
+          "equipa": "Junqueira",
+          "golos": 6,
+          "isAjavp": false
+        },
+        {
           "pos": 4,
-          "nome": "Rafael Barbosa",
-          "equipa": "Bagunte",
-          "golos": 3,
+          "nome": "Pedro Maia",
+          "equipa": "Gião",
+          "golos": 6,
           "isAjavp": false
         },
         {
           "pos": 5,
-          "nome": "Francisco Ramos",
+          "nome": "Luís Maia",
           "equipa": "Bagunte",
-          "golos": 3,
+          "golos": 6,
           "isAjavp": false
         },
         {
           "pos": 6,
           "nome": "Leandro Gomes",
           "equipa": "Arcos",
-          "golos": 3,
+          "golos": 5,
           "isAjavp": false
         },
         {
           "pos": 7,
-          "nome": "Pedro Maia",
-          "equipa": "Gião",
+          "nome": "Rafael Barbosa",
+          "equipa": "Bagunte",
           "golos": 3,
           "isAjavp": false
         },
         {
           "pos": 8,
-          "nome": "André Silva",
-          "equipa": "Junqueira",
+          "nome": "Francisco Ramos",
+          "equipa": "Bagunte",
           "golos": 3,
           "isAjavp": false
         },
         {
           "pos": 9,
-          "nome": "Rodrigo Fonseca",
-          "equipa": "Junqueira",
+          "nome": "Martim Nogueira",
+          "equipa": "Árvore",
           "golos": 3,
           "isAjavp": false
         },
         {
           "pos": 10,
-          "nome": "Gabriel Sousa",
-          "equipa": "Bagunte",
+          "nome": "Luís Faria",
+          "equipa": "Arcos",
           "golos": 3,
           "isAjavp": false
         }

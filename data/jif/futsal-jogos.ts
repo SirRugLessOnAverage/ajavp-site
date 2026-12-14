@@ -376,12 +376,12 @@ export const FUTSAL_JORNADAS: FutsalJornada[] = [
         ]
       },
       {
-        venueId: 'fajozes',
-        venueName: 'Pavilhão de Fajozes',
+        venueId: 'macieira',
+        venueName: 'Pavilhão de Macieira',
         matches: [
           { time: '09:00', category: 'Sub-13', homeTeam: 'Touguinha Touguinhó', awayTeam: 'Gião', score: '1-5', isCompleted: true, isAjavp: false },
           { time: '10:00', category: 'Sub-9', homeTeam: 'Fornelo', awayTeam: 'Gião', score: '3-6', isCompleted: true, isAjavp: false },
-          { time: '11:00', category: 'Sub-11', homeTeam: 'Fornelo', awayTeam: 'Gião', score: '12-1', isCompleted: true, isAjavp: false }
+          { time: '11:00', category: 'Sub-11', homeTeam: 'Fornelo', awayTeam: 'Gião', score: '3-6', isCompleted: true, isAjavp: false }
         ]
       },
       {
@@ -479,9 +479,9 @@ export const FUTSAL_JORNADAS: FutsalJornada[] = [
         venueId: 'mindelo',
         venueName: 'Pavilhão de Mindelo',
         matches: [
-          { time: '09:45', category: 'Sub-9', homeTeam: 'Junqueira', awayTeam: 'Vilar do Pinheiro', isCompleted: false, isAjavp: true, notes: 'Jogo em atraso 5ª Jornada' },
-          { time: '10:45', category: 'Sub-13', homeTeam: 'Árvore', awayTeam: 'Fornelo', isCompleted: false, isAjavp: false, notes: 'Jogo em atraso 5ª Jornada' },
-          { time: '11:45', category: 'Sub-9', homeTeam: 'Árvore', awayTeam: 'Modivas', isCompleted: false, isAjavp: false, notes: 'Jogo em atraso 5ª Jornada' }
+          { time: '09:00', category: 'Sub-9', homeTeam: 'Junqueira', awayTeam: 'Vilar do Pinheiro', isCompleted: false, isAjavp: true, notes: 'Jogo em atraso 5ª Jornada' },
+          { time: '10:00', category: 'Sub-13', homeTeam: 'Árvore', awayTeam: 'Fornelo', isCompleted: false, isAjavp: false, notes: 'Jogo em atraso 5ª Jornada' },
+          { time: '11:00', category: 'Sub-9', homeTeam: 'Árvore', awayTeam: 'Modivas', isCompleted: false, isAjavp: false, notes: 'Jogo em atraso 5ª Jornada' }
         ]
       }
     ]
