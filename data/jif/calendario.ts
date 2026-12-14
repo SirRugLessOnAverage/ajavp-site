@@ -128,9 +128,9 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '19',
     month: 'DEZ',
     sport: 'futsal',
-    title: 'Futsal • Torneio de Natal Sub-11 (08h45 Fornelo x Árvore, 09h45 Seleção x Bagunte) & Sub-9 (Arcos vs AJAVP às 10h00 em Mindelo)',
-    location: 'Pavilhão Municipal de Desportos (Natal Sub-11), Mindelo e Fajozes (Sub-9)',
-    time: '08h45-12h30 (Torneio Natal Sub-11) | 10h00 (Sub-9 AJAVP em Mindelo)'
+    title: 'Futsal • Sub-9 (Arcos vs AJAVP às 10h00 em Mindelo) & Torneio de Natal Sub-11 (sem equipa AJAVP — Top 3: Fornelo, Árvore, Bagunte + Seleção)',
+    location: 'Pavilhão de Mindelo (Sub-9 AJAVP) | Pavilhão Municipal de Desportos (Natal Sub-11)',
+    time: '10h00 (Sub-9 AJAVP em Mindelo)'
   },
   {
     id: 38,
@@ -158,9 +158,19 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '02',
     month: 'JAN',
     sport: 'badminton futsal',
-    title: 'Futsal • Jogos em Atraso 5ª Jorn. em Mindelo (Sub-9 Junqueira x AJAVP 09h45, Sub-13 Árvore x Fornelo 10h45, Sub-9 Árvore x Modivas 11h45) & Badminton (Macieira)',
+    title: 'Futsal • Jogos em Atraso 5ª Jorn. em Mindelo (Sub-9 Junqueira x AJAVP 09h00, Sub-13 Árvore x Fornelo 10h00, Sub-9 Árvore x Modivas 11h00) & Badminton (Macieira)',
     location: 'Pavilhão de Mindelo (Futsal) & Pavilhão de Macieira (Badminton)',
-    time: '09h45 (Sub-9 AJAVP) | 10h45 (Sub-13) | 11h45 (Sub-9) • Badminton 09h00-17h30'
+    time: '09h00 (Sub-9 AJAVP) | 10h00 (Sub-13) | 11h00 (Sub-9) • Badminton 09h00-17h30'
+  },
+  {
+    id: 39,
+    date: '2027-01-04',
+    day: '04',
+    month: 'JAN',
+    sport: 'all',
+    title: 'ADCCVC • Reunião Geral dos XL JIF',
+    location: 'Sede da Associação (Vila do Conde)',
+    time: 'Horário de reunião'
   },
   {
     id: 14,
@@ -171,6 +181,16 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     title: 'Atletismo • 2ª Prova: Milha Urbana / Estrada',
     location: 'Freguesia de Arcos, Vila do Conde',
     time: '10h00 às 12h30'
+  },
+  {
+    id: 40,
+    date: '2027-01-09',
+    day: '09',
+    month: 'JAN',
+    sport: 'futsal',
+    title: 'Futsal Veteranos • 1ª Jornada (Prevista): Árvore x Macieira (18h00) e Tougues x Malta (19h00)',
+    location: 'Pavilhão a confirmar pela ADCCVC',
+    time: '18h00 (Árvore x Macieira) | 19h00 (Tougues x Malta)'
   },
   {
     id: 15,

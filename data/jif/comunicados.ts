@@ -29,6 +29,43 @@ export const JIF_VICTORY_SPOTLIGHT = {
 
 export const JIF_CIRCULARS: JifCircular[] = [
   {
+    id: 14,
+    numberFormatted: '14',
+    date: '2026-12-13',
+    formattedDate: '13 de Dezembro de 2026',
+    badge: 'Comunicado 14 • Natal, Veteranos & Resultados',
+    badgeColor: 'emerald',
+    title: 'Comunicado 14: Resultados da Jornada, Seleção Torneio de Natal Sub-11, Veteranos (09/Jan) e Reuniões',
+    summaryQuote:
+      '"No próximo sábado será realizado no Pavilhão de Desportos o Torneio de Natal, este ano em moldes diferentes dos anos anteriores. Este torneio destina-se ao escalão de sub 11... Os atletas da seleção devem comparecer no pavilhão pelas 9 horas."',
+    highlights: [
+      {
+        title: 'Resultados Oficiais (Sub-7 & Futsal)',
+        badge: 'Sub-9 8-1 • Sub-7 5-2',
+        description:
+          'Destaques AJAVP: Sub-9 V. Pinheiro 8-1 Árvore e Sub-7 V. Pinheiro 5-2 Canidelo (Sub-11 3-7 Bagunte; Sub-13 0-6 Tougues). Outros placares Sub-11: Fornelo 3-6 Gião, Fajozes 2-3 Árvore, Touguinha 0-5 Junqueira. Sub-16: Gião 4-0 Arcos e Árvore 0-4 Junqueira.'
+      },
+      {
+        title: 'Torneio de Natal Sub-11 (19/Dez) • Seleção & Horários',
+        badge: 'Pav. Desportos • Concentração 09h00',
+        description:
+          'Calendário: 08h45 Fornelo x Árvore, 09h45 Seleção x Bagunte, 10h45 3.º/4.º Lugar e 11h45 Final. A AJAVP não participa como equipa (fora do Top 3), integrando apenas 2 atletas na Seleção Sub-11 orientada por Filipe Campos (Fajozes).'
+      },
+      {
+        title: 'Torneio de Veteranos Futsal • Início Previsto a 09/Jan',
+        badge: 'Inscrições até fim de Dezembro',
+        description:
+          'Início previsto para 09 de Janeiro de 2027 (a aguardar disponibilidade definitiva de pavilhão). 1.ª Jornada: 18h00 Árvore x Macieira e 19h00 Tougues x Malta.'
+      },
+      {
+        title: 'Alteração Sub-11 (16/Dez) & Reuniões (21/Dez e 04/Jan)',
+        badge: '16/Dez 19h10 (Canidelo)',
+        description:
+          'Confirmado Gião x V. Pinheiro (Sub-11) a 16/Dez às 19h10 em Canidelo. Reunião na Sede a 21/Dez (avaliação 6.ª/7.ª Jorn. Sub-9, Natal, inscrições Badminton e Veteranos) e nova reunião marcada para 04 de Janeiro de 2027.'
+      }
+    ]
+  },
+  {
     id: 13,
     numberFormatted: '13',
     date: '2026-12-08',

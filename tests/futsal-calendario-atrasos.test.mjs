@@ -29,8 +29,8 @@ test('Atualização do Calendário de Futsal & Jogos em Atraso', async (t) => {
     );
     assert.ok(jogosContent.includes("date: '2027-01-02'"), 'Deve existir jornada de jogos em atraso a 2027-01-02');
     assert.ok(
-      jogosContent.includes("{ time: '09:45', category: 'Sub-9', homeTeam: 'Junqueira', awayTeam: 'Vilar do Pinheiro'"),
-      'Sub-9 Junqueira x Vilar do Pinheiro às 09:45 em 02/01/2027'
+      jogosContent.includes("{ time: '09:00', category: 'Sub-9', homeTeam: 'Junqueira', awayTeam: 'Vilar do Pinheiro'"),
+      'Sub-9 Junqueira x Vilar do Pinheiro às 09:00 em 02/01/2027'
     );
   });
 
@@ -50,6 +50,14 @@ test('Atualização do Calendário de Futsal & Jogos em Atraso', async (t) => {
   await t.test('Comunicado 13 e Taça Concelhia (1/4 Final completos) atualizados', () => {
     const comContent = fs.readFileSync(path.resolve('data/jif/comunicados.ts'), 'utf-8');
     const tacaContent = fs.readFileSync(path.resolve('data/jif/taca.ts'), 'utf-8');
+    assert.ok(comContent.includes("numberFormatted: '14'"), 'Comunicados deve conter o Comunicado 14');
+    assert.ok(
+      jogosContent.includes("homeTeam: 'Fornelo', awayTeam: 'Gião', score: '3-6', isCompleted: true"),
+      '6ª Jornada Sub-11 deve ter Fornelo 3-6 Gião conforme Comunicado 14'
+    );
+    const jsonContent = fs.readFileSync(path.resolve('public/assets/data/jif-futsal.json'), 'utf-8');
+    assert.ok(jsonContent.includes('"nome": "Cid Ferreira"') && jsonContent.includes('"golos": 13'), 'Marcadores Sub-9 atualizados');
+    assert.ok(jsonContent.includes('"nome": "Lourenço Duarte"') && jsonContent.includes('"golos": 12'), 'Marcadores Sub-11 atualizados');
     assert.ok(comContent.includes("numberFormatted: '13'"), 'Comunicados deve conter o Comunicado 13');
     assert.ok(tacaContent.includes("id: 'taca-s9-qf-1'"), 'Taça Sub-9 1/4 Final completo');
     assert.ok(tacaContent.includes('Bagunte e Árvore já apuradas diretamente para as 1/2 Finais'), 'Taça Sub-16 deve assinalar apurados');
