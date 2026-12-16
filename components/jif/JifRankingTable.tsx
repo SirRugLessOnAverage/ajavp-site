@@ -57,11 +57,20 @@ export default function JifRankingTable({ rankings = JIF_CLASSIFICACAO }: JifRan
         </div>
 
         {/* View Switcher Pills */}
-        <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-white/10 p-1 rounded-xl text-xs font-bold overflow-x-auto scrollbar-none">
+        <div
+          role="tablist"
+          aria-label="Modo de visualização da classificação geral"
+          className="flex items-center gap-1.5 bg-slate-100 dark:bg-white/10 p-1 rounded-xl text-xs font-bold overflow-x-auto scrollbar-none snap-x snap-proximity touch-pan-y"
+        >
           <button
             type="button"
-            onClick={() => setViewMode('total')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+            role="tab"
+            aria-selected={viewMode === 'total'}
+            onClick={(e) => {
+              setViewMode('total');
+              e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }}
+            className={`snap-start shrink-0 min-h-9 flex items-center gap-1.5 px-3 py-2 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
               viewMode === 'total'
                 ? 'bg-brand-navy dark:bg-white text-white dark:text-slate-900 shadow-xs'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -73,8 +82,13 @@ export default function JifRankingTable({ rankings = JIF_CLASSIFICACAO }: JifRan
 
           <button
             type="button"
-            onClick={() => setViewMode('breakdown')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+            role="tab"
+            aria-selected={viewMode === 'breakdown'}
+            onClick={(e) => {
+              setViewMode('breakdown');
+              e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }}
+            className={`snap-start shrink-0 min-h-9 flex items-center gap-1.5 px-3 py-2 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
               viewMode === 'breakdown'
                 ? 'bg-brand-navy dark:bg-white text-white dark:text-slate-900 shadow-xs'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -86,8 +100,13 @@ export default function JifRankingTable({ rankings = JIF_CLASSIFICACAO }: JifRan
 
           <button
             type="button"
-            onClick={() => setViewMode('medals')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+            role="tab"
+            aria-selected={viewMode === 'medals'}
+            onClick={(e) => {
+              setViewMode('medals');
+              e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }}
+            className={`snap-start shrink-0 min-h-9 flex items-center gap-1.5 px-3 py-2 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
               viewMode === 'medals'
                 ? 'bg-brand-navy dark:bg-white text-white dark:text-slate-900 shadow-xs'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'

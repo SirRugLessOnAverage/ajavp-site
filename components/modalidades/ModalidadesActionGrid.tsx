@@ -309,7 +309,7 @@ export function ModalidadesActionGrid({
             <img
               src={lightboxItem.src}
               alt={lightboxItem.alt}
-              className="max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain border border-white/15"
+              className="max-h-[78dvh] w-auto rounded-2xl shadow-2xl object-contain border border-white/15"
             />
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 w-full px-2">
               <p className="text-xs sm:text-sm text-slate-200 font-medium">

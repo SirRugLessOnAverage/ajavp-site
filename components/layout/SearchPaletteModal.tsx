@@ -284,7 +284,7 @@ export function SearchPaletteModal({ isOpen, onClose }: SearchPaletteModalProps)
         {/* Lista de Resultados */}
         <div
           ref={listRef}
-          className="max-h-[60vh] overflow-y-auto overscroll-contain p-2 sm:p-3 space-y-3"
+          className="max-h-[60dvh] overflow-y-auto overscroll-contain p-2 sm:p-3 space-y-3"
         >
           {flatResults.length === 0 ? (
             <div className="py-12 px-4 text-center space-y-3">

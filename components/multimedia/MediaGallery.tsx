@@ -509,7 +509,7 @@ export function MediaGallery({ photos, videos }: MediaGalleryProps) {
               <img
                 src={currentLightboxPhoto.src}
                 alt={currentLightboxPhoto.title}
-                className="max-h-[75vh] w-auto object-contain mx-auto select-none"
+                className="max-h-[75dvh] w-auto object-contain mx-auto select-none"
               />
 
               <button

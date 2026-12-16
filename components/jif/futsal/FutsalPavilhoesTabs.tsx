@@ -76,10 +76,20 @@ export function FutsalPavilhoesTabs({
       </div>
 
       {/* Abas de Pavilhões (Tabs) */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <div
+        role="tablist"
+        aria-label="Filtrar jogos por pavilhão"
+        className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none snap-x snap-proximity touch-pan-y"
+      >
         <button
-          onClick={() => setPavilhaoAtivo("todos")}
-          className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+          type="button"
+          role="tab"
+          aria-selected={pavilhaoAtivo === "todos"}
+          onClick={(e) => {
+            setPavilhaoAtivo("todos");
+            e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          }}
+          className={`snap-start shrink-0 min-h-9 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer active:scale-[0.97] ${
             pavilhaoAtivo === "todos"
               ? "bg-brand-navy dark:bg-amber-400 text-white dark:text-slate-950 shadow-md"
               : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20"
@@ -90,12 +100,19 @@ export function FutsalPavilhoesTabs({
 
         {pavilhoes.map((p) => {
           const temJogoAjavp = p.jogos.some((j) => j.isAjavp);
+          const isSelected = pavilhaoAtivo === p.nome;
           return (
             <button
               key={p.nome}
-              onClick={() => setPavilhaoAtivo(p.nome)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
-                pavilhaoAtivo === p.nome
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={(e) => {
+                setPavilhaoAtivo(p.nome);
+                e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+              }}
+              className={`snap-start shrink-0 min-h-9 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer active:scale-[0.97] ${
+                isSelected
                   ? "bg-brand-navy dark:bg-amber-400 text-white dark:text-slate-950 shadow-md"
                   : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20"
               }`}
