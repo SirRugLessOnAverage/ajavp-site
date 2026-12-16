@@ -99,7 +99,7 @@ export default async function NoticiaDetalhePage({ params }: NoticiaPageProps) {
       : null;
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-white transition-colors py-10 sm:py-14">
+    <div className="bg-slate-50 dark:bg-slate-950 min-h-dvh text-slate-900 dark:text-white transition-colors py-10 sm:py-14">
       <NewsArticleJsonLd
         title={noticia.titulo}
         description={noticia.resumo}

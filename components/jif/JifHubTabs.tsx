@@ -70,8 +70,9 @@ export default function JifHubTabs({
     };
   }, []);
 
-  const changeTab = (tab: JifTabType) => {
+  const changeTab = (tab: JifTabType, el?: HTMLElement | null) => {
     setActiveTab(tab);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     if (typeof window !== 'undefined') {
       window.history.replaceState(null, '', `#${tab}`);
     }
@@ -93,12 +94,18 @@ export default function JifHubTabs({
       <div id="calendario" className="absolute -top-28 left-0 pointer-events-none" />
       <div id="comunicados" className="absolute -top-28 left-0 pointer-events-none" />
       {/* Tab Navigation Buttons */}
-      <div className="flex items-center justify-start md:justify-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-        <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-xs">
+      <div className="flex items-center justify-start md:justify-center gap-2 overflow-x-auto pb-2 scrollbar-none snap-x snap-proximity touch-pan-y">
+        <div
+          role="tablist"
+          aria-label="Secções dos XL Jogos Inter-Freguesias"
+          className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-xs shrink-0"
+        >
           <button
             type="button"
-            onClick={() => changeTab('geral')}
-            className={`motion-pill motion-press flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+            role="tab"
+            aria-selected={activeTab === 'geral'}
+            onClick={(e) => changeTab('geral', e.currentTarget)}
+            className={`motion-pill motion-press snap-start shrink-0 min-h-10 flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'geral'
                 ? 'bg-amber-500 text-slate-950 font-black shadow-xs'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
@@ -110,8 +117,10 @@ export default function JifHubTabs({
 
           <button
             type="button"
-            onClick={() => changeTab('calendario')}
-            className={`motion-pill motion-press flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+            role="tab"
+            aria-selected={activeTab === 'calendario'}
+            onClick={(e) => changeTab('calendario', e.currentTarget)}
+            className={`motion-pill motion-press snap-start shrink-0 min-h-10 flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'calendario'
                 ? 'bg-amber-500 text-slate-950 font-black shadow-xs'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
@@ -123,8 +132,10 @@ export default function JifHubTabs({
 
           <button
             type="button"
-            onClick={() => changeTab('pavilhoes')}
-            className={`motion-pill motion-press flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+            role="tab"
+            aria-selected={activeTab === 'pavilhoes'}
+            onClick={(e) => changeTab('pavilhoes', e.currentTarget)}
+            className={`motion-pill motion-press snap-start shrink-0 min-h-10 flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'pavilhoes'
                 ? 'bg-amber-500 text-slate-950 font-black shadow-xs'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
@@ -136,8 +147,10 @@ export default function JifHubTabs({
 
           <button
             type="button"
-            onClick={() => changeTab('comunicados')}
-            className={`motion-pill motion-press flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+            role="tab"
+            aria-selected={activeTab === 'comunicados'}
+            onClick={(e) => changeTab('comunicados', e.currentTarget)}
+            className={`motion-pill motion-press snap-start shrink-0 min-h-10 flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'comunicados'
                 ? 'bg-amber-500 text-slate-950 font-black shadow-xs'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'

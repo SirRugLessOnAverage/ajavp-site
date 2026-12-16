@@ -51,20 +51,33 @@ export function FutsalMarcadores({
         </div>
 
         {/* Abas de Escalões de Marcadores */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          {marcadores.map((m) => (
-            <button
-              key={m.escalao}
-              onClick={() => setEscalaoMarcador(m.escalao)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                escalaoMarcador === m.escalao
-                  ? "bg-brand-navy dark:bg-amber-400 text-white dark:text-slate-950 shadow-md"
-                  : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20"
-              }`}
-            >
-              {m.escalao}
-            </button>
-          ))}
+        <div
+          role="tablist"
+          aria-label="Selecionar escalão de melhores marcadores"
+          className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none snap-x snap-proximity touch-pan-y"
+        >
+          {marcadores.map((m) => {
+            const isSelected = escalaoMarcador === m.escalao;
+            return (
+              <button
+                key={m.escalao}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={(e) => {
+                  setEscalaoMarcador(m.escalao);
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                }}
+                className={`snap-start shrink-0 min-h-9 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer active:scale-[0.97] ${
+                  isSelected
+                    ? "bg-brand-navy dark:bg-amber-400 text-white dark:text-slate-950 shadow-md"
+                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20"
+                }`}
+              >
+                {m.escalao}
+              </button>
+            );
+          })}
         </div>
 
         {/* Tabela de Artilheiros */}

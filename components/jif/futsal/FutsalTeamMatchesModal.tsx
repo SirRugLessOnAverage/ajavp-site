@@ -129,10 +129,20 @@ export function FutsalTeamMatchesModal({
               <Layers className="w-3.5 h-3.5 text-brand-green dark:text-emerald-400" />
               <span>Filtrar por Escalão:</span>
             </div>
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+            <div
+              role="tablist"
+              aria-label="Filtrar jogos da equipa por escalão"
+              className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none snap-x snap-proximity touch-pan-y"
+            >
               <button
-                onClick={() => setEscalaoAtivo("todos")}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap active:scale-[0.97] ${
+                type="button"
+                role="tab"
+                aria-selected={escalaoAtivo === "todos"}
+                onClick={(e) => {
+                  setEscalaoAtivo("todos");
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                }}
+                className={`snap-start shrink-0 min-h-9 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap active:scale-[0.97] ${
                   escalaoAtivo === "todos"
                     ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs"
                     : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-slate-700"
@@ -144,8 +154,14 @@ export function FutsalTeamMatchesModal({
               {stats.escaloesDisponiveis.map((esc) => (
                 <button
                   key={esc}
-                  onClick={() => setEscalaoAtivo(esc)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap active:scale-[0.97] ${
+                  type="button"
+                  role="tab"
+                  aria-selected={escalaoAtivo === esc}
+                  onClick={(e) => {
+                    setEscalaoAtivo(esc);
+                    e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                  }}
+                  className={`snap-start shrink-0 min-h-9 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap active:scale-[0.97] ${
                     escalaoAtivo === esc
                       ? "bg-brand-navy dark:bg-amber-400 text-white dark:text-slate-950 shadow-xs"
                       : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-slate-700"

@@ -51,7 +51,7 @@ export default async function JifPage() {
   const ajavpPontos = ajavpIndex !== -1 ? rankings[ajavpIndex].pontos : null;
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-800 dark:text-slate-100">
+    <div className="bg-slate-50 dark:bg-slate-950 min-h-dvh text-slate-800 dark:text-slate-100">
       {/* Hero Section */}
       <section className="relative bg-slate-950 text-white pt-12 pb-16 lg:pt-14 lg:pb-20 overflow-hidden hero-pattern border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

@@ -682,7 +682,7 @@ export function Header() {
               role="dialog"
               aria-modal="true"
               aria-label="Menu Principal de Navegação"
-              className="xl:hidden relative z-50 bg-white/95 dark:bg-slate-900/95 backdrop-drawer border-b border-slate-200 dark:border-white/10 px-6 py-6 shadow-2xl space-y-3 max-h-[85vh] overflow-y-auto animate-drawer-down"
+              className="xl:hidden relative z-50 bg-white/95 dark:bg-slate-900/95 backdrop-drawer border-b border-slate-200 dark:border-white/10 px-6 py-6 shadow-2xl space-y-3 max-h-[85dvh] overflow-y-auto overscroll-contain animate-drawer-down"
             >
             <div className="space-y-1.5 text-sm font-medium">
               {/* CTAs de Sócios no Mobile */}

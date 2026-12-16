@@ -39,7 +39,7 @@ export default async function JifFutsalPage() {
   const futsalData = await obterDadosFutsal();
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-800 dark:text-slate-100 transition-colors">
+    <div className="bg-slate-50 dark:bg-slate-950 min-h-dvh text-slate-800 dark:text-slate-100 transition-colors">
       {/* Hero Oficial com Breadcrumbs e KPIs */}
       <FutsalHero destaqueSemana={futsalData.destaqueSemana} />
 

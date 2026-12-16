@@ -47,7 +47,7 @@ export default async function NoticiasArquivoPage() {
   const noticias = await obterNoticiasPublicadas(50);
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-white transition-colors py-12">
+    <div className="bg-slate-50 dark:bg-slate-950 min-h-dvh text-slate-900 dark:text-white transition-colors py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="space-y-4">
           <Breadcrumbs items={[{ label: "Notícias & Atualidade" }]} />

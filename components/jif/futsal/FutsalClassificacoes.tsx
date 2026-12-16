@@ -110,17 +110,28 @@ export function FutsalClassificacoes({
       </div>
 
       {/* Abas dos Escalões (Tabs com Badges Dinâmicos) */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <div
+        role="tablist"
+        aria-label="Selecionar escalão para classificação de Futsal"
+        className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none snap-x snap-proximity touch-pan-y"
+      >
         {ESCALOES.map((esc) => {
           const badgeDinamico = obterBadgeAjavpDinamico(
             classificacoes[esc.key]?.tabela || []
           );
+          const isSelected = escalaoAtivo === esc.key;
           return (
             <button
               key={esc.key}
-              onClick={() => setEscalaoAtivo(esc.key)}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer active:scale-[0.97] ${
-                escalaoAtivo === esc.key
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={(e) => {
+                setEscalaoAtivo(esc.key);
+                e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+              }}
+              className={`snap-start shrink-0 min-h-9 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer active:scale-[0.97] ${
+                isSelected
                   ? "bg-brand-navy dark:bg-amber-400 text-white dark:text-slate-950 shadow-md scale-102"
                   : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20"
               }`}

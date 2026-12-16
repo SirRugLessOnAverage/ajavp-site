@@ -53,7 +53,7 @@ export default async function JifClassificacaoPage() {
     : 0;
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-800 dark:text-slate-100">
+    <div className="bg-slate-50 dark:bg-slate-950 min-h-dvh text-slate-800 dark:text-slate-100">
       {/* Hero Header */}
       <section className="relative bg-slate-950 text-white pt-12 pb-14 lg:pt-14 lg:pb-16 overflow-hidden hero-pattern border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

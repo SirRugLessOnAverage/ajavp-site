@@ -179,7 +179,9 @@ export function FutsalJornadasView({
 
               <div
                 ref={carrosselRef}
-                className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 scroll-smooth overscroll-x-contain touch-pan-x no-scrollbar"
+                role="tablist"
+                aria-label="Selecionar jornada de Futsal"
+                className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 scroll-smooth overscroll-x-contain touch-pan-y snap-x snap-proximity no-scrollbar"
               >
                 <div className="inline-flex p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-white/10 shrink-0">
                   {jornadas.map((j) => {
@@ -189,12 +191,15 @@ export function FutsalJornadasView({
                     return (
                       <button
                         key={j.numero}
+                        type="button"
+                        role="tab"
+                        aria-selected={isAtiva}
                         ref={(el) => {
                           if (el) jornadaRefs.current.set(j.numero, el);
                           else jornadaRefs.current.delete(j.numero);
                         }}
                         onClick={() => setJornadaSelecionada(j.numero)}
-                        className={`px-3 sm:px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer whitespace-nowrap active:scale-[0.97] flex items-center gap-1.5 shrink-0 ${
+                        className={`snap-start min-h-9 px-3 sm:px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer whitespace-nowrap active:scale-[0.97] flex items-center gap-1.5 shrink-0 ${
                           isAtiva
                             ? "bg-brand-navy dark:bg-amber-400 text-white dark:text-slate-950 shadow-md font-black"
                             : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50"
