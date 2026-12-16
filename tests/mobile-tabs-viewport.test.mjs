@@ -52,6 +52,7 @@ test('Mobile-Native Viewport, CSS e Tabs Acessíveis', async (t) => {
       'components/jif/futsal/FutsalPavilhoesTabs.tsx',
       'components/jif/JifRankingTable.tsx',
       'components/jif/futsal/FutsalTeamMatchesModal.tsx',
+      'components/home/AgendaMatchCenter.tsx',
     ];
 
     for (const comp of tabComponents) {
@@ -66,5 +67,9 @@ test('Mobile-Native Viewport, CSS e Tabs Acessíveis', async (t) => {
     const jornadas = fs.readFileSync(path.resolve('components/jif/futsal/FutsalJornadasView.tsx'), 'utf-8');
     assert.ok(jornadas.includes('touch-pan-y'), 'FutsalJornadasView deve usar touch-pan-y em vez de touch-pan-x');
     assert.ok(!jornadas.includes('touch-pan-x'), 'FutsalJornadasView não deve bloquear scroll vertical com touch-pan-x');
+
+    const agenda = fs.readFileSync(path.resolve('components/home/AgendaMatchCenter.tsx'), 'utf-8');
+    assert.ok(agenda.includes('overscroll-x-contain'), 'Carrossel de jogos da homepage deve conter overscroll-x-contain');
+    assert.ok(agenda.includes('w-[84vw] max-w-[330px]'), 'Cartões do carrossel mobile devem adaptar-se à largura do ecrã');
   });
 });

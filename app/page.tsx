@@ -237,8 +237,8 @@ export default async function HomePage() {
 
                 {/* Card Próxima Jornada AJAVP (Dinâmico via obterDadosFutsal) */}
                 <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-teal-50/60 dark:from-emerald-950/40 dark:to-slate-900/60 border border-emerald-200 dark:border-emerald-500/30 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
                       <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                       <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                         {proximaJornada

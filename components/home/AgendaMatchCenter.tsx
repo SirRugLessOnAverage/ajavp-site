@@ -437,7 +437,11 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
 
             {spotlightEvents.length > 1 && (
               <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <div
+                  role="tablist"
+                  aria-label="Selecionar jogo em destaque do dia"
+                  className="flex items-center gap-2 overflow-x-auto no-scrollbar touch-pan-y snap-x snap-proximity pb-0.5"
+                >
                   <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 shrink-0 mr-1">
                     {spotlightEvents.length} neste dia:
                   </span>
@@ -447,9 +451,14 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
                       <button
                         key={evItem.id}
                         type="button"
-                        onClick={() => setActiveSlideIndex(idx)}
+                        role="tab"
+                        aria-selected={isSelected}
+                        onClick={(e) => {
+                          setActiveSlideIndex(idx);
+                          e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                        }}
                         aria-current={isSelected ? "true" : undefined}
-                        className={`motion-press px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer shrink-0 border active:scale-[0.97] ${
+                        className={`motion-press snap-start min-h-9 px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer shrink-0 border active:scale-[0.97] ${
                           isSelected
                             ? "bg-amber-400 text-slate-950 border-amber-300 shadow-sm font-black"
                             : "bg-white/10 hover:bg-white/20 text-slate-200 border-white/15"
@@ -605,15 +614,24 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
 
         {/* 2. BARRA DE FILTROS POR MODALIDADE E ESCALÃO FAVORITO */}
         <div className="space-y-3">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar touch-pan-y scroll-smooth">
+          <div
+            role="tablist"
+            aria-label="Filtrar agenda por modalidade"
+            className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar touch-pan-y snap-x snap-proximity scroll-smooth"
+          >
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.key;
               return (
                 <button
                   key={tab.key}
                   type="button"
-                  onClick={() => setActiveFilter(tab.key)}
-                  className={`motion-press px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-[transform,background-color,border-color,color] duration-160 ease-out active:scale-[0.97] cursor-pointer shrink-0 border ${
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={(e) => {
+                    setActiveFilter(tab.key);
+                    e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                  }}
+                  className={`motion-press snap-start min-h-9 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-[transform,background-color,border-color,color] duration-160 ease-out active:scale-[0.97] cursor-pointer shrink-0 border ${
                     isActive
                       ? "bg-brand-navy dark:bg-emerald-500 text-white dark:text-slate-950 border-brand-navy dark:border-emerald-400 shadow-sm"
                       : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 border-slate-200 dark:border-white/10"
@@ -626,7 +644,11 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
           </div>
 
           {/* Sub-barra: O Meu Escalão (Pais & Atletas com Memória Local) */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar touch-pan-y scroll-smooth pt-0.5">
+          <div
+            role="tablist"
+            aria-label="Filtrar por escalão"
+            className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar touch-pan-y snap-x snap-proximity scroll-smooth pt-0.5"
+          >
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1 shrink-0 mr-1">
               <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
               <span>O Meu Escalão:</span>
@@ -637,8 +659,13 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
                 <button
                   key={esc.key}
                   type="button"
-                  onClick={() => handleSelectEscalao(esc.key)}
-                  className={`motion-press px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all duration-150 active:scale-[0.97] cursor-pointer shrink-0 border ${
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={(e) => {
+                    handleSelectEscalao(esc.key);
+                    e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                  }}
+                  className={`motion-press snap-start min-h-9 px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all duration-150 active:scale-[0.97] cursor-pointer shrink-0 border ${
                     isSelected
                       ? "bg-brand-green dark:bg-emerald-400 text-white dark:text-slate-950 border-brand-green dark:border-emerald-300 shadow-xs"
                       : "bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 border-slate-200/80 dark:border-white/10"
@@ -663,7 +690,7 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
             </p>
           </div>
         ) : (
-          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory touch-pan-y no-scrollbar">
+          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible overscroll-x-contain pb-4 md:pb-0 snap-x snap-mandatory touch-pan-y no-scrollbar">
             {filteredItems.map((ev) => {
               const dt = new Date(`${ev.dateStr}T12:00:00`);
               const dateFormatted = dt.toLocaleDateString("pt-PT", {
@@ -676,7 +703,7 @@ export function AgendaMatchCenter({ eventos }: AgendaMatchCenterProps) {
               return (
                 <article
                   key={ev.id}
-                  className={`motion-card min-w-[285px] sm:min-w-[310px] md:min-w-0 shrink-0 md:shrink snap-start bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border transition-[transform,box-shadow,border-color] duration-160 shadow-xs hover:shadow-xl flex flex-col justify-between ${
+                  className={`motion-card w-[84vw] max-w-[330px] sm:w-[310px] md:w-auto md:max-w-none md:min-w-0 shrink-0 md:shrink snap-start bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border transition-[transform,box-shadow,border-color] duration-160 shadow-xs hover:shadow-xl flex flex-col justify-between ${
                     ev.isAjavpMatch
                       ? "border-emerald-300/90 dark:border-emerald-500/40 ring-1 ring-emerald-500/15"
                       : "border-slate-200/80 dark:border-white/10 hover:border-amber-300 dark:hover:border-amber-500/30"
