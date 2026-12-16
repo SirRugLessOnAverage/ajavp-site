@@ -21,6 +21,7 @@ import { NoticiasSection } from "@/components/home/NoticiasSection";
 import { AgendaMatchCenter } from "@/components/home/AgendaMatchCenter";
 import { VdpCommunityHub } from "@/components/home/VdpCommunityHub";
 import { BannerSociosOficial } from "@/components/home/BannerSociosOficial";
+import { JogoPromoCard } from "@/components/jogo/JogoPromoCard";
 import { obterDadosFutsal } from "@/lib/jif/data-service";
 import { obterNoticiasPublicadas } from "@/lib/noticias";
 import { formatarNomeEquipa, formatarRotuloJornadaFutsal } from "@/lib/jif/team-matches";
@@ -480,6 +481,11 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Destaque Jogo Oficial AJAVP */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <JogoPromoCard />
       </section>
 
       {/* Banner Oficial de Sócios (Estilo Portal de Sócio) */}

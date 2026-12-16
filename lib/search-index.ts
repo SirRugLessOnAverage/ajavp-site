@@ -107,6 +107,14 @@ const CORE_PAGES: SearchItem[] = [
     keywords: "multimedia fotos galeria videos instagram teaser",
   },
   {
+    id: "page-jogo",
+    title: "Circuito Mancha Verde • Jogo AJAVP",
+    subtitle: "Arcade oficial da AJAVP e ranking Trono Mancha Verde",
+    category: "pagina",
+    href: "/jogo",
+    keywords: "jogo arcade circuito mancha verde trono ranking minijogo",
+  },
+  {
     id: "page-contactos",
     title: "Contactos & Localização",
     subtitle: "Fala connosco, marca treino experimental ou tira dúvidas",

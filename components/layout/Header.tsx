@@ -26,6 +26,7 @@ import {
   Smartphone,
   Bell,
   Search,
+  Gamepad2,
 } from "lucide-react";
 
 export function Header() {
@@ -39,7 +40,7 @@ export function Header() {
   const somosVdpDropdownRef = useRef<HTMLDivElement>(null);
 
   const isSomosVdpActive =
-    ["/associacao", "/socios", "/patrocinadores", "/multimedia"].some((p) =>
+    ["/associacao", "/socios", "/patrocinadores", "/multimedia", "/jogo"].some((p) =>
       pathname?.startsWith(p)
     );
 
@@ -511,6 +512,27 @@ export function Header() {
                     </div>
                   </Link>
 
+                  <Link
+                    href="/jogo"
+                    role="menuitem"
+                    onClick={() => setIsSomosVdpDropdownOpen(false)}
+                    className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 transition-colors group/item"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                        <Gamepad2 className="w-3.5 h-3.5" />
+                      </div>
+                      <div>
+                        <strong className="text-xs font-bold text-slate-800 dark:text-slate-100 block group-hover/item:text-emerald-600">
+                          Circuito Mancha Verde
+                        </strong>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
+                          Jogo arcade oficial AJAVP
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+
                   <div className="h-px bg-slate-100 dark:bg-white/10 my-1" />
 
                   <a
@@ -840,6 +862,14 @@ export function Header() {
                   >
                     <Play className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                     <span>Multimédia &amp; Galeria</span>
+                  </Link>
+                  <Link
+                    href="/jogo"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-2 py-1.5 px-2 rounded-lg text-slate-700 dark:text-slate-300 hover:text-emerald-600 font-semibold"
+                  >
+                    <Gamepad2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                    <span>Circuito Mancha Verde (Jogo)</span>
                   </Link>
                 </div>
               </div>

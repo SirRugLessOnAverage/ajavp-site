@@ -10,7 +10,7 @@ const cspHeader = `
   font-src 'self' data:;
   connect-src 'self' https://mudgnaajtolytggksvvq.supabase.co wss://mudgnaajtolytggksvvq.supabase.co https://*.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://va.vercel-scripts.com https://vitals.vercel-insights.com;
   worker-src 'self' blob:;
-  frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.youtube.com https://maps.google.com https://www.google.com https://www.googletagmanager.com;
+  frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.youtube.com https://maps.google.com https://www.google.com https://www.googletagmanager.com https://arcade.ajavp.pt;
   frame-ancestors 'none';
   object-src 'none';
   base-uri 'self';

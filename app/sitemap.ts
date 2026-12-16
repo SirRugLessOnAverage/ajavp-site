@@ -17,6 +17,7 @@ export const SITEMAP_PATHS = [
   "/associacao",
   "/patrocinadores",
   "/multimedia",
+  "/jogo",
   "/contactos",
   "/acessibilidade",
   "/privacidade",

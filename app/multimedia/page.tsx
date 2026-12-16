@@ -4,6 +4,7 @@ import Link from "next/link";
 import { supabasePublic } from "@/lib/supabase/public";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { MediaGallery } from "@/components/multimedia/MediaGallery";
+import { JogoPromoCard } from "@/components/jogo/JogoPromoCard";
 import {
   GALLERY_PHOTOS,
   VIDEOS_LIST,
@@ -198,6 +199,13 @@ export default async function MultimediaPage() {
         <section className="py-16 lg:py-20 bg-white dark:bg-slate-900 transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <MediaGallery photos={photos} videos={videos} />
+          </div>
+        </section>
+
+        {/* DESTAQUE JOGO OFICIAL AJAVP */}
+        <section className="py-10 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-white/10 transition-colors">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <JogoPromoCard />
           </div>
         </section>
 
