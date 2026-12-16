@@ -353,6 +353,11 @@ export default async function HomePage() {
       {/* Centro de Jogos & Agenda Desportiva AJAVP (Match Center Nobre) */}
       <AgendaMatchCenter eventos={eventos} />
 
+      {/* Teaser / Acesso ao Jogo Oficial AJAVP */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+        <JogoPromoCard />
+      </section>
+
       {/* Hub Comunitário de Vilar do Pinheiro (Meteo, Ringue, Treinos & Contactos Locais) */}
       <VdpCommunityHub />
 
@@ -481,11 +486,6 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Destaque Jogo Oficial AJAVP */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <JogoPromoCard />
       </section>
 
       {/* Banner Oficial de Sócios (Estilo Portal de Sócio) */}
