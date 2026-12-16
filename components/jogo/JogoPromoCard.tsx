@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Gamepad2, ArrowRight, Clock, Sparkles } from "lucide-react";
+import { Gamepad2, ArrowRight, Clock, Sparkles, Gift } from "lucide-react";
 import { useJogoCountdown } from "@/lib/jogo-launch";
 
 export function JogoPromoCard() {
@@ -18,20 +18,20 @@ export function JogoPromoCard() {
         />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0 shadow-md">
-              <Gamepad2 className="w-7 h-7" />
+            <div className="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-300/35 flex items-center justify-center text-amber-300 shrink-0 shadow-md">
+              <Gift className="w-7 h-7" />
             </div>
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider">
                 <Sparkles className="w-3 h-3" />
-                <span>Teaser • Estreia Sábado, 19/Dez às 14h00</span>
+                <span>Surpresa • Sábado, 19/Dez às 14h00</span>
               </div>
               <h3 className="font-heading font-black text-xl sm:text-2xl text-white">
-                Circuito Mancha Verde • Em Breve
+                Uma Surpresa Especial Está a Chegar!
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-                O novo jogo arcade oficial da AJAVP fica disponível para jogar este sábado às{" "}
-                <strong className="text-amber-300">14h00</strong>. Prepara-te para entrar em campo!
+                Fica atento ao contador. Este sábado às{" "}
+                <strong className="text-amber-300">14h00</strong> vamos revelar uma novidade especial para toda a comunidade de Vilar do Pinheiro!
               </p>
             </div>
           </div>
