@@ -41,6 +41,15 @@ test('Atualização do Calendário de Futsal & Jogos em Atraso', async (t) => {
       '6ª Jornada deve incluir placar oficial Sub-9 (8-1)'
     );
     assert.ok(jogosContent.includes("date: '2026-12-19'"), 'Deve incluir Sub-9 & Torneio de Natal (19/12/2026)');
+    assert.ok(
+      jogosContent.includes("venueId: 'macieira',\n        venueName: 'Pavilhão de Macieira'") ||
+      /date:\s*'2026-12-19'[\s\S]*?venueId:\s*'macieira'[\s\S]*?homeTeam:\s*'Arcos',\s*awayTeam:\s*'Vilar do Pinheiro'/.test(jogosContent),
+      'Jogos de Sub-9 de 19/12 (AJAVP) devem apontar para Pavilhão de Macieira'
+    );
+    assert.ok(
+      calContent.includes('Arcos vs AJAVP às 10h00 em Macieira'),
+      'Calendário mestre de 19/12 deve indicar Pavilhão de Macieira'
+    );
     assert.ok(jogosContent.includes('Pavilhão Municipal de Desportos'), '19/12 deve incluir Torneio de Natal Sub-11');
     assert.ok(jogosContent.includes("date: '2027-01-16'"), 'Deve incluir 7ª Jornada (16/01/2027)');
     assert.ok(jogosContent.includes("date: '2027-01-23'"), 'Deve incluir 8ª Jornada (23/01/2027)');
