@@ -440,11 +440,11 @@ export const FUTSAL_JORNADAS: FutsalJornada[] = [
     formattedDate: '19 de Dezembro de 2026',
     venueSessions: [
       {
-        venueId: 'mindelo',
-        venueName: 'Pavilhão de Mindelo',
+        venueId: 'macieira',
+        venueName: 'Pavilhão de Macieira',
         matches: [
           { time: '09:00', category: 'Sub-9', homeTeam: 'Touguinha Touguinhó', awayTeam: 'Fornelo', isCompleted: false, isAjavp: false },
-          { time: '10:00', category: 'Sub-9', homeTeam: 'Arcos', awayTeam: 'Vilar do Pinheiro', isCompleted: false, isAjavp: true },
+          { time: '10:00', category: 'Sub-9', homeTeam: 'Arcos', awayTeam: 'Vilar do Pinheiro', isCompleted: false, isAjavp: true, notes: 'Transferido do Pavilhão de Mindelo' },
           { time: '11:00', category: 'Sub-9', homeTeam: 'Gião', awayTeam: 'Modivas', isCompleted: false, isAjavp: false }
         ]
       },

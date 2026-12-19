@@ -128,9 +128,9 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '19',
     month: 'DEZ',
     sport: 'futsal',
-    title: 'Futsal • Sub-9 (Arcos vs AJAVP às 10h00 em Mindelo) & Torneio de Natal Sub-11 (sem equipa AJAVP — Top 3: Fornelo, Árvore, Bagunte + Seleção)',
-    location: 'Pavilhão de Mindelo (Sub-9 AJAVP) | Pavilhão Municipal de Desportos (Natal Sub-11)',
-    time: '10h00 (Sub-9 AJAVP em Mindelo)'
+    title: 'Futsal • Sub-9 (Arcos vs AJAVP às 10h00 em Macieira) & Torneio de Natal Sub-11 (sem equipa AJAVP — Top 3: Fornelo, Árvore, Bagunte + Seleção)',
+    location: 'Pavilhão de Macieira (Sub-9 AJAVP) | Pavilhão Municipal de Desportos (Natal Sub-11)',
+    time: '10h00 (Sub-9 AJAVP em Macieira)'
   },
   {
     id: 38,
