@@ -158,9 +158,9 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '02',
     month: 'JAN',
     sport: 'badminton futsal',
-    title: 'Futsal • Jogos em Atraso 5ª Jorn. em Mindelo (Sub-9 Junqueira x AJAVP 09h00, Sub-13 Árvore x Fornelo 10h00, Sub-9 Árvore x Modivas 11h00) & Badminton (Macieira)',
+    title: 'Futsal • Jogos em Atraso 5ª Jorn. em Mindelo (Sub-9 Junqueira x AJAVP 09h00, Sub-13 Árvore x Junqueira 10h00, Sub-9 Árvore x Modivas 11h00) & Badminton (102 Atletas • Macieira)',
     location: 'Pavilhão de Mindelo (Futsal) & Pavilhão de Macieira (Badminton)',
-    time: '09h00 (Sub-9 AJAVP) | 10h00 (Sub-13) | 11h00 (Sub-9) • Badminton 09h00-17h30'
+    time: '09h00 (Sub-9 AJAVP) | 10h00 (Sub-13) | 11h00 (Sub-9) • Badminton 09h30 e 14h00'
   },
   {
     id: 39,
@@ -168,7 +168,7 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '04',
     month: 'JAN',
     sport: 'all',
-    title: 'ADCCVC • Reunião Geral dos XL JIF',
+    title: 'ADCCVC • Reunião Geral dos XL JIF (Avaliação Badminton, Milha Urbana & Seguro)',
     location: 'Sede da Associação (Vila do Conde)',
     time: 'Horário de reunião'
   },
@@ -188,9 +188,9 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     day: '09',
     month: 'JAN',
     sport: 'futsal',
-    title: 'Futsal Veteranos • 1ª Jornada (Prevista): Árvore x Macieira (18h00) e Tougues x Malta (19h00)',
-    location: 'Pavilhão a confirmar pela ADCCVC',
-    time: '18h00 (Árvore x Macieira) | 19h00 (Tougues x Malta)'
+    title: 'Futsal Veteranos • 1ª Jornada Série A: Árvore x Macieira (19h00) e Tougues x Malta (20h00)',
+    location: 'Pavilhão de Macieira',
+    time: '19h00 (Árvore x Macieira) | 20h00 (Tougues x Malta)'
   },
   {
     id: 15,
@@ -201,6 +201,16 @@ export const JIF_MASTER_EVENTS: JifEvent[] = [
     title: 'Futsal • 7ª Jornada & Sub-7 • AJAVP em Mindelo (Sub-11 08h45, Sub-9 09h45, Sub-13 10h45) e Caxinas (Sub-7 09h30 e 11h00)',
     location: 'Pavilhões de Mindelo, Caxinas, Canidelo, Fajozes e Macieira',
     time: 'Mindelo (08h45-11h45) | Caxinas Sub-7 (09h30 e 11h00)'
+  },
+  {
+    id: 41,
+    date: '2027-01-18',
+    day: '18',
+    month: 'JAN',
+    sport: 'all',
+    title: 'ADCCVC • Reunião Geral dos XL JIF',
+    location: 'Sede da Associação (Vila do Conde)',
+    time: 'Horário de reunião'
   },
   {
     id: 17,
