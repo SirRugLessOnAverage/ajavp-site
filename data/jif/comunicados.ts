@@ -29,6 +29,43 @@ export const JIF_VICTORY_SPOTLIGHT = {
 
 export const JIF_CIRCULARS: JifCircular[] = [
   {
+    id: 15,
+    numberFormatted: '15',
+    date: '2026-12-22',
+    formattedDate: '22 de Dezembro de 2026',
+    badge: 'Comunicado 15 • Natal, Veteranos & Badminton',
+    badgeColor: 'amber',
+    title: 'Comunicado 15: Fornelo Vence Torneio de Natal, Sub-9 (Arcos 0-7 AJAVP), Veteranos e Badminton (02/Jan)',
+    summaryQuote:
+      '"Com grande animação e desportivismo decorreu na manhã de sábado no Pavilhão de Desportos o Torneio de Natal em futsal para o escalão de sub 11. Fornelo venceu o torneio derrotando na final a equipa de Bagunte... Em simultâneo foi realizado em Macieira e Fajozes os jogos da 6ª jornada do escalão de sub 9."',
+    highlights: [
+      {
+        title: 'Torneio de Natal Sub-11 (19/Dez) • Fornelo Vencedor',
+        badge: 'Final: Fornelo 4-3 Bagunte 🏆',
+        description:
+          'Resultados no Pav. Municipal de Desportos: Fornelo 7-1 Árvore, Seleção ADCCVC 1-4 Bagunte, 3.º/4.º Lugar Árvore 4-2 Seleção ADCCVC e Final Fornelo 4-3 Bagunte. Prémios entregues pela Eng.ª Catarina Monteiro (Câmara Municipal).'
+      },
+      {
+        title: 'Sub-9 (19/Dez) • AJAVP Vence em Arcos (0-7)',
+        badge: 'V. Pinheiro 5J • 5V • 50-4 golos',
+        description:
+          'Resultados: Touguinha/Touguinhó 5-3 Fornelo, Arcos 0-7 V. Pinheiro, Gião 4-2 Modivas, Junqueira 3-2 Canidelo e Bagunte 1-2 Tougues. Top 3 Sub-9: 1.º Tougues (6J/18 pts), 2.º Bagunte (7J/18 pts), 3.º V. Pinheiro (5J/15 pts).'
+      },
+      {
+        title: 'Badminton (02/Jan, 102 Atletas) & Futsal em Atraso',
+        badge: '02/Jan • Macieira & Mindelo',
+        description:
+          '1.º Encontro de Badminton (Pav. Macieira): 09h30 Sub-15 fem. e Sub-16 masc.; 14h00 Livre masc. e Livre fem. Em simultâneo no Pav. de Mindelo (Futsal em atraso): 09h00 Junqueira x V. Pinheiro (Sub-9), 10h00 Árvore x Junqueira (Sub-13) e 11h00 Árvore x Modivas (Sub-9).'
+      },
+      {
+        title: 'Torneio de Veteranos (09/Jan), Inscrições & Reuniões',
+        badge: 'Inscrições até 29/Dez • Seguro 04/Jan',
+        description:
+          'Futsal Veteranos (idades 1987, 1986, 1985...): 1.ª Jornada Série A no Pav. de Macieira (19h00 Árvore x Macieira, 20h00 Tougues x Malta). Novas inscrições terminam a 29/Dez (seguro a 04/Jan). Próximas reuniões na Sede: 04 e 18 de Janeiro de 2027.'
+      }
+    ]
+  },
+  {
     id: 14,
     numberFormatted: '14',
     date: '2026-12-13',

@@ -59,10 +59,23 @@ test('Atualização do Calendário de Futsal & Jogos em Atraso', async (t) => {
   await t.test('Comunicado 13 e Taça Concelhia (1/4 Final completos) atualizados', () => {
     const comContent = fs.readFileSync(path.resolve('data/jif/comunicados.ts'), 'utf-8');
     const tacaContent = fs.readFileSync(path.resolve('data/jif/taca.ts'), 'utf-8');
+    assert.ok(comContent.includes("numberFormatted: '15'"), 'Comunicados deve conter o Comunicado 15');
     assert.ok(comContent.includes("numberFormatted: '14'"), 'Comunicados deve conter o Comunicado 14');
     assert.ok(
-      jogosContent.includes("homeTeam: 'Fornelo', awayTeam: 'Gião', score: '3-6', isCompleted: true"),
-      '6ª Jornada Sub-11 deve ter Fornelo 3-6 Gião conforme Comunicado 14'
+      jogosContent.includes("homeTeam: 'Fornelo', awayTeam: 'Gião', score: '13-1', isCompleted: true"),
+      '6ª Jornada Sub-11 deve ter Fornelo 13-1 Gião conforme mapa oficial e classificações'
+    );
+    assert.ok(
+      jogosContent.includes("homeTeam: 'Gião', awayTeam: 'Vilar do Pinheiro', score: '2-1', isCompleted: true"),
+      '16/12 Sub-11 deve registar Gião 2-1 Vilar do Pinheiro'
+    );
+    assert.ok(
+      jogosContent.includes("homeTeam: 'Arcos', awayTeam: 'Vilar do Pinheiro', score: '0-7', isCompleted: true"),
+      '19/12 Sub-9 deve registar Arcos 0-7 Vilar do Pinheiro'
+    );
+    assert.ok(
+      jogosContent.includes("{ time: '10:00', category: 'Sub-13', homeTeam: 'Árvore', awayTeam: 'Junqueira'"),
+      '02/01 Sub-13 deve estar corrigido para Árvore x Junqueira'
     );
     const jsonContent = fs.readFileSync(path.resolve('public/assets/data/jif-futsal.json'), 'utf-8');
     assert.ok(jsonContent.includes('"nome": "Cid Ferreira"') && jsonContent.includes('"golos": 13'), 'Marcadores Sub-9 atualizados');

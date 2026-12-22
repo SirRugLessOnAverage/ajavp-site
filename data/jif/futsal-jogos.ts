@@ -381,7 +381,7 @@ export const FUTSAL_JORNADAS: FutsalJornada[] = [
         matches: [
           { time: '09:00', category: 'Sub-13', homeTeam: 'Touguinha Touguinhó', awayTeam: 'Gião', score: '1-5', isCompleted: true, isAjavp: false },
           { time: '10:00', category: 'Sub-9', homeTeam: 'Fornelo', awayTeam: 'Gião', score: '3-6', isCompleted: true, isAjavp: false },
-          { time: '11:00', category: 'Sub-11', homeTeam: 'Fornelo', awayTeam: 'Gião', score: '3-6', isCompleted: true, isAjavp: false }
+          { time: '11:00', category: 'Sub-11', homeTeam: 'Fornelo', awayTeam: 'Gião', score: '13-1', isCompleted: true, isAjavp: false }
         ]
       },
       {
@@ -428,7 +428,7 @@ export const FUTSAL_JORNADAS: FutsalJornada[] = [
         venueId: 'canidelo',
         venueName: 'Pavilhão de Canidelo',
         matches: [
-          { time: '19:10', category: 'Sub-11', homeTeam: 'Gião', awayTeam: 'Vilar do Pinheiro', isCompleted: false, isAjavp: true, notes: 'Jogo em atraso 5ª Jornada (antecipado de 02/Jan)' }
+          { time: '19:10', category: 'Sub-11', homeTeam: 'Gião', awayTeam: 'Vilar do Pinheiro', score: '2-1', isCompleted: true, isAjavp: true, notes: 'Jogo em atraso 5ª Jornada (antecipado de 02/Jan)' }
         ]
       }
     ]
@@ -443,17 +443,17 @@ export const FUTSAL_JORNADAS: FutsalJornada[] = [
         venueId: 'macieira',
         venueName: 'Pavilhão de Macieira',
         matches: [
-          { time: '09:00', category: 'Sub-9', homeTeam: 'Touguinha Touguinhó', awayTeam: 'Fornelo', isCompleted: false, isAjavp: false },
-          { time: '10:00', category: 'Sub-9', homeTeam: 'Arcos', awayTeam: 'Vilar do Pinheiro', isCompleted: false, isAjavp: true, notes: 'Transferido do Pavilhão de Mindelo' },
-          { time: '11:00', category: 'Sub-9', homeTeam: 'Gião', awayTeam: 'Modivas', isCompleted: false, isAjavp: false }
+          { time: '09:00', category: 'Sub-9', homeTeam: 'Touguinha Touguinhó', awayTeam: 'Fornelo', score: '5-3', isCompleted: true, isAjavp: false },
+          { time: '10:00', category: 'Sub-9', homeTeam: 'Arcos', awayTeam: 'Vilar do Pinheiro', score: '0-7', isCompleted: true, isAjavp: true, notes: 'Transferido do Pavilhão de Mindelo' },
+          { time: '11:00', category: 'Sub-9', homeTeam: 'Gião', awayTeam: 'Modivas', score: '4-2', isCompleted: true, isAjavp: false }
         ]
       },
       {
         venueId: 'fajozes',
         venueName: 'Pavilhão de Fajozes',
         matches: [
-          { time: '09:30', category: 'Sub-9', homeTeam: 'Junqueira', awayTeam: 'Canidelo', isCompleted: false, isAjavp: false },
-          { time: '10:30', category: 'Sub-9', homeTeam: 'Bagunte', awayTeam: 'Tougues', isCompleted: false, isAjavp: false }
+          { time: '09:30', category: 'Sub-9', homeTeam: 'Junqueira', awayTeam: 'Canidelo', score: '3-2', isCompleted: true, isAjavp: false },
+          { time: '10:30', category: 'Sub-9', homeTeam: 'Bagunte', awayTeam: 'Tougues', score: '1-2', isCompleted: true, isAjavp: false }
         ]
       },
       {
@@ -461,10 +461,10 @@ export const FUTSAL_JORNADAS: FutsalJornada[] = [
         venueName: 'Pavilhão Municipal de Desportos',
         subLocation: 'Torneio de Natal Sub-11',
         matches: [
-          { time: '08:45', category: 'Sub-11', homeTeam: 'Fornelo', awayTeam: 'Árvore', isCompleted: false, isAjavp: false, notes: 'Torneio de Natal (Jogo 1)' },
-          { time: '09:45', category: 'Sub-11', homeTeam: 'Seleção Sub-11', awayTeam: 'Bagunte', isCompleted: false, isAjavp: false, notes: 'Torneio de Natal (Jogo 2)' },
-          { time: '10:45', category: 'Sub-11', homeTeam: 'Vencido J1', awayTeam: 'Vencido J2', isCompleted: false, isAjavp: false, notes: 'Torneio de Natal (3º/4º Lugar)' },
-          { time: '11:45', category: 'Sub-11', homeTeam: 'Vencedor J1', awayTeam: 'Vencedor J2', isCompleted: false, isAjavp: false, notes: 'Torneio de Natal (Final)' }
+          { time: '08:45', category: 'Sub-11', homeTeam: 'Fornelo', awayTeam: 'Árvore', score: '7-1', isCompleted: true, isAjavp: false, notes: 'Torneio de Natal (Jogo 1)' },
+          { time: '09:45', category: 'Sub-11', homeTeam: 'Seleção ADCCVC', awayTeam: 'Bagunte', score: '1-4', isCompleted: true, isAjavp: false, notes: 'Torneio de Natal (Jogo 2)' },
+          { time: '10:45', category: 'Sub-11', homeTeam: 'Árvore', awayTeam: 'Seleção ADCCVC', score: '4-2', isCompleted: true, isAjavp: false, notes: 'Torneio de Natal (3º/4º Lugar)' },
+          { time: '11:45', category: 'Sub-11', homeTeam: 'Fornelo', awayTeam: 'Bagunte', score: '4-3', isCompleted: true, isAjavp: false, notes: 'Torneio de Natal (Final • Fornelo Vencedor)' }
         ]
       }
     ]
@@ -480,7 +480,7 @@ export const FUTSAL_JORNADAS: FutsalJornada[] = [
         venueName: 'Pavilhão de Mindelo',
         matches: [
           { time: '09:00', category: 'Sub-9', homeTeam: 'Junqueira', awayTeam: 'Vilar do Pinheiro', isCompleted: false, isAjavp: true, notes: 'Jogo em atraso 5ª Jornada' },
-          { time: '10:00', category: 'Sub-13', homeTeam: 'Árvore', awayTeam: 'Fornelo', isCompleted: false, isAjavp: false, notes: 'Jogo em atraso 5ª Jornada' },
+          { time: '10:00', category: 'Sub-13', homeTeam: 'Árvore', awayTeam: 'Junqueira', isCompleted: false, isAjavp: false, notes: 'Jogo em atraso 5ª Jornada' },
           { time: '11:00', category: 'Sub-9', homeTeam: 'Árvore', awayTeam: 'Modivas', isCompleted: false, isAjavp: false, notes: 'Jogo em atraso 5ª Jornada' }
         ]
       }
