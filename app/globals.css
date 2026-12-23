@@ -224,10 +224,10 @@
   /* Modo Natalício & Reis (apenas compositor: transform / opacity) */
   @keyframes seasonalWalk {
     0% {
-      transform: translate3d(-160px, 0, 0);
+      transform: translate3d(-220px, 0, 0);
     }
     100% {
-      transform: translate3d(calc(100vw + 160px), 0, 0);
+      transform: translate3d(calc(100vw + 220px), 0, 0);
     }
   }
 
