@@ -221,6 +221,53 @@
     animation: uiSlideUp 220ms var(--ease-out) forwards;
   }
 
+  /* Modo Natalício & Reis (apenas compositor: transform / opacity) */
+  @keyframes seasonalWalk {
+    0% {
+      transform: translate3d(-160px, 0, 0);
+    }
+    100% {
+      transform: translate3d(calc(100vw + 160px), 0, 0);
+    }
+  }
+
+  @keyframes seasonalBob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2.5px);
+    }
+  }
+
+  @keyframes seasonalSparkle {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+  }
+
+  .animate-seasonal-walk {
+    animation: seasonalWalk 26s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-seasonal-bob {
+    animation: seasonalBob 0.55s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-seasonal-sparkle {
+    animation: seasonalSparkle 2.4s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
   .animate-in {
     animation: uiAnimateIn 180ms var(--ease-out) forwards;
   }
@@ -253,7 +300,10 @@
     }
     .animate-drawer-down,
     .animate-slide-up,
-    .animate-in {
+    .animate-in,
+    .animate-seasonal-walk,
+    .animate-seasonal-bob,
+    .animate-seasonal-sparkle {
       animation: none !important;
       transform: none !important;
       opacity: 1 !important;
