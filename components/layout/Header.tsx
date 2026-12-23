@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GESTAO_LINKS } from "@/lib/site";
 import { DynamicTopBanner } from "./DynamicTopBanner";
+import { SeasonalHeaderTrail } from "./SeasonalHeaderTrail";
 import { SearchPaletteModal } from "./SearchPaletteModal";
 import { useJogoCountdown } from "@/lib/jogo-launch";
 import {
@@ -194,6 +195,7 @@ export function Header() {
         className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-100 dark:border-white/10 shadow-xs transition-colors duration-200"
         role="banner"
       >
+        <SeasonalHeaderTrail />
         <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 xl:gap-4">
           {/* Logo & Brand */}
           <Link
